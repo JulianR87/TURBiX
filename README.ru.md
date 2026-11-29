@@ -41,6 +41,9 @@ TURBiX — бесплатная программа с открытым исхо�
   <img src="assets/screenshots/performance.ru.png" alt="TURBiX: Производительность" width="49%">
   <img src="assets/screenshots/fixes.ru.png" alt="TURBiX: Исправления" width="49%">
 </p>
+<p align="center">
+  <img src="assets/screenshots/benchmark.ru.png" alt="TURBiX: Бенчмарк" width="49%">
+</p>
 
 ## Содержание
 

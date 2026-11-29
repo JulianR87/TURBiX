@@ -41,6 +41,9 @@ C’est un seul fichier, `TURBiX.exe`. Il s’utilise sans installation (il exis
   <img src="assets/screenshots/performance.fr.png" alt="TURBiX: Performances" width="49%">
   <img src="assets/screenshots/fixes.fr.png" alt="TURBiX: Dépannage" width="49%">
 </p>
+<p align="center">
+  <img src="assets/screenshots/benchmark.fr.png" alt="TURBiX: Benchmark" width="49%">
+</p>
 
 ## Sommaire
 

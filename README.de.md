@@ -41,6 +41,9 @@ TURBiX ist eine einzige `TURBiX.exe`. Sie läuft ohne Installation (wer möchte,
   <img src="assets/screenshots/performance.de.png" alt="TURBiX: Leistung" width="49%">
   <img src="assets/screenshots/fixes.de.png" alt="TURBiX: Problemlösung" width="49%">
 </p>
+<p align="center">
+  <img src="assets/screenshots/benchmark.de.png" alt="TURBiX: Benchmark" width="49%">
+</p>
 
 ## Inhalt
 

@@ -41,6 +41,9 @@ O TURBiX é um programa gratuito e de código aberto para **Windows 10 e Windows
   <img src="assets/screenshots/performance.pt-BR.png" alt="TURBiX: Desempenho" width="49%">
   <img src="assets/screenshots/fixes.pt-BR.png" alt="TURBiX: Soluções" width="49%">
 </p>
+<p align="center">
+  <img src="assets/screenshots/benchmark.pt-BR.png" alt="TURBiX: Benchmark" width="49%">
+</p>
 
 ## Sumário
 

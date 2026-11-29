@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs")
 BASE = "https://julianr87.github.io/TURBiX/"
 REPO = "https://github.com/JulianR87/TURBiX"
-SHOTS = ["privacy", "cleanup", "performance", "fixes"]
+SHOTS = ["privacy", "cleanup", "performance", "fixes", "benchmark"]
 SUFFIX = {"en": "", "es": ".es", "pt-BR": ".pt-BR", "fr": ".fr", "de": ".de", "ru": ".ru"}
 TRANSLATING = {"en": "tools/TRANSLATING.md", "es": "tools/TRADUCIR.md", "pt-BR": "tools/TRANSLATING.pt-BR.md",
                "fr": "tools/TRANSLATING.fr.md", "de": "tools/TRANSLATING.de.md", "ru": "tools/TRANSLATING.ru.md"}

@@ -41,6 +41,9 @@ It's a single `TURBiX.exe`. You can use it without installing it (there's also a
   <img src="assets/screenshots/performance.png" alt="TURBiX: Performance" width="49%">
   <img src="assets/screenshots/fixes.png" alt="TURBiX: Fixes" width="49%">
 </p>
+<p align="center">
+  <img src="assets/screenshots/benchmark.png" alt="TURBiX: Benchmark" width="49%">
+</p>
 
 ## Contents
 
