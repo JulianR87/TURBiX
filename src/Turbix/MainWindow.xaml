@@ -47,7 +47,7 @@
             </Border>
             <StackPanel Grid.Column="1" Margin="10,0,6,0" VerticalAlignment="Center">
               <TextBlock Text="{Binding AdminText}" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap"/>
-              <TextBlock Text="{l:T common.noInternet}" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource TextMuted}" Margin="0,1,0,0"/>
+              <TextBlock Text="{Binding InternetNote}" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource TextMuted}" Margin="0,1,0,0"/>
               <TextBlock FontSize="11" Foreground="{DynamicResource TextDim}">
                 <Run Text="TURBiX"/> <Run Text="{Binding Version, Mode=OneWay}"/>
               </TextBlock>

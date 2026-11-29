@@ -202,6 +202,7 @@ namespace Turbix
             SetupTray();
             _liveTimer.Start();
             await _vm.InitializeAsync();
+            _vm.StartUpdateCheck();
         }
 
         /// <summary>Abierto al iniciar sesión con el icono junto al reloj: funciona sin mostrar la ventana.</summary>
@@ -470,6 +471,18 @@ namespace Turbix
             Application.Current.Shutdown();
         }
 
+        /// <summary>Captura del aviso de versión nueva con datos de ejemplo (las novedades salen del historial de esta compilación).</summary>
+        private static async Task RenderUpdateDialog(string path)
+        {
+            var sample = new UpdateResult { Status = UpdateStatus.Available, Version = "1.2.9" };
+            var releases = Changelog.Load();
+            if (releases.Count > 0) sample.Notes.AddRange(releases[0].Items);
+            await DialogWindow.RenderToAsync(path, L.T("update.title"), TurbixUpdateText(sample), DialogKind.Question,
+                                              L.T("update.open"), L.T("update.later"));
+        }
+
+        private static string TurbixUpdateText(UpdateResult r) => Turbix.ViewModels.MainViewModel.BuildUpdateText(r);
+
         private async Task RenderNetworkTabs(string folder, string suffix)
         {
             Navigate("network");
@@ -504,6 +517,7 @@ namespace Turbix
                 sv.ScrollToHome();
             }
             await TrayIcon.RenderMenuAsync(Path.Combine(folder, "tray-menu" + suffix + ".png"));
+            await RenderUpdateDialog(Path.Combine(folder, "update-dialog" + suffix + ".png"));
             SetupWindow.RenderTo(folder, suffix);
 
             Navigate("health");

@@ -1,0 +1,27 @@
+# Update check (optional, off by default) and its setting.
+update.title = Há uma nova versão do TURBiX
+update.text = O TURBiX {0} já está disponível. Você tem a {1}.
+update.notes = O que traz:
+update.more = …e mais {0} novidades na página do download.
+update.noNotes = Não foi possível carregar a lista de novidades. Você a encontra na página do download.
+update.open = Abrir o download
+update.later = Mais tarde
+update.toast = O TURBiX {0} já está disponível. Abra o TURBiX para ver o que traz.
+update.checking = Procurando…
+update.status.available = Há uma nova versão: {0}.
+update.status.upToDate = Você tem a última versão ({0}).
+update.status.failed = Não foi possível consultar o GitHub. Verifique sua conexão com a Internet e tente de novo.
+update.log.on = Busca de novas versões ativada: ao abrir, o TURBiX consulta o GitHub.
+update.log.off = Busca de novas versões desativada. O TURBiX não usa a Internet.
+update.log.found = Há uma nova versão disponível: {0}.
+update.log.failed = Não foi possível buscar novas versões: {0}
+update.log.notesFailed = Não foi possível ler a lista de novidades da nova versão: {0}
+update.log.openFailed = Não foi possível abrir a página do download: {0}
+settings.section.updates = Atualizações
+settings.updates.title = Avisar quando houver uma nova versão
+settings.updates.text = Ao abrir, o TURBiX consulta o GitHub. É a única coisa que usa a Internet e vem desativada.
+settings.updates.help = O TURBiX não usa a Internet para mais nada. Se você ativar isto, ao abrir ele faz duas consultas HTTPS ao GitHub: a última publicação do projeto (o número da versão) e a lista de novidades no seu idioma. Não envia nada do seu PC, nem seu nome, nem suas configurações. O GitHub vê o seu endereço IP, como em qualquer visita.\n\nSe houver uma versão mais nova, aparece um aviso com o que ela traz e um botão para abrir a página do download. O TURBiX nunca baixa nem instala nada sozinho: a atualização é feita por você.\n\nAvisa uma vez por versão. Se você desativar, o TURBiX volta a não se conectar à Internet.
+settings.updates.now.title = Procurar agora
+settings.updates.now.button = Procurar agora
+settings.updates.now.help = Consulta o GitHub uma vez, agora, mesmo com a busca automática desativada. Só se conecta quando você aperta o botão.
+common.internetUpdates = Internet só para buscar versões

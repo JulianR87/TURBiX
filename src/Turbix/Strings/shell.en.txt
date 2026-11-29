@@ -6,7 +6,7 @@ shell.minimize = Minimize
 shell.maximize = Maximize
 shell.restoreDown = Restore down
 shell.help = Help
-shell.status.help = Administrator mode: TURBiX has the permissions Windows requires to change system settings and delete temporary files. If it says “No admin rights”, close TURBiX and open it again, accepting the Windows prompt.\n\nDoesn't use the internet: TURBiX doesn't connect to any server. It sends no data, has no telemetry or ads, and downloads nothing. This has nothing to do with your connection: your internet keeps working as usual.\n\nBelow that is the installed version. Its changes are listed under “What's new”.
+shell.status.help = Administrator mode: TURBiX has the permissions Windows requires to change system settings and delete temporary files. If it says “No admin rights”, close TURBiX and open it again, accepting the Windows prompt.\n\nDoesn’t use the internet: TURBiX doesn’t connect to any server. It sends no data, has no telemetry or ads, and downloads nothing. The only exception is optional and off by default: the new-version notice, in Settings › Updates. If you turn it on, this line will say “Internet only to check for updates”. This has nothing to do with your connection: your internet keeps working as usual.\n\nBelow that is the installed version. Its changes are listed under “What's new”.
 shell.busy.dontClose = Don't close TURBiX or turn off the PC until the task is finished.
 shell.busyClose.title = A task is still running
 shell.busyClose.text = TURBiX is working, and closing it now could leave the PC halfway through (for example, with Windows services stopped).\n\nPlease wait until it's done, you can close the window as soon as it finishes.
@@ -148,11 +148,11 @@ core.settings.saveFailed = Couldn't save the “{0}” preference: {1}
 
 # --- About
 about.subtitle = Privacy and cleanup for Windows 10 and 11
-about.facts = Open source · MIT license · No installation · Doesn't use the internet
+about.facts = Open source · MIT license · No installation · Internet only if you turn on update notices
 about.principles = Our principles
 about.principle.security = We never turn off Windows Update, Microsoft Defender, SmartScreen or the firewall, and we never edit the hosts file.
 about.principle.revert = Every change is backed up before it's applied and can be undone from Restore.
-about.principle.noInternet = TURBiX doesn't connect to the internet and doesn't collect any data. A privacy tool shouldn't spy on you.
+about.principle.noInternet = TURBiX doesn’t collect any data and, out of the box, doesn’t connect to the internet. There is one optional feature, off by default: telling you about new versions. If you turn it on, it checks GitHub when it opens and sends nothing from your PC. A privacy tool shouldn’t spy on you.
 about.principle.personal = Your documents, photos, passwords, cookies and history are never deleted.
 about.principle.honest = Every option explains what it does with its “?” button. No tricks and no fake promises to “speed up your PC by 300%”.
 about.data.title = Where TURBiX keeps its data

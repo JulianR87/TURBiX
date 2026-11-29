@@ -6,7 +6,7 @@ shell.minimize = Minimizar
 shell.maximize = Maximizar
 shell.restoreDown = Restaurar tamanho
 shell.help = Ajuda
-shell.status.help = Modo administrador: o TURBiX tem as permissões que o Windows exige para alterar as configurações do sistema e excluir arquivos temporários. Se aparecer “Sem permissões”, feche o TURBiX e abra de novo, aceitando o aviso do Windows.\n\nNão usa a internet: o TURBiX não se conecta a nenhum servidor. Não envia dados, não tem telemetria nem anúncios e não baixa nada. Isso não tem a ver com a sua conexão: a sua internet continua funcionando normalmente.\n\nEmbaixo, a versão instalada. As mudanças dela estão em “Novidades”.
+shell.status.help = Modo administrador: o TURBiX tem as permissões que o Windows exige para alterar as configurações do sistema e excluir arquivos temporários. Se aparecer “Sem permissões”, feche o TURBiX e abra de novo, aceitando o aviso do Windows.\n\nNão usa a Internet: o TURBiX não se conecta a nenhum servidor. Não envia dados, não tem telemetria nem publicidade e não baixa nada. A única exceção é opcional e vem desativada: o aviso de novas versões, em Ajustes › Atualizações. Se você ativar, aqui aparecerá «Internet só para buscar versões». Isso não tem a ver com a sua conexão: a sua Internet continua funcionando normalmente.\n\nEmbaixo, a versão instalada. As mudanças dela estão em “Novidades”.
 shell.busy.dontClose = Não feche o TURBiX nem desligue o computador até a tarefa terminar.
 shell.busyClose.title = Há uma tarefa em andamento
 shell.busyClose.text = O TURBiX está trabalhando, e fechá-lo agora pode deixar o computador pela metade (por exemplo, com serviços do Windows parados).\n\nEspere terminar, a janela poderá ser fechada assim que acabar.
@@ -148,11 +148,11 @@ core.settings.saveFailed = Não foi possível salvar a preferência “{0}”: {
 
 # --- Sobre
 about.subtitle = Privacidade e limpeza para Windows 10 e 11
-about.facts = Código aberto · Licença MIT · Sem instalação · Não usa a internet
+about.facts = Código aberto · Licença MIT · Sem instalação · Internet só se você ativar o aviso de versões
 about.principles = Nossos princípios
 about.principle.security = Nunca desativamos o Windows Update, o Microsoft Defender, o SmartScreen nem o firewall, nem alteramos o arquivo hosts.
 about.principle.revert = Cada alteração é salva antes de ser aplicada e pode ser revertida em “Restaurar”.
-about.principle.noInternet = O TURBiX não se conecta à internet nem coleta nenhum dado. Uma ferramenta de privacidade não deve espionar você.
+about.principle.noInternet = O TURBiX não coleta nenhum dado e, de fábrica, não se conecta à internet. Há uma única função opcional, desativada por padrão: avisar sobre novas versões. Se você ativar, ao abrir ele consulta o GitHub e não envia nada do seu PC. Uma ferramenta de privacidade não deve espionar você.
 about.principle.personal = Seus documentos, fotos, senhas, cookies e histórico nunca são excluídos.
 about.principle.honest = Cada opção explica o que faz no botão “?”. Sem truques nem promessas falsas de “deixar o PC 300% mais rápido”.
 about.data.title = Onde o TURBiX guarda seus dados

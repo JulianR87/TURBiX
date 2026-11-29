@@ -31,7 +31,7 @@ TURBiX is a free, open-source program for **Windows 10 and Windows 11** that doe
 - **Diagnoses and repairs**: it finds out why the PC is slow and runs the usual Windows repairs.
 - **Cleans up temporary files, caches and leftovers** that take up space for no reason.
 
-It's a single `TURBiX.exe`. You can use it without installing it (there's also an installer if you prefer one) and there's nothing else to download: it uses .NET Framework 4.6.2, which already comes with Windows 10 (1607 or later) and Windows 11. It works on 32-bit and 64-bit PCs and doesn't use the Internet.
+It's a single `TURBiX.exe`. You can use it without installing it (there's also an installer if you prefer one) and there's nothing else to download: it uses .NET Framework 4.6.2, which already comes with Windows 10 (1607 or later) and Windows 11. It works on 32-bit and 64-bit PCs and, unless you turn on the optional update notice, doesn't use the Internet.
 
 <p align="center">
   <img src="assets/screenshots/privacy.png" alt="TURBiX: Privacy" width="49%">
@@ -70,7 +70,7 @@ It's a single `TURBiX.exe`. You can use it without installing it (there's also a
 - **Every option is explained.** Each one has a **?** button that tells you in a few lines what it does and what effect it has.
 - **Look first, touch later.** Cleanup, the PC checkup, health and the registry are scanned without changing anything, you decide what to apply.
 - **Honest.** It doesn't promise miracles: if the problem is an old drive or too little memory, it says so. It doesn't include “tricks” that break things, either.
-- **Doesn't use the Internet.** It downloads nothing, sends no data, and has no accounts or ads.
+- **Doesn't use the Internet** unless you ask it to. The only exception is an optional notice of new versions, off by default. It sends no data, and has no accounts or ads.
 - **Leaves security alone.** Windows Update, Microsoft Defender, SmartScreen and the firewall stay as they are.
 - **Tested on clean virtual machines.** Every version is tried on a fresh Windows 10 and 11, with little hardware on purpose (Windows 10 with 2 cores and 2 GB of RAM, Windows 11 with 2 cores and 4 GB, its minimum) so it looks like a modest PC. With the full optimization applied, on Windows 10 idle memory dropped 31% (1000 to 694 MB), processes 28% (88 to 63) and services 18% (97 to 80), with 1.1 GB of disk freed. On Windows 11 memory dropped 22% (2019 to 1580 MB), processes 14% (129 to 112) and services 7% (88 to 82), with 3.1 GB freed. Boot time barely changed on either. These figures are approximate and come from a virtual environment, so they can be better or worse depending on your hardware. On a physical PC they usually come out better, though we haven't measured that.
 - **Six languages**, light and dark mode, and an icon next to the clock with shortcuts.
@@ -147,6 +147,7 @@ The **Settings** page brings together everything you can configure about TURBiX 
 - **Icon next to the clock.** Double-click opens the window. Right-click: open TURBiX, free up RAM, clean temporary files, open Settings or exit. The menu actions report their result with a Windows notification.
 - **Keep running when the window is closed.** The X hides the window and TURBiX stays next to the clock. To close it completely, use “Exit TURBiX”, which asks for confirmation (you can turn that off).
 - **Automatic memory cleanup.** How often, whether to run only when usage is above 80%, and whether to notify you each time.
+- **Updates.** An optional notice of new versions, off by default, and a “Check now” button.
 - **Data.** Open the data folder and reset every option to its default.
 
 If TURBiX is already open and you open it again, the existing window comes up instead of a second copy. With the window hidden it barely uses the processor: it only checks memory every 30 seconds.
@@ -166,14 +167,24 @@ If TURBiX is already open and you open it again, the existing window comes up in
 - If a program is open, its cache is skipped. Temporary files less than 24 hours old are kept, unless you turn on aggressive mode.
 - The cleaner never follows symbolic links or folder junctions.
 - Everything is logged in `C:\ProgramData\TURBiX\Logs`.
-- TURBiX doesn't connect to the Internet and doesn't send any data.
+- TURBiX doesn't connect to the Internet out of the box, and it never sends any data. The only exception is the optional update notice (see below).
+
+### Updates and the Internet
+
+TURBiX doesn't use the Internet. There is one optional exception and it is **off by default**: in **Settings › Updates** you can turn on the new-version notice.
+
+- When it is on, TURBiX makes two HTTPS requests to GitHub as it opens: the latest release of this repository (its version number) and the list of changes in your language.
+- It sends nothing from your PC: not your name, not your settings, not a list of what you have installed. GitHub sees your IP address, as in any visit.
+- If there is a newer version, a notice shows what it brings and a button opens the download page. TURBiX never downloads or installs anything by itself: updating is up to you.
+- It tells you once per version. The “Check now” button asks once, when you press it, even with the notice off.
+- With the setting off, TURBiX doesn't connect to anything. The sidebar says so (“Doesn't use the internet”) and changes to “Internet only to check for updates” when you turn it on.
 
 ## Requirements
 
 - Windows 10 version 1607 or later, or Windows 11. 32-bit or 64-bit.
 - .NET Framework 4.6.2 or later, which already comes with those versions of Windows. There's nothing to install.
 - An account with administrator rights.
-- No Internet connection needed. The one exception, which is announced on screen: the `DISM /RestoreHealth` repair can make *Windows* download files from Windows Update.
+- No Internet connection needed. Two exceptions, both announced: the optional update notice (off by default) and the `DISM /RestoreHealth` repair, which can make *Windows* download files from Windows Update.
 
 ## Download and use
 
@@ -188,7 +199,7 @@ Uninstalling TURBiX doesn't undo the changes it made to Windows: if you want to 
 
 > **SmartScreen warning.** As long as the executable isn't digitally signed, Windows may show “Windows protected your PC”. Select *More info → Run anyway*. If you prefer, build it yourself from the source code.
 
-> **Antivirus.** Some antivirus programs may wrongly flag TURBiX with a generic detection: it's a new, unsigned program that asks for administrator rights and changes Windows settings. TURBiX doesn't connect to the Internet and all of its code is in this repository. If that happens to you, you can check the file on VirusTotal, build it yourself or let us know in [Issues](../../issues) so we can report it to the vendor.
+> **Antivirus.** Some antivirus programs may wrongly flag TURBiX with a generic detection: it's a new, unsigned program that asks for administrator rights and changes Windows settings. TURBiX doesn't connect to the Internet by default (the only exception is the optional update notice) and all of its code is in this repository. If that happens to you, you can check the file on VirusTotal, build it yourself or let us know in [Issues](../../issues) so we can report it to the vendor.
 
 > **Multiple users.** Per-user settings (the advertising ID, for example) are applied to the account that runs TURBiX. On a PC with several accounts, run it from each one.
 
@@ -238,10 +249,10 @@ Because almost everything it does (services, scheduled tasks, system settings, c
 No. The settings stay applied even if you close TURBiX. It only needs to stay open next to the clock if you want the automatic memory cleanup.
 
 **Does it send any data?**
-None. TURBiX has no network code: no statistics, no automatic updates, no accounts.
+None. No statistics, no accounts, no telemetry. Its only network feature is an optional update notice, off by default, that asks GitHub which version is the latest and sends nothing from your PC.
 
 **How do I update?**
-Download the new version. With the installer, install over the old one: it keeps your settings and backups. With the portable version, replace the file.
+Download the new version. If you turn on the update notice in Settings, TURBiX tells you when there is one and what it brings. With the installer, install over the old one: it keeps your settings and backups. With the portable version, replace the file.
 
 ## Known limitations
 

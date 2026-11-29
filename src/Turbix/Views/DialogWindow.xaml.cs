@@ -36,6 +36,23 @@ namespace Turbix.Views
             IconTile.SetResourceReference(Border.BackgroundProperty, bg);
         }
 
+        /// <summary>Solo para las capturas: dibuja el diálogo fuera de pantalla y lo guarda como imagen.</summary>
+        public static async System.Threading.Tasks.Task RenderToAsync(string path, string title, string message, DialogKind kind, string ok, string cancel)
+        {
+            var dlg = new DialogWindow { WindowStartupLocation = WindowStartupLocation.Manual, Left = -30000, Top = -30000, ShowInTaskbar = false };
+            dlg.Setup(title, message, kind, ok, cancel);
+            dlg.Show();
+            await System.Threading.Tasks.Task.Delay(500);
+            dlg.UpdateLayout();
+            int w = (int)System.Math.Ceiling(dlg.ActualWidth), h = (int)System.Math.Ceiling(dlg.ActualHeight);
+            var bmp = new System.Windows.Media.Imaging.RenderTargetBitmap(w, h, 96, 96, System.Windows.Media.PixelFormats.Pbgra32);
+            bmp.Render(dlg);
+            var enc = new System.Windows.Media.Imaging.PngBitmapEncoder();
+            enc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bmp));
+            using (var fs = System.IO.File.Create(path)) enc.Save(fs);
+            dlg.Close();
+        }
+
         private void OnOk(object sender, RoutedEventArgs e) => DialogResult = true;
 
         private void OnCancel(object sender, RoutedEventArgs e) => DialogResult = false;
@@ -49,8 +66,8 @@ namespace Turbix.Views
     /// <summary>Diálogos con el estilo de Turbix (sustituyen a MessageBox).</summary>
     public static class Dialogs
     {
-        public static bool Confirm(string title, string message, string confirmText = null) =>
-            ShowCore(title, message, DialogKind.Question, confirmText ?? L.T("common.continue"), L.T("common.cancel"));
+        public static bool Confirm(string title, string message, string confirmText = null, string cancelText = null) =>
+            ShowCore(title, message, DialogKind.Question, confirmText ?? L.T("common.continue"), cancelText ?? L.T("common.cancel"));
 
         public static void Show(string title, string message, DialogKind kind = DialogKind.Info) =>
             ShowCore(title, message, kind, L.T("common.ok"), null);

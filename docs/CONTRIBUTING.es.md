@@ -18,7 +18,7 @@ Necesitas el [SDK de .NET](https://dotnet.microsoft.com/download) (6 o posterior
 
 ## Reglas para el código
 
-1. **Tiene que funcionar en cualquier PC con Windows 10 (1607+) u 11 recién instalado.** Sin descargas, sin paquetes extra, sin PowerShell dentro del programa y sin usar Internet.
+1. **Tiene que funcionar en cualquier PC con Windows 10 (1607+) u 11 recién instalado.** Sin descargas, sin paquetes extra, sin PowerShell dentro del programa y sin usar Internet (la única excepción es el aviso opcional de versiones nuevas, apagado por defecto: no se agregan otras funciones de red).
 2. **Todo se puede deshacer.** Un ajuste guarda antes el valor original y se revierte desde **Restaurar**.
 3. **La seguridad no se toca.** Nada que desactive Windows Update, Microsoft Defender, SmartScreen o el firewall, ni «trucos» que rompen cosas.
 4. **Ningún texto escrito a mano en el código.** Todo texto visible va en `Strings`, en los seis idiomas. `python tools/check_strings.py` debe dar `OK`.

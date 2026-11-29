@@ -31,7 +31,7 @@ TURBiX es un programa gratuito y de código abierto para **Windows 10 y Windows 
 - **Diagnostica y repara**: detecta por qué el equipo va lento y aplica las reparaciones habituales de Windows.
 - **Limpia archivos temporales, cachés y restos** que ocupan espacio sin motivo.
 
-Es un único `TURBiX.exe`. Se puede usar sin instalar (también hay un instalador para quien lo prefiera) y no hay que descargar nada más: usa .NET Framework 4.6.2, que ya viene incluido en Windows 10 (1607 o posterior) y en Windows 11. Funciona en equipos de 32 y 64 bits y no usa Internet.
+Es un único `TURBiX.exe`. Se puede usar sin instalar (también hay un instalador para quien lo prefiera) y no hay que descargar nada más: usa .NET Framework 4.6.2, que ya viene incluido en Windows 10 (1607 o posterior) y en Windows 11. Funciona en equipos de 32 y 64 bits y, salvo que actives el aviso opcional de versiones nuevas, no usa Internet.
 
 <p align="center">
   <img src="assets/screenshots/privacy.es.png" alt="TURBiX: Privacidad" width="49%">
@@ -70,7 +70,7 @@ Es un único `TURBiX.exe`. Se puede usar sin instalar (también hay un instalado
 - **Cada opción se explica.** Todas llevan un botón **?** que cuenta en pocas líneas qué hace y qué efecto tiene.
 - **Primero mira, después toca.** La limpieza, el diagnóstico, la salud y el registro se analizan sin modificar nada, tú decides qué aplicar.
 - **Honesto.** No promete milagros: si el problema es un disco viejo o poca memoria, lo dice. Tampoco incluye «trucos» que rompen cosas.
-- **No usa Internet.** No descarga nada, no envía datos, no tiene cuentas ni publicidad.
+- **No usa Internet** salvo que se lo pidas. La única excepción es un aviso opcional de versiones nuevas, apagado por defecto. No envía datos, no tiene cuentas ni publicidad.
 - **No toca la seguridad.** Windows Update, Microsoft Defender, SmartScreen y el firewall quedan como están.
 - **Probado en máquinas virtuales limpias.** Cada versión se prueba en un Windows 10 y 11 recién instalados, con poco hardware a propósito (Windows 10 con 2 núcleos y 2 GB de RAM, Windows 11 con 2 núcleos y 4 GB, su mínimo) para que se parezca a un equipo modesto. Con la optimización completa aplicada, en Windows 10 la memoria en reposo bajó un 31 % (de 1000 a 694 MB), los procesos un 28 % (de 88 a 63) y los servicios un 18 % (de 97 a 80), con 1,1 GB de disco liberado. En Windows 11 la memoria bajó un 22 % (de 2019 a 1580 MB), los procesos un 14 % (de 129 a 112) y los servicios un 7 % (de 88 a 82), con 3,1 GB liberados. El arranque casi no cambió en ninguno. Son cifras aproximadas, sacadas de un entorno virtual, así que según tu hardware pueden salir mejores o peores. En una PC física suelen salir mejores, aunque eso no lo medimos.
 - **Seis idiomas**, modo claro y oscuro, y un icono junto al reloj con atajos.
@@ -147,6 +147,7 @@ La página **Ajustes** reúne todo lo que se puede configurar del propio TURBiX:
 - **Icono junto al reloj.** Doble clic abre la ventana. Con el botón derecho: abrir TURBiX, liberar memoria RAM, limpiar archivos temporales, abrir Ajustes o salir. Las acciones del menú avisan del resultado con una notificación de Windows.
 - **Seguir funcionando al cerrar la ventana.** La X esconde la ventana y TURBiX queda junto al reloj. Para cerrarlo del todo se usa «Salir de TURBiX», que pide confirmación (se puede desactivar).
 - **Limpieza automática de memoria.** Cada cuánto, solo si el uso supera el 80 % y si avisa cada vez.
+- **Actualizaciones.** Un aviso opcional de versiones nuevas, apagado por defecto, y un botón «Buscar ahora».
 - **Datos.** Abrir la carpeta de datos y volver todas las opciones a como vienen.
 
 Si TURBiX ya está abierto y se vuelve a abrir, aparece la ventana que ya estaba en lugar de una segunda copia. Con la ventana escondida apenas usa el procesador: solo revisa la memoria cada 30 segundos.
@@ -166,14 +167,24 @@ Si TURBiX ya está abierto y se vuelve a abrir, aparece la ventana que ya estaba
 - Si un programa está abierto, su caché se omite. Los temporales de menos de 24 horas se conservan, salvo que actives el modo agresivo.
 - El limpiador nunca sigue enlaces simbólicos ni uniones de carpetas.
 - Todo queda anotado en `C:\ProgramData\TURBiX\Logs`.
-- TURBiX no se conecta a Internet ni envía ningún dato.
+- TURBiX, de fábrica, no se conecta a Internet y nunca envía ningún dato. La única excepción es el aviso opcional de versiones nuevas (ver más abajo).
+
+### Actualizaciones e Internet
+
+TURBiX no usa Internet. Hay una excepción opcional y viene **apagada**: en **Ajustes › Actualizaciones** puedes activar el aviso de versiones nuevas.
+
+- Con el aviso activado, al abrirse TURBiX hace dos consultas HTTPS a GitHub: la última publicación de este repositorio (su número de versión) y la lista de novedades en tu idioma.
+- No envía nada de tu equipo: ni tu nombre, ni tus ajustes, ni la lista de lo que tienes instalado. GitHub ve tu dirección IP, como en cualquier visita.
+- Si hay una versión más nueva, un aviso muestra lo que trae y un botón abre la página de la descarga. TURBiX nunca descarga ni instala nada por su cuenta: actualizar depende de ti.
+- Avisa una sola vez por versión. El botón «Buscar ahora» consulta una vez, cuando lo pulsas, aunque el aviso esté apagado.
+- Con el ajuste apagado, TURBiX no se conecta a nada. La barra lateral lo dice («No usa Internet») y cambia a «Internet solo para buscar versiones» cuando lo activas.
 
 ## Requisitos
 
 - Windows 10 versión 1607 o posterior, o Windows 11. 32 o 64 bits.
 - .NET Framework 4.6.2 o posterior, que ya viene con esas versiones de Windows. No hay que instalar nada.
 - Una cuenta con permisos de administrador.
-- No necesita conexión a Internet. Única excepción, avisada en pantalla: la reparación `DISM /RestoreHealth` puede hacer que *Windows* descargue archivos de Windows Update.
+- No necesita conexión a Internet. Dos excepciones, ambas avisadas: el aviso opcional de versiones nuevas (apagado por defecto) y la reparación `DISM /RestoreHealth`, que puede hacer que *Windows* descargue archivos de Windows Update.
 
 ## Descarga y uso
 
@@ -188,7 +199,7 @@ Desinstalar TURBiX no deshace los cambios que aplicó en Windows: si quieres vol
 
 > **Aviso de SmartScreen.** Mientras el ejecutable no tenga firma digital, Windows puede mostrar «Windows protegió su PC». Pulsa *Más información → Ejecutar de todas formas*. Si lo prefieres, compílalo tú mismo desde el código.
 
-> **Antivirus.** Algún antivirus puede marcar TURBiX por error con una detección genérica: es un programa nuevo, sin firma, que pide permisos de administrador y cambia la configuración de Windows. TURBiX no se conecta a Internet y todo su código está en este repositorio. Si te pasa, puedes comprobar el archivo en VirusTotal, compilarlo tú mismo o avisar en [Issues](../../issues) para que lo reportemos al fabricante.
+> **Antivirus.** Algún antivirus puede marcar TURBiX por error con una detección genérica: es un programa nuevo, sin firma, que pide permisos de administrador y cambia la configuración de Windows. TURBiX no se conecta a Internet por defecto (la única excepción es el aviso opcional de versiones nuevas) y todo su código está en este repositorio. Si te pasa, puedes comprobar el archivo en VirusTotal, compilarlo tú mismo o avisar en [Issues](../../issues) para que lo reportemos al fabricante.
 
 > **Varios usuarios.** Los ajustes por usuario (por ejemplo, el ID de publicidad) se aplican a la cuenta que ejecuta TURBiX. En un equipo con varias cuentas, ejecútalo desde cada una.
 
@@ -238,10 +249,10 @@ Porque casi todo lo que hace (servicios, tareas programadas, configuración del 
 No. Los ajustes quedan aplicados aunque cierres TURBiX. Solo hace falta que siga abierto junto al reloj si quieres la limpieza automática de memoria.
 
 **¿Envía algún dato?**
-Ninguno. TURBiX no tiene código de red: ni estadísticas, ni actualizaciones automáticas, ni cuentas.
+Ninguno. Ni estadísticas, ni cuentas, ni telemetría. Su única función de red es un aviso opcional de versiones nuevas, apagado por defecto, que le pregunta a GitHub cuál es la última versión y no envía nada de tu equipo.
 
 **¿Cómo actualizo?**
-Descarga la versión nueva. Con el instalador, instala encima: conserva ajustes y copias de seguridad. Con la versión portable, reemplaza el archivo.
+Descarga la versión nueva. Si activas el aviso de versiones en Ajustes, TURBiX te avisa cuando hay una y qué trae. Con el instalador, instala encima: conserva ajustes y copias de seguridad. Con la versión portable, reemplaza el archivo.
 
 ## Limitaciones conocidas
 

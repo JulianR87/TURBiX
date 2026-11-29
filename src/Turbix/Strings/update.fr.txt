@@ -1,0 +1,27 @@
+# Update check (optional, off by default) and its setting.
+update.title = Une nouvelle version de TURBiX est disponible
+update.text = TURBiX {0} est disponible. Vous avez la {1}.
+update.notes = Ce qu’elle apporte :
+update.more = …et {0} autres nouveautés sur la page de téléchargement.
+update.noNotes = La liste des nouveautés n’a pas pu être chargée. Elle est sur la page de téléchargement.
+update.open = Ouvrir le téléchargement
+update.later = Plus tard
+update.toast = TURBiX {0} est disponible. Ouvrez TURBiX pour voir ce qu’elle apporte.
+update.checking = Recherche…
+update.status.available = Une nouvelle version est disponible : {0}.
+update.status.upToDate = Vous avez la dernière version ({0}).
+update.status.failed = Impossible de joindre GitHub. Vérifiez votre connexion Internet et réessayez.
+update.log.on = Recherche de nouvelles versions activée : à l’ouverture, TURBiX interroge GitHub.
+update.log.off = Recherche de nouvelles versions désactivée. TURBiX n’utilise pas Internet.
+update.log.found = Une nouvelle version est disponible : {0}.
+update.log.failed = Impossible de rechercher de nouvelles versions : {0}
+update.log.notesFailed = Impossible de lire la liste des nouveautés de la nouvelle version : {0}
+update.log.openFailed = Impossible d’ouvrir la page de téléchargement : {0}
+settings.section.updates = Mises à jour
+settings.updates.title = Me prévenir quand une nouvelle version sort
+settings.updates.text = À l’ouverture, TURBiX interroge GitHub. C’est la seule fonction qui utilise Internet, et elle est désactivée par défaut.
+settings.updates.help = TURBiX n’utilise Internet pour rien d’autre. Si vous activez cette option, à l’ouverture il envoie deux requêtes HTTPS à GitHub : la dernière publication du projet (son numéro de version) et la liste des nouveautés dans votre langue. Il n’envoie rien de votre PC, ni votre nom, ni vos réglages. GitHub voit votre adresse IP, comme lors de toute visite.\n\nSi une version plus récente existe, un avis indique ce qu’elle apporte et un bouton ouvre la page de téléchargement. TURBiX ne télécharge ni n’installe jamais rien tout seul : la mise à jour, c’est vous qui la faites.\n\nL’avis n’apparaît qu’une fois par version. Si vous désactivez l’option, TURBiX cesse de se connecter à Internet.
+settings.updates.now.title = Rechercher maintenant
+settings.updates.now.button = Rechercher
+settings.updates.now.help = Interroge GitHub une fois, maintenant, même si la recherche automatique est désactivée. Il ne se connecte que lorsque vous appuyez sur le bouton.
+common.internetUpdates = Internet seulement pour les mises à jour

@@ -6,7 +6,7 @@ shell.minimize = Minimieren
 shell.maximize = Maximieren
 shell.restoreDown = Verkleinern
 shell.help = Hilfe
-shell.status.help = Administratormodus: TURBiX hat die Berechtigungen, die Windows verlangt, um Systemeinstellungen zu ändern und temporäre Dateien zu löschen. Steht dort „Keine Administratorrechte“, schließen Sie TURBiX und öffnen Sie es erneut, wobei Sie die Windows-Abfrage bestätigen.\n\nNutzt kein Internet: TURBiX verbindet sich mit keinem Server. Es sendet keine Daten, hat keine Telemetrie und keine Werbung und lädt nichts herunter. Mit Ihrer Verbindung hat das nichts zu tun: Ihr Internet funktioniert ganz normal weiter.\n\nDarunter steht die installierte Version. Ihre Änderungen finden Sie unter „Neuigkeiten“.
+shell.status.help = Administratormodus: TURBiX hat die Berechtigungen, die Windows verlangt, um Systemeinstellungen zu ändern und temporäre Dateien zu löschen. Steht dort „Keine Administratorrechte“, schließen Sie TURBiX und öffnen Sie es erneut, wobei Sie die Windows-Abfrage bestätigen.\n\nNutzt kein Internet: TURBiX verbindet sich mit keinem Server. Es sendet keine Daten, hat weder Telemetrie noch Werbung und lädt nichts herunter. Die einzige Ausnahme ist optional und standardmäßig aus: der Hinweis auf neue Versionen unter Einstellungen › Updates. Wenn du ihn einschaltest, steht hier „Internet nur für Update-Suche“. Das hat nichts mit deiner Verbindung zu tun: Dein Internet funktioniert ganz normal weiter.\n\nDarunter steht die installierte Version. Ihre Änderungen finden Sie unter „Neuigkeiten“.
 shell.busy.dontClose = Schließen Sie TURBiX nicht und schalten Sie den PC nicht aus, bis die Aufgabe abgeschlossen ist.
 shell.busyClose.title = Eine Aufgabe läuft noch
 shell.busyClose.text = TURBiX arbeitet gerade. Wenn Sie es jetzt schließen, könnte der PC in einem halbfertigen Zustand bleiben (zum Beispiel mit angehaltenen Windows-Diensten).\n\nBitte warten Sie, bis es fertig ist, danach lässt sich das Fenster sofort schließen.
@@ -148,11 +148,11 @@ core.settings.saveFailed = Die Einstellung „{0}“ konnte nicht gespeichert we
 
 # --- Über
 about.subtitle = Datenschutz und Bereinigung für Windows 10 und 11
-about.facts = Open Source · MIT-Lizenz · Keine Installation · Nutzt kein Internet
+about.facts = Open Source · MIT-Lizenz · Keine Installation · Internet nur, wenn du den Update-Hinweis einschaltest
 about.principles = Unsere Grundsätze
 about.principle.security = Wir deaktivieren nie Windows Update, Microsoft Defender, SmartScreen oder die Firewall und ändern nie die hosts-Datei.
 about.principle.revert = Jede Änderung wird vor dem Anwenden gesichert und lässt sich unter „Wiederherstellen“ rückgängig machen.
-about.principle.noInternet = TURBiX verbindet sich nicht mit dem Internet und sammelt keinerlei Daten. Ein Datenschutz-Tool sollte Sie nicht ausspionieren.
+about.principle.noInternet = TURBiX sammelt keine Daten und verbindet sich ab Werk nicht mit dem Internet. Es gibt genau eine optionale Funktion, standardmäßig aus: der Hinweis auf neue Versionen. Wenn du sie einschaltest, fragt TURBiX beim Start GitHub ab und sendet nichts von deinem PC. Ein Datenschutz-Tool sollte dich nicht ausspionieren.
 about.principle.personal = Ihre Dokumente, Fotos, Kennwörter, Cookies und Ihr Verlauf werden nie gelöscht.
 about.principle.honest = Jede Option erklärt über ihre „?“-Schaltfläche, was sie tut. Keine Tricks und keine falschen Versprechen wie „PC 300 % schneller“.
 about.data.title = Wo TURBiX seine Daten speichert

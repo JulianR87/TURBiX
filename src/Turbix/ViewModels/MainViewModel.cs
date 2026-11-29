@@ -70,6 +70,7 @@ namespace Turbix.ViewModels
             InitHome();
             InitSpace();
             InitBench();
+            InitUpdates();
             InitTools();
             InitHealth();
             InitApps();

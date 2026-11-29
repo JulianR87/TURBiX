@@ -4,6 +4,10 @@ Este archivo se muestra dentro de TURBiX, en la sección «Novedades». Cada ver
 con los cambios relevantes contados de forma breve. Cada versión empieza con
 `## X.Y.Z` (sin fecha) y cada cambio es una viñeta `- **Título.** Descripción breve.`
 
+## 1.2.8
+
+- **Aviso de versión nueva (opcional).** Si lo activas en Ajustes › Actualizaciones, al abrir TURBiX consulta GitHub y, si hay una versión más nueva, te avisa con lo que trae, en tu idioma. Viene apagado: es lo único de TURBiX que usaría Internet, no envía nada de tu equipo y nunca descarga ni instala solo. También hay un botón «Buscar ahora».
+
 ## 1.2.7
 
 - **Nueva sección «Benchmark».** Mide el procesador (un núcleo y todos), la memoria RAM, la velocidad del disco, la gráfica y el propio Windows: memoria en uso, procesos, servicios y cuánto tarda en abrir un programa. Guarda una medición como referencia antes de optimizar y, al volver a medir, verás cuánto cambió cada valor. Son pruebas propias de TURBiX: no usan programas externos ni Internet, y la del disco borra su archivo temporal al terminar.

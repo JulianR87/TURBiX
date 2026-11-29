@@ -1,0 +1,27 @@
+# Update check (optional, off by default) and its setting.
+update.title = A new version of TURBiX is available
+update.text = TURBiX {0} is now available. You have {1}.
+update.notes = What it brings:
+update.more = …and {0} more changes on the download page.
+update.noNotes = The list of changes could not be loaded. You can read it on the download page.
+update.open = Open the download page
+update.later = Later
+update.toast = TURBiX {0} is now available. Open TURBiX to see what it brings.
+update.checking = Checking…
+update.status.available = A new version is available: {0}.
+update.status.upToDate = You have the latest version ({0}).
+update.status.failed = Couldn’t reach GitHub. Check your internet connection and try again.
+update.log.on = Update check turned on: TURBiX will check GitHub when it opens.
+update.log.off = Update check turned off. TURBiX does not use the internet.
+update.log.found = A new version is available: {0}.
+update.log.failed = Could not check for new versions: {0}
+update.log.notesFailed = Could not read the list of changes of the new version: {0}
+update.log.openFailed = Could not open the download page: {0}
+settings.section.updates = Updates
+settings.updates.title = Tell me when a new version is out
+settings.updates.text = When TURBiX opens it checks GitHub. It is the only thing that uses the internet, and it is off by default.
+settings.updates.help = TURBiX uses the internet for nothing else. If you turn this on, when it opens it makes two HTTPS requests to GitHub: the project’s latest release (its version number) and the list of changes in your language. It sends nothing from your PC, not your name and not your settings. GitHub sees your IP address, as on any visit.\n\nIf a newer version exists, a notice shows what it brings and a button opens the download page. TURBiX never downloads or installs anything by itself: you do the update.\n\nIt tells you once per version. If you turn it off, TURBiX goes back to not connecting to the internet at all.
+settings.updates.now.title = Check now
+settings.updates.now.button = Check now
+settings.updates.now.help = Checks GitHub once, right now, even if the automatic check is off. It only connects when you press the button.
+common.internetUpdates = Internet only to check for updates

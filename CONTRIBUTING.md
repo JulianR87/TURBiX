@@ -18,7 +18,7 @@ You need the [.NET SDK](https://dotnet.microsoft.com/download) (6 or later). Run
 
 ## Rules for code
 
-1. **It has to work on any PC with a clean Windows 10 (1607+) or 11.** No downloads, no extra packages, no PowerShell inside the program, no Internet access.
+1. **It has to work on any PC with a clean Windows 10 (1607+) or 11.** No downloads, no extra packages, no PowerShell inside the program, no Internet access (the only exception is the optional update notice, off by default: don’t add other network features).
 2. **Everything can be undone.** A tweak saves the original value first and can be reverted from **Restore**.
 3. **Security is never touched.** Nothing that turns off Windows Update, Microsoft Defender, SmartScreen or the firewall, and no “tricks” that break things.
 4. **No hard-coded text.** Every visible text goes in `Strings`, in all six languages. `python tools/check_strings.py` must print `OK`.

@@ -4,6 +4,10 @@ This file is shown inside TURBiX, on the “What's new” page. Each version has
 with the changes that matter, kept short. Each version starts with
 `## X.Y.Z` (no date) and each change is a bullet `- **Title.** Short description.`
 
+## 1.2.8
+
+- **New-version notice (optional).** If you turn it on in Settings › Updates, TURBiX checks GitHub when it opens and, if a newer version exists, tells you what it brings, in your language. It is off by default: it is the only thing in TURBiX that would use the internet, it sends nothing from your PC and it never downloads or installs anything by itself. There is also a “Check now” button.
+
 ## 1.2.7
 
 - **New “Benchmark” section.** Measures the processor (one core and all of them), memory, disk speed, graphics and Windows itself: memory in use, processes, services and how long it takes to open a program. Save a measurement as the reference before optimizing and, when you measure again, you'll see how much each value changed. These are TURBiX's own tests: they don't use external programs or the Internet, and the disk test deletes its temporary file when it finishes.

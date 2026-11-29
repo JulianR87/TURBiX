@@ -6,7 +6,7 @@ shell.minimize = Réduire
 shell.maximize = Agrandir
 shell.restoreDown = Niveau inférieur
 shell.help = Aide
-shell.status.help = Mode administrateur : TURBiX dispose des autorisations que Windows exige pour modifier les paramètres du système et supprimer les fichiers temporaires. S’il affiche « Sans droits d’administrateur », fermez TURBiX et rouvrez-le en acceptant l’avertissement de Windows.\n\nN’utilise pas Internet : TURBiX ne se connecte à aucun serveur. Il n’envoie aucune donnée, n’a ni télémétrie ni publicité et ne télécharge rien. Cela n’a rien à voir avec votre connexion : votre accès à Internet fonctionne normalement.\n\nEn dessous, la version installée. Ses modifications sont dans « Nouveautés ».
+shell.status.help = Mode administrateur : TURBiX dispose des autorisations que Windows exige pour modifier les paramètres du système et supprimer les fichiers temporaires. S’il affiche « Sans droits d’administrateur », fermez TURBiX et rouvrez-le en acceptant l’avertissement de Windows.\n\nN’utilise pas Internet : TURBiX ne se connecte à aucun serveur. Il n’envoie aucune donnée, n’a ni télémétrie ni publicité et ne télécharge rien. La seule exception est facultative et désactivée par défaut : l’avis de nouvelle version, dans Paramètres › Mises à jour. Si vous l’activez, cette ligne indiquera « Internet seulement pour les mises à jour ». Cela n’a rien à voir avec votre connexion : votre Internet continue de fonctionner normalement.\n\nEn dessous, la version installée. Ses modifications sont dans « Nouveautés ».
 shell.busy.dontClose = Ne fermez pas TURBiX et n’éteignez pas l’ordinateur avant la fin de la tâche.
 shell.busyClose.title = Une tâche est en cours
 shell.busyClose.text = TURBiX est en train de travailler. Le fermer maintenant pourrait laisser l’ordinateur à mi-chemin (par exemple avec des services Windows arrêtés).\n\nAttendez la fin : la fenêtre pourra être fermée dès que ce sera terminé.
@@ -148,11 +148,11 @@ core.settings.saveFailed = Impossible d’enregistrer la préférence « {0} » 
 
 # --- À propos
 about.subtitle = Confidentialité et nettoyage pour Windows 10 et 11
-about.facts = Open source · Licence MIT · Sans installation · N’utilise pas Internet
+about.facts = Open source · Licence MIT · Sans installation · Internet seulement si vous activez l’avis de mise à jour
 about.principles = Nos principes
 about.principle.security = Nous ne désactivons jamais Windows Update, Microsoft Defender, SmartScreen ni le pare-feu, et nous ne modifions jamais le fichier hosts.
 about.principle.revert = Chaque modification est sauvegardée avant d’être appliquée et peut être annulée depuis « Restaurer ».
-about.principle.noInternet = TURBiX ne se connecte pas à Internet et ne collecte aucune donnée. Un outil de confidentialité ne doit pas vous espionner.
+about.principle.noInternet = TURBiX ne collecte aucune donnée et, par défaut, ne se connecte pas à Internet. Il n’y a qu’une fonction facultative, désactivée par défaut : vous prévenir des nouvelles versions. Si vous l’activez, à l’ouverture il interroge GitHub et n’envoie rien de votre PC. Un outil de confidentialité ne doit pas vous espionner.
 about.principle.personal = Vos documents, photos, mots de passe, cookies et historique ne sont jamais supprimés.
 about.principle.honest = Chaque option explique ce qu’elle fait avec son bouton « ? ». Pas de tours de passe-passe ni de fausses promesses du genre « PC 300 % plus rapide ».
 about.data.title = Où TURBiX enregistre ses données

@@ -4,6 +4,10 @@ Diese Datei wird in TURBiX auf der Seite „Neuigkeiten“ angezeigt. Jede Versi
 mit den wichtigen Änderungen in Kurzform. Jede Version beginnt mit
 `## X.Y.Z` (ohne Datum) und jede Änderung ist ein Punkt `- **Titel.** Kurze Beschreibung.`
 
+## 1.2.8
+
+- **Hinweis auf neue Versionen (optional).** Wenn du ihn unter Einstellungen › Updates einschaltest, fragt TURBiX beim Start GitHub ab und zeigt dir bei einer neueren Version in deiner Sprache, was sie bringt. Er ist standardmäßig aus: Es ist das Einzige in TURBiX, das das Internet nutzen würde, es sendet nichts von deinem PC und lädt oder installiert nie etwas von selbst. Dazu gibt es die Schaltfläche „Jetzt suchen“.
+
 ## 1.2.7
 
 - **Neuer Bereich „Benchmark“.** Misst den Prozessor (ein Kern und alle Kerne), den Arbeitsspeicher, die Geschwindigkeit des Laufwerks, die Grafik und Windows selbst: belegten Arbeitsspeicher, Prozesse, Dienste und wie lange das Öffnen eines Programms dauert. Speichern Sie vor dem Optimieren eine Messung als Referenz. Bei der nächsten Messung sehen Sie, wie stark sich jeder Wert geändert hat. Es sind eigene Tests von TURBiX: Sie nutzen keine externen Programme und kein Internet, und der Laufwerkstest löscht seine temporäre Datei am Ende.

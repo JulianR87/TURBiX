@@ -293,6 +293,53 @@
       </Border>
 
       <!-- ============================================================ Datos -->
+      <!-- ============================================================ Actualizaciones (lo único que usa Internet) -->
+      <Border Style="{StaticResource Card}" Margin="0,16,0,0">
+        <StackPanel>
+          <DockPanel>
+            <Border Style="{StaticResource SectionIcon}">
+              <TextBlock Style="{StaticResource Icon}" Text="&#xE895;" HorizontalAlignment="Center" Foreground="{DynamicResource AccentText}"/>
+            </Border>
+            <TextBlock Text="{l:T settings.section.updates}" Style="{StaticResource H2}" VerticalAlignment="Center"/>
+          </DockPanel>
+
+          <Grid Style="{StaticResource SettingRow}" Margin="0,18,0,0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center" Margin="0,0,20,0">
+              <TextBlock Text="{l:T settings.updates.title}" Style="{StaticResource SettingTitle}"/>
+              <TextBlock Text="{l:T settings.updates.text}" Style="{StaticResource SettingText}"/>
+            </StackPanel>
+            <ToggleButton Grid.Column="1" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding CheckUpdates, Mode=TwoWay}" Margin="0,0,14,0"/>
+            <c:HelpTip Grid.Column="2" VerticalAlignment="Center" Title="{l:T settings.updates.title}" Text="{l:T settings.updates.help}"/>
+          </Grid>
+
+          <Border Style="{StaticResource SettingDivider}"/>
+
+          <Grid Style="{StaticResource SettingRow}">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center" Margin="0,0,20,0">
+              <TextBlock Text="{l:T settings.updates.now.title}" Style="{StaticResource SettingTitle}"/>
+              <TextBlock Text="{Binding UpdateStatusText}" Style="{StaticResource SettingText}"/>
+            </StackPanel>
+            <Button Grid.Column="1" Command="{Binding CheckUpdateNowCommand}" Padding="14,7" FontSize="12.5" Margin="0,0,14,0" VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Style="{StaticResource Icon}" Text="&#xE895;" FontSize="12"/>
+                <TextBlock Text="{l:T settings.updates.now.button}" Margin="8,0,0,0"/>
+              </StackPanel>
+            </Button>
+            <c:HelpTip Grid.Column="2" VerticalAlignment="Center" Title="{l:T settings.updates.now.title}" Text="{l:T settings.updates.now.help}"/>
+          </Grid>
+        </StackPanel>
+      </Border>
+
       <Border Style="{StaticResource Card}" Margin="0,16,0,0">
         <StackPanel>
           <DockPanel>

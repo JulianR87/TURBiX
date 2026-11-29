@@ -1,0 +1,27 @@
+# Update check (optional, off by default) and its setting.
+update.title = Es gibt eine neue Version von TURBiX
+update.text = TURBiX {0} ist verfügbar. Du hast {1}.
+update.notes = Das ist neu:
+update.more = …und {0} weitere Neuerungen auf der Download-Seite.
+update.noNotes = Die Liste der Neuerungen konnte nicht geladen werden. Du findest sie auf der Download-Seite.
+update.open = Download öffnen
+update.later = Später
+update.toast = TURBiX {0} ist verfügbar. Öffne TURBiX, um zu sehen, was neu ist.
+update.checking = Suche läuft…
+update.status.available = Es gibt eine neue Version: {0}.
+update.status.upToDate = Du hast die neueste Version ({0}).
+update.status.failed = GitHub war nicht erreichbar. Prüfe deine Internetverbindung und versuche es erneut.
+update.log.on = Suche nach neuen Versionen eingeschaltet: Beim Start fragt TURBiX GitHub ab.
+update.log.off = Suche nach neuen Versionen ausgeschaltet. TURBiX nutzt das Internet nicht.
+update.log.found = Eine neue Version ist verfügbar: {0}.
+update.log.failed = Die Suche nach neuen Versionen ist fehlgeschlagen: {0}
+update.log.notesFailed = Die Neuerungen der neuen Version konnten nicht gelesen werden: {0}
+update.log.openFailed = Die Download-Seite konnte nicht geöffnet werden: {0}
+settings.section.updates = Updates
+settings.updates.title = Bei neuer Version benachrichtigen
+settings.updates.text = Beim Start fragt TURBiX GitHub ab. Das ist das Einzige, was das Internet nutzt, und es ist standardmäßig aus.
+settings.updates.help = TURBiX nutzt das Internet für nichts anderes. Wenn du das einschaltest, sendet es beim Start zwei HTTPS-Anfragen an GitHub: die neueste Veröffentlichung des Projekts (ihre Versionsnummer) und die Liste der Neuerungen in deiner Sprache. Es sendet nichts von deinem PC, weder deinen Namen noch deine Einstellungen. GitHub sieht wie bei jedem Besuch deine IP-Adresse.\n\nGibt es eine neuere Version, zeigt ein Hinweis, was sie bringt, und eine Schaltfläche öffnet die Download-Seite. TURBiX lädt oder installiert nie etwas von selbst: Das Update machst du.\n\nDer Hinweis erscheint nur einmal pro Version. Schaltest du es aus, verbindet sich TURBiX wieder gar nicht mit dem Internet.
+settings.updates.now.title = Jetzt suchen
+settings.updates.now.button = Jetzt suchen
+settings.updates.now.help = Fragt GitHub jetzt einmal ab, auch wenn die automatische Suche aus ist. Es verbindet sich nur, wenn du die Schaltfläche drückst.
+common.internetUpdates = Internet nur für Update-Suche
