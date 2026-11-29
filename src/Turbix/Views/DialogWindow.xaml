@@ -21,8 +21,10 @@
         <TextBlock x:Name="TitleText" Style="{StaticResource H2}" FontSize="17" Margin="14,0,0,0"
                    VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="340"/>
       </StackPanel>
-      <TextBlock x:Name="MessageText" Style="{StaticResource Muted}" FontSize="13.5" LineHeight="21"
-                 Foreground="{DynamicResource TextBody}" Margin="0,16,0,0"/>
+      <ScrollViewer x:Name="MessageScroll" VerticalScrollBarVisibility="Auto" Focusable="False" Margin="0,16,0,0">
+        <TextBlock x:Name="MessageText" Style="{StaticResource Muted}" FontSize="13.5" LineHeight="21" TextWrapping="Wrap"
+                   Foreground="{DynamicResource TextBody}" Margin="0,0,4,0"/>
+      </ScrollViewer>
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
         <Button x:Name="CancelButton" Content="{l:T common.cancel}" IsCancel="True" Margin="0,0,10,0" Click="OnCancel"/>
         <Button x:Name="OkButton" Style="{StaticResource PrimaryButton}" Content="{l:T common.ok}" IsDefault="True" Click="OnOk"/>

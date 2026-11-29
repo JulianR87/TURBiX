@@ -4,6 +4,10 @@ Ce fichier s’affiche dans TURBiX, sur la page « Nouveautés ». Chaque vers
 avec les changements utiles résumés en quelques mots. Chaque version commence par
 `## X.Y.Z` (sans date) et chaque changement est une puce `- **Titre.** Courte description.`
 
+## 1.2.9
+
+- **L’avis de nouvelle version affiche les nouveautés en entier.** Chaque nouveauté apparaît complète, avec son titre et sa description, et une longue liste défile dans l’avis.
+
 ## 1.2.8
 
 - **Avis de nouvelle version (facultatif).** Si vous l’activez dans Paramètres › Mises à jour, TURBiX interroge GitHub à l’ouverture et, s’il existe une version plus récente, vous indique ce qu’elle apporte, dans votre langue. Il est désactivé par défaut : c’est la seule chose de TURBiX qui utiliserait Internet, il n’envoie rien de votre PC et ne télécharge ni n’installe jamais rien tout seul. Il y a aussi un bouton « Rechercher maintenant ».

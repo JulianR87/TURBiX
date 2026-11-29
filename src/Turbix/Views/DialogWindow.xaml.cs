@@ -17,6 +17,8 @@ namespace Turbix.Views
         public void Setup(string title, string message, DialogKind kind, string okText, string cancelText)
         {
             TitleText.Text = title;
+            // Un texto largo (la lista de novedades) se ve completo; solo si no entra en la pantalla aparece la barra de desplazamiento.
+            MessageScroll.MaxHeight = System.Math.Max(220, SystemParameters.WorkArea.Height - 300);
             MessageText.Text = message;
             OkButton.Content = okText;
             if (cancelText == null) CancelButton.Visibility = Visibility.Collapsed;

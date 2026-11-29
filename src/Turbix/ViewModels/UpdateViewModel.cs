@@ -16,7 +16,6 @@ namespace Turbix.ViewModels
     /// </summary>
     public sealed partial class MainViewModel
     {
-        private const int MaxNotes = 6, MaxNoteChars = 170;
         private bool _checkUpdates, _checkingUpdate;
         private string _updateStatus = "";
 
@@ -114,21 +113,12 @@ namespace Turbix.ViewModels
             if (result.Notes.Count > 0)
             {
                 text.Append("\n\n").Append(L.T("update.notes"));
-                int shown = 0;
                 foreach (var item in result.Notes)
                 {
-                    if (shown == MaxNotes) break;
+                    // Cada mejora se muestra completa: título y descripción.
                     string line = item.HasText ? (item.Title ?? "").TrimEnd('.', ' ') + ". " + item.Text : item.Title;
-                    line = (line ?? "").Trim();
-                    if (line.Length > MaxNoteChars)
-                    {
-                        int cut = line.LastIndexOf(' ', MaxNoteChars);
-                        line = line.Substring(0, cut > MaxNoteChars / 2 ? cut : MaxNoteChars).TrimEnd(' ', ',', ';', ':') + "…";
-                    }
-                    text.Append("\n• ").Append(line);
-                    shown++;
+                    text.Append("\n\n• ").Append((line ?? "").Trim());
                 }
-                if (result.Notes.Count > shown) text.Append("\n").Append(L.F("update.more", result.Notes.Count - shown));
             }
             else
                 text.Append("\n\n").Append(L.T("update.noNotes"));

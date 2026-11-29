@@ -2,7 +2,6 @@
 update.title = A new version of TURBiX is available
 update.text = TURBiX {0} is now available. You have {1}.
 update.notes = What it brings:
-update.more = …and {0} more changes on the download page.
 update.noNotes = The list of changes could not be loaded. You can read it on the download page.
 update.open = Open the download page
 update.later = Later

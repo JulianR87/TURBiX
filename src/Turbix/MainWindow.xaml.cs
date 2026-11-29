@@ -476,7 +476,7 @@ namespace Turbix
         {
             var sample = new UpdateResult { Status = UpdateStatus.Available, Version = "1.2.9" };
             var releases = Changelog.Load();
-            if (releases.Count > 0) sample.Notes.AddRange(releases[0].Items);
+            for (int i = 0; i < releases.Count && i < 3; i++) sample.Notes.AddRange(releases[i].Items);
             await DialogWindow.RenderToAsync(path, L.T("update.title"), TurbixUpdateText(sample), DialogKind.Question,
                                               L.T("update.open"), L.T("update.later"));
         }

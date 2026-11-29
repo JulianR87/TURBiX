@@ -4,6 +4,10 @@ This file is shown inside TURBiX, on the “What's new” page. Each version has
 with the changes that matter, kept short. Each version starts with
 `## X.Y.Z` (no date) and each change is a bullet `- **Title.** Short description.`
 
+## 1.2.9
+
+- **The new-version notice shows the full list of changes.** Every change appears in full, with its title and description, and a long list scrolls inside the notice.
+
 ## 1.2.8
 
 - **New-version notice (optional).** If you turn it on in Settings › Updates, TURBiX checks GitHub when it opens and, if a newer version exists, tells you what it brings, in your language. It is off by default: it is the only thing in TURBiX that would use the internet, it sends nothing from your PC and it never downloads or installs anything by itself. There is also a “Check now” button.

@@ -4,6 +4,10 @@ Diese Datei wird in TURBiX auf der Seite „Neuigkeiten“ angezeigt. Jede Versi
 mit den wichtigen Änderungen in Kurzform. Jede Version beginnt mit
 `## X.Y.Z` (ohne Datum) und jede Änderung ist ein Punkt `- **Titel.** Kurze Beschreibung.`
 
+## 1.2.9
+
+- **Der Hinweis auf neue Versionen zeigt die Neuerungen vollständig.** Jede Neuerung erscheint komplett mit Titel und Beschreibung, und eine lange Liste lässt sich im Hinweis scrollen.
+
 ## 1.2.8
 
 - **Hinweis auf neue Versionen (optional).** Wenn du ihn unter Einstellungen › Updates einschaltest, fragt TURBiX beim Start GitHub ab und zeigt dir bei einer neueren Version in deiner Sprache, was sie bringt. Er ist standardmäßig aus: Es ist das Einzige in TURBiX, das das Internet nutzen würde, es sendet nichts von deinem PC und lädt oder installiert nie etwas von selbst. Dazu gibt es die Schaltfläche „Jetzt suchen“.

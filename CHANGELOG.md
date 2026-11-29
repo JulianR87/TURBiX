@@ -4,6 +4,10 @@ Este archivo se muestra dentro de TURBiX, en la sección «Novedades». Cada ver
 con los cambios relevantes contados de forma breve. Cada versión empieza con
 `## X.Y.Z` (sin fecha) y cada cambio es una viñeta `- **Título.** Descripción breve.`
 
+## 1.2.9
+
+- **El aviso de versión nueva muestra las novedades completas.** Cada mejora aparece entera, con su título y su descripción, y si la lista es larga se puede desplazar dentro del aviso.
+
 ## 1.2.8
 
 - **Aviso de versión nueva (opcional).** Si lo activas en Ajustes › Actualizaciones, al abrir TURBiX consulta GitHub y, si hay una versión más nueva, te avisa con lo que trae, en tu idioma. Viene apagado: es lo único de TURBiX que usaría Internet, no envía nada de tu equipo y nunca descarga ni instala solo. También hay un botón «Buscar ahora».
