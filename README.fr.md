@@ -94,14 +94,21 @@ Facultatifs : cache des shaders · miniatures · installateurs de pilotes · Cor
 
 TURBiX commence par **analyser** (lecture seule) et affiche la place occupée par chaque catégorie, vous décidez ensuite quoi nettoyer.
 
+**Espace disque.** Un onglet à part mesure la place occupée par chaque dossier d’un disque, pour voir où l’espace est parti. On entre dans les dossiers d’un clic et on peut les ouvrir dans l’Explorateur de fichiers. Lecture seule : rien n’y est supprimé ni déplacé.
+
 ### Performances
 
 - **Démarrage de Windows.** Affiche les programmes qui s’ouvrent tout seuls à l’ouverture de session (Registre, dossier Démarrage et applications du Microsoft Store) et permet de les activer ou de les désactiver avec un interrupteur. C’est le même mécanisme que celui du Gestionnaire des tâches : rien n’est désinstallé.
 - **Processus.** Tous les processus ouverts, comme dans le Gestionnaire des tâches, avec processeur, mémoire et threads. Les processus lancés par chaque programme se déplient en dessous de lui, chaque « Hôte de service » indique quel service il exécute, et vous pouvez arrêter une tâche (les processus dont Windows a besoin sont verrouillés).
 - **Mémoire vive.** Utilisation en direct, programmes qui en occupent le plus, bouton pour libérer la mémoire (il réduit les plages de travail et vide la mémoire en attente) et nettoyage automatique toutes les 5, 10, 15, 30 ou 60 minutes tant que TURBiX est ouvert, même s’il n’est qu’à côté de l’horloge. Une notification Windows indique la quantité de mémoire libérée. Libérer la mémoire aide quand elle est presque pleine, cela n’accélère pas un PC qui en a largement assez.
 - **Jeux.** 13 réglages : Mode Jeu, enregistrement en arrière-plan (Game DVR), notifications de la Game Bar, raccourcis d’accessibilité, accélération de la souris\*, priorité multimédia, planification du GPU à accélération matérielle\*, mode « Performances élevées »\*, limitation de l’alimentation\*, Edge en arrière-plan, applications du Store en arrière-plan\*, widgets\* et effets visuels\*.
+- **Mode turbo.** Utilise le mode d’alimentation « Performances élevées » uniquement pendant que vous jouez ou faites une tâche lourde, puis revient au mode précédent quand vous le désactivez ou fermez TURBiX. Il peut s’activer tout seul quand un jeu passe en plein écran (jamais sur batterie), et il est aussi dans Accueil et sur l’icône à côté de l’horloge.
 
 Sont laissées de côté, volontairement, les « astuces » qui cassent des choses ou ne servent à rien : arrêter les services Xbox, SysMain ou le fichier d’échange, les modifications de `bcdedit` et tout ce qui affaiblit la sécurité.
+
+### Benchmark
+
+Des tests propres à TURBiX, sans programme externe ni Internet, pour comparer le PC avec lui-même avant et après l’optimisation : processeur (un cœur et tous les cœurs), mémoire vive (copie et temps d’accès), disque (lecture et écriture séquentielles et aléatoires de 4 Ko), carte graphique (Direct3D 11, hors écran) et système (mémoire utilisée, processus, threads, services, temps d’ouverture d’un programme et petits fichiers). Vous enregistrez une mesure comme **référence** et la suivante montre l’écart pour chaque valeur. Les petits écarts sont affichés comme « Identique », car deux passes ne donnent jamais exactement le même résultat. Les points ne sont pas comparables à ceux d’autres programmes.
 
 ### Réseau
 

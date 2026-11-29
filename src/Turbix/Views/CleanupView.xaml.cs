@@ -1,5 +1,6 @@
 using System;
 using System.Globalization;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using Turbix.Localization;
@@ -11,6 +12,21 @@ namespace Turbix.Views
         public CleanupView()
         {
             InitializeComponent();
+        }
+
+        /// <summary>Cambia de pestaña: «clean» o «space».</summary>
+        public void ShowTab(string tab)
+        {
+            if (tab == "space") TabSpaceButton.IsChecked = true;
+            else TabCleanButton.IsChecked = true;
+        }
+
+        private void OnTab(object sender, RoutedEventArgs e)
+        {
+            if (TabClean == null || TabSpace == null) return;
+            bool space = ReferenceEquals(sender, TabSpaceButton);
+            TabSpace.Visibility = space ? Visibility.Visible : Visibility.Collapsed;
+            TabClean.Visibility = space ? Visibility.Collapsed : Visibility.Visible;
         }
     }
 

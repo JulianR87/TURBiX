@@ -4,6 +4,18 @@ Ce fichier s’affiche dans TURBiX, sur la page « Nouveautés ». Chaque vers
 avec les changements utiles résumés en quelques mots. Chaque version commence par
 `## X.Y.Z` (sans date) et chaque changement est une puce `- **Titre.** Courte description.`
 
+## 1.2.7
+
+- **Nouvelle section « Benchmark ».** Mesure le processeur (un cœur et tous les cœurs), la mémoire vive, la vitesse du disque, la carte graphique et Windows lui-même : mémoire utilisée, processus, services et temps d'ouverture d'un programme. Enregistrez une mesure comme référence avant d'optimiser : à la mesure suivante, vous verrez de combien chaque valeur a changé. Ce sont des tests propres à TURBiX : ils n'utilisent ni programme externe ni Internet, et le test de disque supprime son fichier temporaire à la fin.
+
+## 1.2.6
+
+- **Optimisation rapide complète.** En plus de la confidentialité et du nettoyage, elle applique maintenant les réglages recommandés pour les jeux et pour Windows. Dans Accueil, vous choisissez les parties à inclure et, avant de commencer, vous voyez la liste de ce qui sera fait.
+- **Mode turbo.** Utilise le mode d'alimentation « Performances élevées » uniquement pendant que vous jouez ou faites une tâche lourde, puis revient au mode précédent quand vous le désactivez ou fermez TURBiX. Il se trouve dans Performances › Jeux, dans Accueil et sur l'icône à côté de l'horloge, et peut s'activer tout seul quand un jeu passe en plein écran.
+- **Espace disque.** Nouvel onglet dans Nettoyage qui mesure la place occupée par chaque dossier, pour voir où l'espace est parti. Lecture seule : rien n'est supprimé ni déplacé.
+- **Accueil repensé.** Affiche en direct l'utilisation du processeur et de la mémoire, et le nombre de réglages de performances recommandés déjà actifs. La barre latérale est maintenant organisée en trois groupes.
+- **Anciens journaux.** Les journaux d'activité de plus de 90 jours sont supprimés automatiquement. Les sauvegardes ne sont pas touchées.
+
 ## 1.2.5
 
 - **Chiffres aussi pour Windows 11.** Le README et le site montrent maintenant ce qui a été mesuré sous Windows 11 avec l’optimisation complète : la mémoire au repos a baissé de 22 %, les processus de 14 % et les services de 7 %. Ce sont toujours des chiffres approximatifs issus d’un environnement virtuel.

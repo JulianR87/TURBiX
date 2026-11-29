@@ -144,3 +144,25 @@ cleanup.log.eventLogsCleared.one = {1} de {0} log limpo.
 cleanup.log.eventLogsCleared.other = {1} de {0} logs limpos.
 cleanup.log.dismRunning = Executando DISM /StartComponentCleanup (não feche o TURBiX)...
 cleanup.log.dismExit = O DISM terminou com o código {0}: {1}
+
+# ---------------------------------------------------------------- Espacio en disco
+cleanup.tab.clean = Limpar
+space.tab = Espaço em disco
+space.help = Mede quanto cada pasta de um disco ocupa, para você ver para onde foi o espaço. Clique em uma pasta para entrar nela e em “Subir” para voltar.\n\nSó lê: daqui o TURBiX não apaga nem move nada. Se encontrar algo de que não precisa mais, abra no Explorador de Arquivos e decida você. Não apague nada das pastas do Windows nem de Arquivos de Programas: para isso existem “Limpar” e “Aplicativos”.\n\nOs arquivos que estão só na nuvem (OneDrive sem baixar) contam 0. O tamanho da pasta do Windows aparece um pouco maior que o real, porque muitos dos arquivos dela estão vinculados em dois lugares ao mesmo tempo. As pastas que o Windows não deixa ler ficam marcadas.\n\nEm um disco grande pode levar alguns minutos.
+space.scan = Analisar
+space.drive = Disco {0}
+space.drive.detail = {0} livres de {1}
+space.busy = Medindo as pastas de {0}
+space.up = Subir
+space.openFolder = Abrir no Explorador de Arquivos
+space.reveal = Mostrar no Explorador de Arquivos
+space.empty = Escolha um disco para ver quais pastas e arquivos ocupam mais. A análise só lê: daqui o TURBiX não apaga nem move nada.
+space.files.one = {0} arquivo
+space.files.other = {0} arquivos
+space.smallFiles.one = {0} arquivo com menos de 1 MB
+space.smallFiles.other = {0} arquivos com menos de 1 MB
+space.otherFiles.one = mais {0} arquivo
+space.otherFiles.other = mais {0} arquivos
+space.incomplete = há partes que o Windows não deixa ler
+space.log.done = Espaço em disco: {0} analisado, {1} em uso.
+space.log.error = Não foi possível analisar o disco: {0}

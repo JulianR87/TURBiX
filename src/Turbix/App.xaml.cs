@@ -21,6 +21,15 @@ namespace Turbix
         {
             base.OnStartup(e);
 
+            // Prueba de la gráfica en un proceso aparte (ver Core/GpuBench.cs): mide, deja el resultado y termina.
+            string gpuOut = GetArg(e.Args, GpuBench.Arg);
+            if (gpuOut != null)
+            {
+                GpuBench.RunToFile(gpuOut);
+                Shutdown(0);
+                return;
+            }
+
             // Idioma de Windows (o --lang para las capturas de prueba). Fechas y números en el mismo idioma que los textos.
             L.Init(GetArg(e.Args, "--lang"));
             var culture = L.Culture;
@@ -344,6 +353,7 @@ namespace Turbix
         protected override void OnExit(ExitEventArgs e)
         {
             TrayIcon.Dispose();
+            try { (MainWindow as MainWindow)?.ViewModel.ShutdownTurbo(); } catch { }
             try { Turbix.ViewModels.NetworkViewModel.Shutdown(); } catch { }
             try { _showWait?.Unregister(null); _showSignal?.Dispose(); } catch { }
             try { _singleInstance?.ReleaseMutex(); } catch { }

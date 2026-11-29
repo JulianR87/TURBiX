@@ -1,10 +1,10 @@
 # Início (painel), diagnóstico, informações do sistema e Saúde. Português (Brasil).
 
 # ------------------------------------------------------------------ Início
-home.subtitle = Veja como está a privacidade e o espaço em disco do seu computador.
+home.subtitle = Veja como estão a privacidade, o desempenho e o espaço em disco do seu computador.
 home.quick.title = Otimização rápida
-home.quick.help = Aplica de uma vez todas as configurações de privacidade marcadas como recomendadas e limpa as categorias de arquivos recomendadas. São opções seguras para qualquer PC: o Windows Update, o Microsoft Defender e seus documentos não são tocados, e tudo pode ser desfeito em Restaurar.
-home.quick.text = Bloqueia a telemetria e os anúncios do Windows e libera espaço removendo arquivos temporários e cache. Seguro e reversível.
+home.quick.help = Aplica de uma vez os ajustes marcados como recomendados em Privacidade, Desempenho e Soluções e limpa as categorias de arquivos recomendadas. Com as caixas de “Incluir” você escolhe quais partes entram. Antes de começar, você vê a lista do que será feito.\n\nSão opções seguras para qualquer PC: o Windows Update, o Microsoft Defender e seus documentos não são tocados, e os ajustes podem ser desfeitos em Restaurar.
+home.quick.text = Aplica os ajustes recomendados de privacidade, desempenho e Windows e libera espaço removendo arquivos temporários e cache. Seguro e reversível.
 home.quick.chip.backup = Backup automático
 home.quick.chip.restorePoint = Ponto de restauração
 home.quick.chip.safe = Sem mexer no Windows Update nem no Defender
@@ -248,3 +248,13 @@ health.reg.doneWarn.title = Registro reparado com avisos
 # {0} = reparadas, {1} = com erro
 health.reg.doneWarn.text.one = {0} entrada reparada, {1} não puderam ser reparadas (os detalhes estão no Registro de atividades).
 health.reg.doneWarn.text.other = {0} entradas reparadas, {1} não puderam ser reparadas (os detalhes estão no Registro de atividades).
+
+# ---------------------------------------------------------------- Inicio: optimización completa, rendimiento y monitor en vivo
+home.quick.include = INCLUIR
+home.quick.include.windows = Ajustes do Windows
+home.perf.help = Porcentagem dos ajustes recomendados de jogos (em Desempenho) e do Windows (em Soluções) que já estão ativos neste computador. Os parciais contam pela metade, os opcionais e os que não se aplicam ao seu PC não entram na conta.\n\nNão é uma medida da velocidade do computador: só mostra quanto do recomendado já está feito.
+home.perf.summary.one = {1} de {0} ajuste recomendado ativo
+home.perf.summary.other = {1} de {0} ajustes recomendados ativos
+home.live.title = Ao vivo
+home.live.window = Últimos 2 minutos
+home.live.help = Uso do processador e da memória nos últimos dois minutos e espaço livre no disco onde está o Windows. Atualiza a cada 2 segundos, só enquanto você está nesta página.\n\nUm processador em 100% ou a memória acima de 85–90% por muito tempo explicam um computador lento. Em Desempenho › Processos você vê qual programa é o responsável.

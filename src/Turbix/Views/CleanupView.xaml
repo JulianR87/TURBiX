@@ -63,19 +63,171 @@
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto"/>
       <RowDefinition Height="Auto"/>
-      <RowDefinition Height="Auto"/>
       <RowDefinition Height="*"/>
-      <RowDefinition Height="Auto"/>
     </Grid.RowDefinitions>
 
     <StackPanel>
       <TextBlock Text="{l:T nav.cleanup}" Style="{StaticResource H1}"/>
-      <TextBlock Style="{StaticResource Muted}" Margin="0,4,0,18" TextWrapping="Wrap"
+      <TextBlock Style="{StaticResource Muted}" Margin="0,4,0,16" TextWrapping="Wrap"
                  Text="{l:T cleanup.subtitle}"/>
     </StackPanel>
 
+    <!-- Pestañas -->
+    <Border Grid.Row="1" Background="{DynamicResource Surface2}" BorderBrush="{DynamicResource Stroke}" BorderThickness="1"
+            CornerRadius="10" Padding="3" HorizontalAlignment="Left" Margin="0,0,0,16">
+      <StackPanel Orientation="Horizontal">
+        <RadioButton x:Name="TabCleanButton" Style="{StaticResource SegmentItem}" GroupName="CleanTab" Height="34" FontSize="13"
+                     MinWidth="130" Padding="18,0" Tag="&#xEA99;" Content="{l:T cleanup.tab.clean}" IsChecked="True" Checked="OnTab"/>
+        <RadioButton x:Name="TabSpaceButton" Style="{StaticResource SegmentItem}" GroupName="CleanTab" Height="34" FontSize="13"
+                     MinWidth="150" Padding="18,0" Tag="&#xEDA2;" Content="{l:T space.tab}" Checked="OnTab"/>
+      </StackPanel>
+    </Border>
+
+    <!-- ============================================================ Espacio en disco -->
+    <Grid x:Name="TabSpace" Grid.Row="2" Visibility="Collapsed">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+      </Grid.RowDefinitions>
+
+      <!-- Discos -->
+      <DockPanel Margin="0,0,0,14">
+        <c:HelpTip DockPanel.Dock="Right" VerticalAlignment="Top" Margin="10,10,0,0" Text="{l:T space.help}" Title="{l:T space.tab}"/>
+        <ItemsControl ItemsSource="{Binding SpaceDrives}" Focusable="False">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border Style="{StaticResource Card}" Padding="16,12" Margin="0,0,10,6" MinWidth="250">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                  </Grid.ColumnDefinitions>
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding Detail}" Style="{StaticResource Muted}" FontSize="12.5" Margin="0,2,0,6"/>
+                    <ProgressBar Value="{Binding UsedPercent, Mode=OneWay}" Maximum="100" Height="5"/>
+                  </StackPanel>
+                  <Button Grid.Column="1" Command="{Binding ScanCommand}" Margin="16,0,0,0" Padding="14,7" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                      <TextBlock Style="{StaticResource Icon}" Text="&#xE721;" FontSize="12"/>
+                      <TextBlock Text="{l:T space.scan}" Margin="8,0,0,0"/>
+                    </StackPanel>
+                  </Button>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </DockPanel>
+
+      <!-- Carpeta actual -->
+      <DockPanel Grid.Row="1" Margin="0,0,0,10" Visibility="{Binding HasSpaceScan, Converter={StaticResource BoolToVis}}">
+        <Button DockPanel.Dock="Left" Style="{StaticResource PillButton}" Command="{Binding SpaceUpCommand}" Margin="0,0,12,0">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Style="{StaticResource Icon}" Text="&#xE74A;" FontSize="12"/>
+            <TextBlock Text="{l:T space.up}" Margin="8,0,0,0"/>
+          </StackPanel>
+        </Button>
+        <Button DockPanel.Dock="Right" Style="{StaticResource PillButton}" Command="{Binding SpaceRevealCommand}" Margin="12,0,0,0">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Style="{StaticResource Icon}" Text="&#xE8DA;" FontSize="12"/>
+            <TextBlock Text="{l:T space.openFolder}" Margin="8,0,0,0"/>
+          </StackPanel>
+        </Button>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock Text="{Binding SpacePath}" FontFamily="{StaticResource MonoFont}" FontSize="12.5" TextTrimming="CharacterEllipsis"/>
+          <TextBlock Text="{Binding SpaceSummary}" Style="{StaticResource Muted}" FontSize="12" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+      </DockPanel>
+
+      <!-- Sin analizar todavía -->
+      <Border Grid.Row="2" Style="{StaticResource Card}" VerticalAlignment="Top" Padding="28"
+              Visibility="{Binding HasSpaceScan, Converter={StaticResource BoolToVis}, ConverterParameter=invert}">
+        <StackPanel HorizontalAlignment="Center" MaxWidth="560">
+          <TextBlock Style="{StaticResource Icon}" Text="&#xEDA2;" FontSize="28" Foreground="{DynamicResource TextDim}" HorizontalAlignment="Center"/>
+          <TextBlock Text="{l:T space.empty}" Style="{StaticResource Muted}" TextAlignment="Center" Margin="0,12,0,0"/>
+        </StackPanel>
+      </Border>
+
+      <ScrollViewer x:Name="SpaceScroll" Grid.Row="2" VerticalScrollBarVisibility="Auto" Focusable="False" Padding="0,0,10,0" Margin="0,0,-10,0"
+                    Visibility="{Binding HasSpaceScan, Converter={StaticResource BoolToVis}}">
+        <ItemsControl ItemsSource="{Binding SpaceItems}" Focusable="False" Margin="0,0,0,20">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border Padding="16,9">
+                <Border.Style>
+                  <Style TargetType="Border" BasedOn="{StaticResource RowCard}">
+                    <Setter Property="Cursor" Value="Arrow"/>
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding IsFolder}" Value="True">
+                        <Setter Property="Cursor" Value="Hand"/>
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </Border.Style>
+                <Border.InputBindings>
+                  <MouseBinding Gesture="LeftClick" Command="{Binding OpenCommand}"/>
+                </Border.InputBindings>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="140"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{Binding Glyph}" FontSize="16" Margin="2,0,14,0">
+                    <TextBlock.Style>
+                      <Style TargetType="TextBlock" BasedOn="{StaticResource Icon}">
+                        <Setter Property="Foreground" Value="{DynamicResource TextMuted}"/>
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding IsFolder}" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource AccentText}"/>
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </TextBlock.Style>
+                  </TextBlock>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Name}" FontSize="13.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding Detail}" Style="{StaticResource Muted}" FontSize="12" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
+                               Visibility="{Binding HasDetail, Converter={StaticResource BoolToVis}}"/>
+                  </StackPanel>
+                  <ProgressBar Grid.Column="2" Value="{Binding Percent, Mode=OneWay}" Maximum="100" Height="6" VerticalAlignment="Center" Margin="16,0,0,0"/>
+                  <TextBlock Grid.Column="3" Text="{Binding PercentText}" FontSize="12" Foreground="{DynamicResource TextDim}" MinWidth="46"
+                             TextAlignment="Right" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                  <TextBlock Grid.Column="4" Text="{Binding SizeText}" FontSize="13.5" FontWeight="SemiBold" MinWidth="84" TextAlignment="Right"
+                             VerticalAlignment="Center" Margin="10,0,10,0"/>
+                  <Grid Grid.Column="5" Width="30">
+                    <Button Style="{StaticResource RowIconButton}" Command="{Binding RevealCommand}" ToolTip="{l:T space.reveal}"
+                            Visibility="{Binding CanReveal, Converter={StaticResource BoolToVis}}">
+                      <TextBlock Style="{StaticResource Icon}" FontSize="13" Text="&#xE8DA;"/>
+                    </Button>
+                  </Grid>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Grid>
+
+    <!-- ============================================================ Limpiar -->
+    <Grid x:Name="TabClean" Grid.Row="2">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+
     <!-- Resumen -->
-    <Border Grid.Row="1" Style="{StaticResource Card}" Padding="22,16" Margin="0,0,0,14">
+    <Border Style="{StaticResource Card}" Padding="22,16" Margin="0,0,0,14">
       <Grid>
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto"/>
@@ -101,7 +253,7 @@
     </Border>
 
     <!-- Selección -->
-    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,12">
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,12">
       <TextBlock Text="{l:T common.quickSelect}" Foreground="{DynamicResource TextDim}" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="12.5"/>
       <Button Style="{StaticResource PillButton}" Content="{l:T common.recommended}" Command="{Binding SelectCleanupPresetCommand}" CommandParameter="recommended"/>
       <Button Style="{StaticResource PillButton}" Content="{l:T common.all}" Command="{Binding SelectCleanupPresetCommand}" CommandParameter="all"/>
@@ -109,11 +261,11 @@
       <c:HelpTip Margin="4,0,0,0" Text="{l:T cleanup.presets.help}"/>
     </StackPanel>
 
-    <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" Focusable="False" Padding="0,0,10,0" Margin="0,0,-10,0">
+    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Focusable="False" Padding="0,0,10,0" Margin="0,0,-10,0">
       <ItemsControl ItemsSource="{Binding CleanupItems}" ItemTemplate="{StaticResource CleanRow}" Focusable="False" Margin="0,0,0,8"/>
     </ScrollViewer>
 
-    <Border Grid.Row="4" BorderBrush="{DynamicResource Stroke}" BorderThickness="0,1,0,0" Padding="0,16,0,20" Margin="0,4,0,0">
+    <Border Grid.Row="3" BorderBrush="{DynamicResource Stroke}" BorderThickness="0,1,0,0" Padding="0,16,0,20" Margin="0,4,0,0">
       <DockPanel>
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
           <Button Command="{Binding AnalyzeCommand}" Margin="0,0,10,0" Padding="18,10">
@@ -135,5 +287,6 @@
         </StackPanel>
       </DockPanel>
     </Border>
+    </Grid>
   </Grid>
 </UserControl>

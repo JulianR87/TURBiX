@@ -94,14 +94,21 @@ Opcionais: cache de shaders · miniaturas · instaladores de drivers · Lixeira 
 
 Primeiro ele **analisa** (somente leitura) e mostra quanto cada categoria ocupa, depois você decide o que limpar.
 
+**Espaço em disco.** Uma aba separada mede quanto cada pasta de um disco ocupa, para ver para onde foi o espaço. Você entra nas pastas com um clique e pode abri-las no Explorador de Arquivos. Só lê: dali nada é apagado nem movido.
+
 ### Desempenho
 
 - **Inicialização do Windows.** Lista os programas que abrem sozinhos quando você entra no Windows (Registro, pasta Inicializar e aplicativos da Microsoft Store) e permite ativar ou desativar cada um com um botão. Usa o mesmo mecanismo do Gerenciador de Tarefas: não desinstala nada.
 - **Processos.** Todos os processos abertos, como no Gerenciador de Tarefas, com processador, memória e threads. Os processos que cada programa abre aparecem embaixo dele, cada “Host de Serviço” diz qual serviço executa e dá para finalizar uma tarefa (os processos de que o Windows precisa ficam bloqueados).
 - **Memória RAM.** Uso em tempo real, programas que mais ocupam, botão para liberar memória (reduz os conjuntos de trabalho e esvazia a lista em espera) e liberação automática a cada 5, 10, 15, 30 ou 60 minutos enquanto o TURBiX estiver aberto, mesmo que só ao lado do relógio. Ele avisa com uma notificação do Windows quanta memória liberou. Liberar memória ajuda quando ela está quase cheia, não acelera um computador que tem memória de sobra.
 - **Jogos.** 13 ajustes: Modo de Jogo, gravação em segundo plano (Game DVR), avisos da Xbox Game Bar, atalhos de acessibilidade, aceleração do mouse\*, prioridade multimídia, agendamento de GPU acelerado por hardware\*, plano “Alto desempenho”\*, limitação de energia\*, Edge em segundo plano, apps da Store em segundo plano\*, widgets\* e efeitos visuais\*.
+- **Modo turbo.** Usa o plano de energia “Alto desempenho” só enquanto você joga ou faz algo pesado e volta ao plano anterior ao desativar ou fechar o TURBiX. Pode ser ativado sozinho ao detectar um jogo em tela cheia (nunca na bateria) e também está no Início e no ícone ao lado do relógio.
 
 Ficam de fora, de propósito, os “truques” que quebram coisas ou não servem para nada: desligar os serviços do Xbox, o SysMain ou o arquivo de paginação, mudanças com `bcdedit` e qualquer coisa que enfraqueça a segurança.
+
+### Benchmark
+
+Testes próprios, sem programas externos nem Internet, para comparar o computador com ele mesmo antes e depois de otimizar: processador (um núcleo e todos), memória RAM (cópia e tempo de acesso), disco (leitura e gravação sequenciais e aleatórias de 4 KB), placa de vídeo (Direct3D 11, fora da tela) e sistema (memória em uso, processos, threads, serviços, tempo para abrir um programa e arquivos pequenos). Você salva uma medição como **referência** e a seguinte mostra a diferença de cada valor. Diferenças pequenas aparecem como “Igual”, porque duas execuções nunca dão exatamente o mesmo resultado. Os pontos não são comparáveis com os de outros programas.
 
 ### Rede
 

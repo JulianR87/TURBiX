@@ -317,13 +317,44 @@
         <RowDefinition Height="Auto"/>
       </Grid.RowDefinitions>
 
-      <Border Background="{DynamicResource NoteBg}" BorderBrush="{DynamicResource NoteStroke}" BorderThickness="1" CornerRadius="10"
-              Padding="14,11" Margin="0,0,0,14">
-        <DockPanel>
-          <TextBlock Style="{StaticResource Icon}" Text="&#xE946;" Foreground="{DynamicResource AccentText}" VerticalAlignment="Top" Margin="0,1,12,0"/>
-          <TextBlock Style="{StaticResource Muted}" Foreground="{DynamicResource NoteText}" FontSize="12.5"
-                     TextWrapping="Wrap" Text="{l:T gaming.note}"/>
-        </DockPanel>
+      <!-- Modo turbo: plan «Alto rendimiento» solo mientras hace falta (Core/TurboMode.cs) -->
+      <Border Style="{StaticResource RowCard}" Cursor="Arrow" Margin="0,0,0,14">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <Border Style="{StaticResource IconTile}" Margin="0,0,14,0" VerticalAlignment="Top">
+            <TextBlock Style="{StaticResource Icon}" Text="&#xE945;" HorizontalAlignment="Center" Foreground="{DynamicResource AccentText}"/>
+          </Border>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <WrapPanel>
+              <TextBlock Text="{l:T turbo.title}" FontSize="14" FontWeight="SemiBold" Margin="0,0,10,0"/>
+              <TextBlock Text="{Binding TurboStatus}" FontSize="12.5" VerticalAlignment="Center">
+                <TextBlock.Style>
+                  <Style TargetType="TextBlock">
+                    <Setter Property="Foreground" Value="{DynamicResource TextDim}"/>
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding TurboActive}" Value="True">
+                        <Setter Property="Foreground" Value="{DynamicResource AccentText}"/>
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </TextBlock.Style>
+              </TextBlock>
+            </WrapPanel>
+            <TextBlock Text="{l:T turbo.text}" Style="{StaticResource Muted}" FontSize="12.5" Margin="0,2,0,0"/>
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0" IsEnabled="{Binding TurboAvailable}">
+              <CheckBox IsChecked="{Binding TurboAuto}" Content="{l:T turbo.auto}"/>
+              <c:HelpTip Width="18" Height="18" Margin="10,0,0,0" Text="{l:T turbo.auto.help}" Title="{l:T turbo.title}"/>
+            </StackPanel>
+          </StackPanel>
+          <ToggleButton Grid.Column="2" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding TurboActive, Mode=TwoWay}"
+                        IsEnabled="{Binding TurboAvailable}" Margin="16,0,14,0" VerticalAlignment="Center"/>
+          <c:HelpTip Grid.Column="3" Title="{l:T turbo.title}" Text="{l:T turbo.help}"/>
+        </Grid>
       </Border>
 
       <DockPanel Grid.Row="1" Margin="0,0,0,12">
@@ -343,6 +374,15 @@
       </DockPanel>
 
       <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Focusable="False" Padding="0,0,10,0" Margin="0,0,-10,0">
+        <StackPanel>
+        <Border Background="{DynamicResource NoteBg}" BorderBrush="{DynamicResource NoteStroke}" BorderThickness="1" CornerRadius="10"
+                Padding="14,11" Margin="0,0,0,14">
+          <DockPanel>
+            <TextBlock Style="{StaticResource Icon}" Text="&#xE946;" Foreground="{DynamicResource AccentText}" VerticalAlignment="Top" Margin="0,1,12,0"/>
+            <TextBlock Style="{StaticResource Muted}" Foreground="{DynamicResource NoteText}" FontSize="12.5"
+                       TextWrapping="Wrap" Text="{l:T gaming.note}"/>
+          </DockPanel>
+        </Border>
         <ItemsControl ItemsSource="{Binding GamingGroups}" Focusable="False">
           <ItemsControl.ItemTemplate>
             <DataTemplate>
@@ -359,6 +399,7 @@
             </DataTemplate>
           </ItemsControl.ItemTemplate>
         </ItemsControl>
+        </StackPanel>
       </ScrollViewer>
 
       <Border Grid.Row="3" BorderBrush="{DynamicResource Stroke}" BorderThickness="0,1,0,0" Padding="0,16,0,20" Margin="0,4,0,0">

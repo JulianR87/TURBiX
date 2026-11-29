@@ -9,8 +9,6 @@ app.unexpected.title = Непредвиденная ошибка
 app.unexpected.text = {0}\n\nПодробности записаны в журнал действий.
 changelog.readError = Не удалось прочитать историю изменений: {0}
 
-nav.section.menu = МЕНЮ
-nav.section.system = СИСТЕМА
 nav.home = Главная
 nav.privacy = Конфиденциальность
 nav.cleanup = Очистка
@@ -67,3 +65,7 @@ log.level.success = ОК
 log.level.warning = ВНИМАНИЕ
 log.level.error = ОШИБКА
 log.level.step = ШАГ
+
+# ---------------------------------------------------------------- Grupos de la barra lateral
+nav.section.optimize = ОПТИМИЗАЦИЯ
+nav.section.pc = КОМПЬЮТЕР

@@ -200,6 +200,7 @@ namespace Turbix.ViewModels
             var states = await Task.Run(() => TweakEngine.GetStates(WindowsTweaks.Select(t => t.Model).ToList()));
             foreach (var t in WindowsTweaks)
                 t.State = states.TryGetValue(t.Model.Id, out var s) ? s : TweakState.Unknown;
+            UpdatePerfScore();
         }
 
         private async Task ApplyWindowsAsync()

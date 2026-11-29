@@ -24,11 +24,16 @@ namespace Turbix.Views
         private static DispatcherTimer _hideTimer;
         private static ContextMenu _menu;
         private static bool _persistent;
+        private static MenuItem _turboItem;
 
         public static event Action OpenRequested;
         public static event Action SettingsRequested;
         public static event Action CleanMemoryRequested;
         public static event Action CleanTempRequested;
+        public static event Action TurboRequested;
+
+        /// <summary>Estado del modo turbo para el menú: true activo, false apagado, null si este equipo no lo admite.</summary>
+        public static Func<bool?> TurboState { get; set; } = () => null;
         public static event Action ExitRequested;
 
         /// <summary>Si el menú debe deshabilitar las acciones (hay una tarea en curso).</summary>
@@ -166,7 +171,14 @@ namespace Turbix.Views
             foreach (var item in _menu.Items)
             {
                 if (!(item is MenuItem mi)) continue;
-                if (mi.Tag as string == "action") mi.IsEnabled = !busy;
+                if (ReferenceEquals(mi, _turboItem))
+                {
+                    bool? turbo = TurboState();
+                    mi.Visibility = turbo.HasValue ? Visibility.Visible : Visibility.Collapsed;
+                    mi.Header = L.T(turbo == true ? "turbo.button.off" : "turbo.button.on");
+                    mi.IsEnabled = !dialog;
+                }
+                else if (mi.Tag as string == "action") mi.IsEnabled = !busy;
                 else if (mi.Tag as string == "nodialog") mi.IsEnabled = !dialog;
             }
             _menu.Placement = PlacementMode.MousePoint;
@@ -184,6 +196,9 @@ namespace Turbix.Views
             menu.Items.Add(Separator());
             menu.Items.Add(Item(L.T("tray.cleanMemory"), "", () => CleanMemoryRequested?.Invoke(), "action"));
             menu.Items.Add(Item(L.T("tray.cleanTemp"), "", () => CleanTempRequested?.Invoke(), "action"));
+            _turboItem = Item(L.T(TurboState() == true ? "turbo.button.off" : "turbo.button.on"), "", () => TurboRequested?.Invoke(), "turbo");
+            if (!TurboState().HasValue) _turboItem.Visibility = Visibility.Collapsed;
+            menu.Items.Add(_turboItem);
             menu.Items.Add(Separator());
             menu.Items.Add(Item(L.T("tray.settings"), "", () => SettingsRequested?.Invoke(), "nodialog"));
             menu.Items.Add(Separator());

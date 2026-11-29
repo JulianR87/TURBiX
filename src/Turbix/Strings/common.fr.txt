@@ -9,8 +9,6 @@ app.unexpected.title = Erreur inattendue
 app.unexpected.text = {0}\n\nLe détail a été enregistré dans le journal d’activité.
 changelog.readError = Impossible de lire l’historique des modifications : {0}
 
-nav.section.menu = MENU
-nav.section.system = SYSTÈME
 nav.home = Accueil
 nav.privacy = Confidentialité
 nav.cleanup = Nettoyage
@@ -67,3 +65,7 @@ log.level.success = OK
 log.level.warning = ALERTE
 log.level.error = ERREUR
 log.level.step = ÉTAPE
+
+# ---------------------------------------------------------------- Grupos de la barra lateral
+nav.section.optimize = OPTIMISER
+nav.section.pc = VOTRE PC

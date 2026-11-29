@@ -9,8 +9,6 @@ app.unexpected.title = Unerwarteter Fehler
 app.unexpected.text = {0}\n\nDie Details stehen im Aktivitätsprotokoll.
 changelog.readError = Der Änderungsverlauf konnte nicht gelesen werden: {0}
 
-nav.section.menu = MENÜ
-nav.section.system = SYSTEM
 nav.home = Start
 nav.privacy = Datenschutz
 nav.cleanup = Bereinigung
@@ -67,3 +65,7 @@ log.level.success = OK
 log.level.warning = WARNUNG
 log.level.error = FEHLER
 log.level.step = SCHRITT
+
+# ---------------------------------------------------------------- Grupos de la barra lateral
+nav.section.optimize = OPTIMIEREN
+nav.section.pc = IHR PC

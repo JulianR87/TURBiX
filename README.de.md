@@ -94,14 +94,21 @@ Optional: Shadercache · Miniaturansichten · Treiberinstallationen · Papierkor
 
 Zuerst wird **analysiert** (nur lesend) und angezeigt, wie viel jede Kategorie belegt, danach entscheiden Sie, was bereinigt wird.
 
+**Speicherplatz.** Eine eigene Registerkarte misst, wie viel Platz jeder Ordner eines Laufwerks belegt, damit Sie sehen, wo der Speicher geblieben ist. Ordner öffnen Sie per Klick oder im Explorer. Es wird nur gelesen: Von dort aus wird nichts gelöscht oder verschoben.
+
 ### Leistung
 
 - **Autostart.** Listet die Programme auf, die sich bei der Anmeldung von selbst öffnen (Registrierung, Autostart-Ordner und Apps aus dem Microsoft Store), und schaltet sie per Schalter ein oder aus. Dahinter steckt derselbe Mechanismus wie im Task-Manager: Deinstalliert wird nichts.
 - **Prozesse.** Alle laufenden Prozesse wie im Task-Manager, mit Prozessor, Arbeitsspeicher und Threads. Die Prozesse, die ein Programm startet, lassen sich darunter aufklappen, jeder „Diensthost“ zeigt, welchen Dienst er ausführt, und ein Task lässt sich beenden (Prozesse, die Windows braucht, sind gesperrt).
 - **Arbeitsspeicher.** Auslastung in Echtzeit, die Programme mit dem größten Verbrauch, eine Schaltfläche zum Freigeben von Speicher (verkleinert die Arbeitssätze und leert die Standbyliste) und eine automatische Freigabe alle 5, 10, 15, 30 oder 60 Minuten, solange TURBiX geöffnet ist, auch wenn es nur neben der Uhr läuft. Eine Windows-Benachrichtigung meldet, wie viel Speicher freigegeben wurde. Speicher freizugeben hilft, wenn er fast voll ist, einen PC, der genug davon hat, macht es nicht schneller.
 - **Spiele.** 13 Einstellungen: Spielmodus, Hintergrundaufzeichnung (Game DVR), Hinweise der Game Bar, Tastenkombinationen für Barrierefreiheit, Mausbeschleunigung\*, Multimedia-Priorität, hardwarebeschleunigte GPU-Planung\*, Energiesparplan „Höchstleistung“\*, Energiedrosselung\*, Edge im Hintergrund, Store-Apps im Hintergrund\*, Widgets\* und visuelle Effekte\*.
+- **Turbomodus.** Nutzt den Energiesparplan „Höchstleistung“ nur, während Sie spielen oder etwas Anspruchsvolles tun, und kehrt beim Ausschalten oder beim Schließen von TURBiX zum vorherigen Plan zurück. Er kann sich selbst einschalten, wenn ein Spiel im Vollbild läuft (nie im Akkubetrieb), und ist auch auf der Startseite und über das Symbol neben der Uhr erreichbar.
 
 Bewusst nicht dabei sind „Tricks“, die etwas kaputt machen oder nichts bewirken: die Xbox-Dienste, SysMain oder die Auslagerungsdatei abschalten, Änderungen mit `bcdedit` und alles, was die Sicherheit schwächt.
+
+### Benchmark
+
+Eigene Tests ohne externe Programme und ohne Internet, um den PC vor und nach dem Optimieren mit sich selbst zu vergleichen: Prozessor (ein Kern und alle Kerne), Arbeitsspeicher (Kopieren und Zugriffszeit), Laufwerk (sequenzielles und zufälliges Lesen und Schreiben mit 4 KB), Grafik (Direct3D 11, ohne Anzeige) und System (belegter Arbeitsspeicher, Prozesse, Threads, Dienste, Zeit zum Öffnen eines Programms und kleine Dateien). Sie speichern eine Messung als **Referenz**, und die nächste zeigt den Unterschied für jeden Wert. Kleine Unterschiede werden als „Gleich“ angezeigt, weil zwei Durchläufe nie exakt dasselbe Ergebnis liefern. Die Punkte sind nicht mit denen anderer Programme vergleichbar.
 
 ### Netzwerk
 

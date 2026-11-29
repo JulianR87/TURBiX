@@ -128,6 +128,30 @@ namespace Turbix.Core
             {
                 LogFile = null;
             }
+            PurgeOld();
+        }
+
+        /// <summary>Días que se conservan los registros de actividad. Las copias de seguridad no se borran nunca.</summary>
+        public const int KeepDays = 90;
+
+        /// <summary>Borra los registros diarios más viejos que <see cref="KeepDays"/> (la fecha sale del nombre del archivo).</summary>
+        private static void PurgeOld()
+        {
+            try
+            {
+                DateTime limit = DateTime.Today.AddDays(-KeepDays);
+                foreach (var file in Directory.GetFiles(AppPaths.Logs, "turbix-????????.log"))
+                {
+                    string stamp = Path.GetFileNameWithoutExtension(file).Substring("turbix-".Length);
+                    if (DateTime.TryParseExact(stamp, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture,
+                            System.Globalization.DateTimeStyles.None, out var day) && day < limit)
+                        File.Delete(file);
+                }
+            }
+            catch
+            {
+                // un registro viejo que no se pudo borrar no es un problema
+            }
         }
 
         public static void Info(string message) => Write(LogLevel.Info, message);

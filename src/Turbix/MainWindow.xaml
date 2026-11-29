@@ -24,7 +24,7 @@
     <Border x:Name="Sidebar" Background="{DynamicResource SidebarBg}" BorderBrush="{DynamicResource Stroke}" BorderThickness="0,0,1,0">
       <DockPanel Margin="14,0,14,16">
         <!-- Logo -->
-        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,22,0,26">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,20,0,16">
           <ContentControl Template="{StaticResource LogoMark}" Width="38" Height="38"/>
           <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
             <TextBlock Text="TURBiX" FontFamily="{StaticResource DisplayFont}" FontSize="20" FontWeight="Bold"/>
@@ -59,22 +59,24 @@
 
         <!-- Ajustes generales (antes, aquí estaba el selector de tema) -->
         <RadioButton x:Name="NavSettings" DockPanel.Dock="Bottom" Style="{StaticResource NavItem}" Tag="&#xE713;"
-                     Content="{l:T nav.settings}" Checked="OnNav" Margin="0,0,0,10"/>
+                     Content="{l:T nav.settings}" Checked="OnNav" Margin="0,0,0,8"/>
 
         <!-- Navegación -->
-        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False" Margin="0,0,-8,10" Padding="0,0,8,0">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False" Margin="0,0,-8,6" Padding="0,0,8,0">
         <StackPanel>
-          <TextBlock Text="{l:T nav.section.menu}" Style="{StaticResource Caption}" Margin="10,0,0,10"/>
+          <TextBlock Text="{l:T nav.section.optimize}" Style="{StaticResource Caption}" Margin="10,0,0,6"/>
           <RadioButton x:Name="NavHome" Style="{StaticResource NavItem}" Tag="&#xE80F;" Content="{l:T nav.home}" IsChecked="True" Checked="OnNav"/>
           <RadioButton x:Name="NavPrivacy" Style="{StaticResource NavItem}" Tag="&#xEA18;" Content="{l:T nav.privacy}" Checked="OnNav"/>
           <RadioButton x:Name="NavCleanup" Style="{StaticResource NavItem}" Tag="&#xEA99;" Content="{l:T nav.cleanup}" Checked="OnNav"/>
           <RadioButton x:Name="NavPerformance" Style="{StaticResource NavItem}" Tag="&#xEC4A;" Content="{l:T nav.performance}" Checked="OnNav"/>
+          <TextBlock Text="{l:T nav.section.pc}" Style="{StaticResource Caption}" Margin="10,9,0,6"/>
           <RadioButton x:Name="NavNetwork" Style="{StaticResource NavItem}" Tag="&#xE774;" Content="{l:T nav.network}" Checked="OnNav"/>
           <RadioButton x:Name="NavApps" Style="{StaticResource NavItem}" Tag="&#xE71D;" Content="{l:T nav.apps}" Checked="OnNav"/>
           <RadioButton x:Name="NavHealth" Style="{StaticResource NavItem}" Tag="&#xE95E;" Content="{l:T nav.health}" Checked="OnNav"/>
           <RadioButton x:Name="NavTools" Style="{StaticResource NavItem}" Tag="&#xE90F;" Content="{l:T nav.tools}" Checked="OnNav"/>
+          <RadioButton x:Name="NavBench" Style="{StaticResource NavItem}" Tag="&#xE9D9;" Content="{l:T nav.bench}" Checked="OnNav"/>
+          <TextBlock Text="TURBiX" Style="{StaticResource Caption}" Margin="10,9,0,6"/>
           <RadioButton x:Name="NavRestore" Style="{StaticResource NavItem}" Tag="&#xE777;" Content="{l:T nav.restore}" Checked="OnNav"/>
-          <TextBlock Text="{l:T nav.section.system}" Style="{StaticResource Caption}" Margin="10,18,0,10"/>
           <RadioButton x:Name="NavLog" Style="{StaticResource NavItem}" Tag="&#xE9F9;" Content="{l:T nav.log}" Checked="OnNav"/>
           <RadioButton x:Name="NavChangelog" Style="{StaticResource NavItem}" Tag="&#xE8FD;" Content="{l:T nav.changelog}" Checked="OnNav"/>
           <RadioButton x:Name="NavAbout" Style="{StaticResource NavItem}" Tag="&#xE946;" Content="{l:T nav.about}" Checked="OnNav"/>

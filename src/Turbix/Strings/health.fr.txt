@@ -1,10 +1,10 @@
 # Accueil (tableau de bord), diagnostic, infos système et Santé. Français.
 
 # ------------------------------------------------------------------ Accueil
-home.subtitle = Voici l’état de la confidentialité et de l’espace disque de votre PC.
+home.subtitle = Voici l’état de votre PC : confidentialité, performances et espace disque.
 home.quick.title = Optimisation rapide
-home.quick.help = Applique d’un coup tous les paramètres de confidentialité marqués comme recommandés et nettoie les catégories de fichiers recommandées. Ces options sont sûres sur n’importe quel PC : Windows Update, Microsoft Defender et vos documents ne sont pas touchés, et tout peut être annulé depuis Restaurer.
-home.quick.text = Bloque la télémétrie et la publicité de Windows et libère de l’espace en supprimant les fichiers temporaires et le cache. Sûr et réversible.
+home.quick.help = Applique d’un coup les réglages marqués comme recommandés dans Confidentialité, Performances et Dépannage, et nettoie les catégories de fichiers recommandées. Les cases « Inclure » permettent de choisir les parties concernées. Avant de commencer, vous verrez la liste de ce qui sera fait.\n\nCes options sont sûres sur n’importe quel PC : Windows Update, Microsoft Defender et vos documents ne sont pas touchés, et les réglages peuvent être annulés depuis Restaurer.
+home.quick.text = Applique les réglages recommandés de confidentialité, de performances et de Windows, et libère de l’espace en supprimant les fichiers temporaires et le cache. Sûr et réversible.
 home.quick.chip.backup = Sauvegarde automatique
 home.quick.chip.restorePoint = Point de restauration
 home.quick.chip.safe = Windows Update et Defender intacts
@@ -248,3 +248,13 @@ health.reg.doneWarn.title = Registre réparé avec des avertissements
 # {0} = réparées, {1} = en échec
 health.reg.doneWarn.text.one = {0} entrée réparée, {1} n’ont pas pu l’être (le détail est dans le Journal d’activité).
 health.reg.doneWarn.text.other = {0} entrées réparées, {1} n’ont pas pu l’être (le détail est dans le Journal d’activité).
+
+# ---------------------------------------------------------------- Inicio: optimización completa, rendimiento y monitor en vivo
+home.quick.include = INCLURE
+home.quick.include.windows = Paramètres Windows
+home.perf.help = Part des réglages recommandés pour les jeux (dans Performances) et pour Windows (dans Dépannage) déjà actifs sur ce PC. Les réglages partiels comptent pour moitié, les réglages facultatifs et ceux qui ne concernent pas votre PC ne sont pas comptés.\n\nCe n’est pas une mesure de la vitesse du PC : cela indique seulement quelle part de ce qui est recommandé est déjà faite.
+home.perf.summary.one = {1} réglage recommandé actif sur {0}
+home.perf.summary.other = {1} réglages recommandés actifs sur {0}
+home.live.title = En direct
+home.live.window = 2 dernières minutes
+home.live.help = Utilisation du processeur et de la mémoire sur les deux dernières minutes, et espace libre sur le disque où se trouve Windows. Mise à jour toutes les 2 secondes, uniquement quand cette page est affichée.\n\nUn processeur à 100 % ou une mémoire au-dessus de 85–90 % pendant longtemps expliquent un PC lent. Performances › Processus montre quel programme en est la cause.

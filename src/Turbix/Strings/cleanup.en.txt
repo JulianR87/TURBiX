@@ -144,3 +144,25 @@ cleanup.log.eventLogsCleared.one = Cleared {1} of {0} log.
 cleanup.log.eventLogsCleared.other = Cleared {1} of {0} logs.
 cleanup.log.dismRunning = Running DISM /StartComponentCleanup (don't close TURBiX)...
 cleanup.log.dismExit = DISM finished with code {0}: {1}
+
+# ---------------------------------------------------------------- Espacio en disco
+cleanup.tab.clean = Clean
+space.tab = Disk space
+space.help = Measures how much each folder on a disk takes up, so you can see where the space went. Click a folder to go into it and “Up” to go back.\n\nIt only reads: TURBiX doesn’t delete or move anything from here. If you find something you no longer need, open it in File Explorer and decide for yourself. Don’t delete anything from the Windows or Program Files folders: that’s what “Clean” and “Apps” are for.\n\nCloud-only files (OneDrive files that aren’t downloaded) count as 0. The Windows folder shows up a bit larger than it really is, because many of its files are linked in two places at once. Folders Windows won’t let TURBiX read are marked.\n\nOn a large disk this can take a couple of minutes.
+space.scan = Analyze
+space.drive = Drive {0}
+space.drive.detail = {0} free of {1}
+space.busy = Measuring the folders on {0}
+space.up = Up
+space.openFolder = Open in File Explorer
+space.reveal = Show in File Explorer
+space.empty = Pick a drive to see which folders and files take up the most. The analysis only reads: TURBiX doesn’t delete or move anything from here.
+space.files.one = {0} file
+space.files.other = {0} files
+space.smallFiles.one = {0} file under 1 MB
+space.smallFiles.other = {0} files under 1 MB
+space.otherFiles.one = {0} more file
+space.otherFiles.other = {0} more files
+space.incomplete = some parts can’t be read
+space.log.done = Disk space: {0} analyzed, {1} in use.
+space.log.error = Couldn’t analyze the disk: {0}

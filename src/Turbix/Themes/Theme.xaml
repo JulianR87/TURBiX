@@ -408,8 +408,8 @@
   <Style x:Key="NavItem" TargetType="RadioButton">
     <Setter Property="Foreground" Value="{DynamicResource TextMuted}"/>
     <Setter Property="FontSize" Value="13.5"/>
-    <Setter Property="Height" Value="38"/>
-    <Setter Property="Margin" Value="0,0,0,3"/>
+    <Setter Property="Height" Value="35"/>
+    <Setter Property="Margin" Value="0,0,0,2"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
     <Setter Property="GroupName" Value="Nav"/>

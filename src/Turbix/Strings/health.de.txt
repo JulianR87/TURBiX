@@ -1,10 +1,10 @@
 # Start (Übersicht), Diagnose, Systeminfos und Zustand. Deutsch.
 
 # ------------------------------------------------------------------ Start
-home.subtitle = So steht es um Datenschutz und Speicherplatz auf Ihrem PC.
+home.subtitle = So steht es um Datenschutz, Leistung und Speicherplatz auf Ihrem PC.
 home.quick.title = Schnelloptimierung
-home.quick.help = Wendet in einem Schritt alle als empfohlen markierten Datenschutzeinstellungen an und bereinigt die empfohlenen Dateikategorien. Diese Optionen sind auf jedem PC sicher: Windows Update, Microsoft Defender und Ihre Dokumente bleiben unberührt, und alles lässt sich unter „Wiederherstellen“ rückgängig machen.
-home.quick.text = Blockiert Telemetrie und Werbung von Windows und schafft Platz, indem temporäre Dateien und Caches gelöscht werden. Sicher und umkehrbar.
+home.quick.help = Wendet in einem Schritt die als empfohlen markierten Einstellungen unter Datenschutz, Leistung und Problemlösung an und bereinigt die empfohlenen Dateikategorien. Mit den Kästchen bei „Einbeziehen“ legen Sie fest, welche Teile dabei sind. Vor dem Start sehen Sie die Liste der geplanten Schritte.\n\nDiese Optionen sind auf jedem PC sicher: Windows Update, Microsoft Defender und Ihre Dokumente bleiben unberührt, und die Einstellungen lassen sich unter „Wiederherstellen“ rückgängig machen.
+home.quick.text = Wendet die empfohlenen Einstellungen für Datenschutz, Leistung und Windows an und schafft Platz, indem temporäre Dateien und Caches gelöscht werden. Sicher und umkehrbar.
 home.quick.chip.backup = Automatische Sicherung
 home.quick.chip.restorePoint = Wiederherstellungspunkt
 home.quick.chip.safe = Windows Update und Defender bleiben unberührt
@@ -248,3 +248,13 @@ health.reg.doneWarn.title = Registrierung mit Warnungen repariert
 # {0} = repariert, {1} = fehlgeschlagen
 health.reg.doneWarn.text.one = {0} Eintrag repariert, {1} konnten nicht repariert werden (Details im Aktivitätsprotokoll).
 health.reg.doneWarn.text.other = {0} Einträge repariert, {1} konnten nicht repariert werden (Details im Aktivitätsprotokoll).
+
+# ---------------------------------------------------------------- Inicio: optimización completa, rendimiento y monitor en vivo
+home.quick.include = EINBEZIEHEN
+home.quick.include.windows = Windows-Einstellungen
+home.perf.help = Anteil der empfohlenen Einstellungen für Spiele (unter Leistung) und für Windows (unter Problemlösung), die auf diesem PC bereits aktiv sind. Teilweise angewendete zählen zur Hälfte, optionale und für Ihren PC nicht relevante werden nicht mitgezählt.\n\nDas ist kein Maß für die Geschwindigkeit des PCs: Es zeigt nur, wie viel vom Empfohlenen schon erledigt ist.
+home.perf.summary.one = {1} von {0} empfohlenen Einstellung aktiv
+home.perf.summary.other = {1} von {0} empfohlenen Einstellungen aktiv
+home.live.title = Live
+home.live.window = Letzte 2 Minuten
+home.live.help = Auslastung von Prozessor und Arbeitsspeicher in den letzten zwei Minuten sowie freier Platz auf dem Laufwerk, auf dem Windows liegt. Wird alle 2 Sekunden aktualisiert, nur solange diese Seite angezeigt wird.\n\nEin Prozessor bei 100 % oder ein Arbeitsspeicher über 85–90 % über längere Zeit erklären einen langsamen PC. Unter Leistung › Prozesse sehen Sie, welches Programm dahintersteckt.

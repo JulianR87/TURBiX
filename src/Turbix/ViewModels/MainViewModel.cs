@@ -52,7 +52,7 @@ namespace Turbix.ViewModels
             ApplyTweaksCommand = new RelayCommand(async () => await ApplyTweaksAsync(), () => !IsBusy && SelectedTweakCount > 0);
             AnalyzeCommand = new RelayCommand(async () => await AnalyzeAsync(), () => !IsBusy);
             CleanCommand = new RelayCommand(async () => await CleanAsync(), () => !IsBusy && SelectedCleanupCount > 0);
-            QuickOptimizeCommand = new RelayCommand(async () => await QuickOptimizeAsync(), () => !IsBusy);
+            QuickOptimizeCommand = new RelayCommand(async () => await QuickOptimizeAsync(), () => !IsBusy && QuickAnything);
             RevertCommand = new RelayCommand(async p => await RevertAsync(p as BackupViewModel), p => !IsBusy && p is BackupViewModel b && !b.IsReverted);
             RefreshBackupsCommand = new RelayCommand(LoadBackups);
             OpenBackupsCommand = new RelayCommand(() => OpenFolder(AppPaths.Backups));
@@ -66,6 +66,10 @@ namespace Turbix.ViewModels
             });
 
             InitPerformance();
+            InitTurbo();
+            InitHome();
+            InitSpace();
+            InitBench();
             InitTools();
             InitHealth();
             InitApps();
@@ -219,6 +223,7 @@ namespace Turbix.ViewModels
             Logger.Info(L.F("main.log.started", Version));
             LoadBackups();
             await LoadSystemInfoAsync();
+            RefreshBenchView();   // ahora que se conoce el procesador
             await RefreshStatesAsync();
             await LoadStartupAsync();
             await RefreshDiagnosticsAsync();
@@ -506,26 +511,42 @@ namespace Turbix.ViewModels
 
         private async Task QuickOptimizeAsync()
         {
-            var tweaks = Tweaks.Where(t => t.Model.Recommended).Select(t => t.Model).ToList();
-            var cleanItems = CleanupItems.Where(c => c.Model.Recommended).ToList();
+            // Cada área elegida en Inicio aporta sus ajustes recomendados. El orden es el de la interfaz.
+            var areas = new List<QuickArea>();
+            if (QuickPrivacy) areas.Add(new QuickArea("privacidad", L.T("nav.privacy"), "main.quick.confirm.privacy", Tweaks));
+            if (QuickPerformance) areas.Add(new QuickArea("rendimiento", L.T("nav.performance"), "main.quick.confirm.performance", GamingTweaks));
+            if (QuickWindows) areas.Add(new QuickArea("Windows", L.T("home.quick.include.windows"), "main.quick.confirm.windows", WindowsTweaks));
+            areas.RemoveAll(a => a.Tweaks.Count == 0);
+            var cleanItems = QuickCleanup ? CleanupItems.Where(c => c.Model.Recommended).ToList() : new List<CleanupItemViewModel>();
             var items = cleanItems.Select(c => c.Model).ToList();
-            var warnings = cleanItems.Where(c => c.HasWarning).Select(c => "•  " + c.Name + ": " + c.Warning).ToList();
-            string msg = L.P("main.quick.confirm.tweaks", tweaks.Count) + " " + L.P("main.quick.confirm.clean", items.Count) +
-                         "\n\n" + L.T("main.quick.confirm.safe");
+            if (areas.Count == 0 && items.Count == 0) return;
+
+            var lines = areas.Select(a => "•  " + L.P(a.ConfirmKey, a.Tweaks.Count)).ToList();
+            if (items.Count > 0) lines.Add("•  " + L.P("main.quick.confirm.cleanup", items.Count));
+            var warnings = areas.SelectMany(a => a.Items).Where(t => t.HasWarning).Select(t => "•  " + t.Name + ": " + t.Warning)
+                .Concat(cleanItems.Where(c => c.HasWarning).Select(c => "•  " + c.Name + ": " + c.Warning)).ToList();
+            string msg = L.T("main.quick.confirm.intro") + "\n" + string.Join("\n", lines) + "\n\n" + L.T("main.quick.confirm.safe");
             if (warnings.Count > 0) msg += "\n\n" + L.T("main.warnings") + "\n" + string.Join("\n", warnings);
             if (!Dialogs.Confirm(L.T("main.quick.confirm.title"), msg, L.T("main.quick.confirm.button"))) return;
 
             bool rp = CreateRestorePoint;
-            ApplyResult applied = null;
-            List<CleanupResult> cleaned = null;
+            List<CleanupResult> cleaned = new List<CleanupResult>();
             try
             {
                 await RunBusyAsync(L.T("main.quick.busy"), p =>
                 {
-                    var half1 = new Progress<ProgressInfo>(x => ((IProgress<ProgressInfo>)p).Report(new ProgressInfo(x.Percent * 0.5, x.Status)));
-                    var half2 = new Progress<ProgressInfo>(x => ((IProgress<ProgressInfo>)p).Report(new ProgressInfo(50 + x.Percent * 0.5, x.Status)));
-                    applied = TweakEngine.Apply(tweaks, rp, half1);
-                    cleaned = CleanupEngine.Clean(items, false, half2);
+                    int stages = areas.Count + (items.Count > 0 ? 1 : 0), stage = 0;
+                    IProgress<ProgressInfo> Part()
+                    {
+                        double from = 100.0 * stage++ / stages, span = 100.0 / stages;
+                        return new SyncProgress(x => p.Report(new ProgressInfo(from + x.Percent * span / 100, x.Status)));
+                    }
+                    foreach (var a in areas)
+                    {
+                        // Un solo punto de restauración para toda la optimización: lo crea la primera área.
+                        a.Result = TweakEngine.Apply(a.Tweaks, rp && ReferenceEquals(a, areas[0]), Part(), a.Area);
+                    }
+                    if (items.Count > 0) cleaned = CleanupEngine.Clean(items, false, Part());
                     return true;
                 });
             }
@@ -533,29 +554,62 @@ namespace Turbix.ViewModels
             {
                 Logger.Error(ex.Message);
                 Dialogs.Show(L.T("main.error.title"), ex.Message, DialogKind.Error);
+                LoadBackups();
+                await RefreshStatesAsync();
                 return;
             }
 
             LoadBackups();
             await RefreshStatesAsync();
-            foreach (var r in cleaned) CleanupItems.FirstOrDefault(c => c.Model.Id == r.Id)?.SetFreed(r.Bytes);
-            RefreshLiveInfo();
-            RecoverableText = "—";
-            LastAnalysisText = L.F("main.cleanup.cleanedAt", DateTime.Now.ToString("t", L.Culture));
-            long freed = cleaned.Where(r => r.Bytes.HasValue).Sum(r => r.Bytes.Value);
+            int errors = areas.Sum(a => a.Result?.Errors ?? 0);
+            var summary = areas.Where(a => a.Result != null).Select(a => a.Result.Errors > 0
+                ? L.P("main.quick.summary.changesErrors", a.Result.Changed, a.Title, a.Result.Errors)
+                : L.P("main.quick.summary.changes", a.Result.Changed, a.Title)).ToList();
+            if (items.Count > 0)
+            {
+                foreach (var r in cleaned) CleanupItems.FirstOrDefault(c => c.Model.Id == r.Id)?.SetFreed(r.Bytes);
+                RefreshLiveInfo();
+                RecoverableText = "—";
+                LastAnalysisText = L.F("main.cleanup.cleanedAt", DateTime.Now.ToString("t", L.Culture));
+                summary.Add(L.F("main.quick.summary.freed", FileCleaner.FormatSize(cleaned.Where(r => r.Bytes.HasValue).Sum(r => r.Bytes.Value))));
+            }
+            string text = string.Join("\n", summary);
             var skipped = cleaned.SelectMany(r => r.SkippedApps).Distinct().ToList();
-
-            string summary = (applied.Errors > 0
-                                 ? L.P("main.quick.summary.privacyErrors", applied.Changed, applied.Errors)
-                                 : L.P("main.quick.summary.privacy", applied.Changed)) +
-                             "\n" + L.F("main.quick.summary.freed", FileCleaner.FormatSize(freed));
             if (skipped.Count > 0)
-                summary += "\n\n" + L.F("main.quick.summary.skipped", string.Join(", ", skipped));
-            summary += "\n\n" + L.T("main.restartNeeded");
-            summary += RestorePointNote(rp, applied);
-            Dialogs.Show(applied.Errors > 0 ? L.T("main.quick.doneWarn.title") : L.T("main.quick.done.title"), summary,
-                applied.Errors > 0 ? DialogKind.Warning : DialogKind.Success);
+                text += "\n\n" + L.F("main.quick.summary.skipped", string.Join(", ", skipped));
+            if (areas.Any(a => a.Result != null && a.Result.Changed > 0)) text += "\n\n" + L.T("main.restartNeeded");
+            if (areas.Count > 0) text += RestorePointNote(rp, areas[0].Result);
+            Dialogs.Show(errors > 0 ? L.T("main.quick.doneWarn.title") : L.T("main.quick.done.title"), text,
+                errors > 0 ? DialogKind.Warning : DialogKind.Success);
             await RefreshDiagnosticsAsync();
+        }
+
+        /// <summary>Un grupo de ajustes recomendados dentro de la optimización rápida.</summary>
+        private sealed class QuickArea
+        {
+            public QuickArea(string area, string title, string confirmKey, IEnumerable<TweakItemViewModel> all)
+            {
+                Area = area;
+                Title = title;
+                ConfirmKey = confirmKey;
+                Items = all.Where(t => t.Model.Recommended && t.State != TweakState.NotApplicable).ToList();
+                Tweaks = Items.Select(t => t.Model).ToList();
+            }
+
+            public string Area { get; }
+            public string Title { get; }
+            public string ConfirmKey { get; }
+            public List<TweakItemViewModel> Items { get; }
+            public List<Tweak> Tweaks { get; }
+            public ApplyResult Result { get; set; }
+        }
+
+        /// <summary>Avance que se informa en el mismo hilo que trabaja (Progress&lt;T&gt; lo reordenaría al pasar por la interfaz).</summary>
+        private sealed class SyncProgress : IProgress<ProgressInfo>
+        {
+            private readonly Action<ProgressInfo> _report;
+            public SyncProgress(Action<ProgressInfo> report) { _report = report; }
+            public void Report(ProgressInfo value) => _report(value);
         }
 
         /// <summary>Texto extra para el resultado cuando se pidió un punto de restauración y Windows no lo creó.</summary>

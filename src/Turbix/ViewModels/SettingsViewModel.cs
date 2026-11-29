@@ -155,6 +155,8 @@ namespace Turbix.ViewModels
             ShowTrayIcon = true;
             CloseToTray = true;
             ConfirmExit = true;
+            TurboAuto = false;
+            QuickPrivacy = QuickCleanup = QuickPerformance = QuickWindows = true;
             Settings.Delete(TrayHintSetting);
             SettingsReset?.Invoke();
             Logger.Success(L.T("settings.reset.log"));

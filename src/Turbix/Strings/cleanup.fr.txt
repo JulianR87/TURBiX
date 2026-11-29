@@ -144,3 +144,25 @@ cleanup.log.eventLogsCleared.one = Journaux vidés : {1} sur {0}.
 cleanup.log.eventLogsCleared.other = Journaux vidés : {1} sur {0}.
 cleanup.log.dismRunning = Exécution de DISM /StartComponentCleanup (ne fermez pas TURBiX)...
 cleanup.log.dismExit = DISM s’est terminé avec le code {0} : {1}
+
+# ---------------------------------------------------------------- Espacio en disco
+cleanup.tab.clean = Nettoyer
+space.tab = Espace disque
+space.help = Mesure la place occupée par chaque dossier d’un disque, pour voir où l’espace est parti. Cliquez sur un dossier pour y entrer et sur « Remonter » pour revenir.\n\nLecture seule : d’ici, TURBiX ne supprime et ne déplace rien. Si vous trouvez quelque chose dont vous n’avez plus besoin, ouvrez-le dans l’Explorateur de fichiers et décidez vous-même. Ne supprimez rien dans les dossiers Windows et Program Files : « Nettoyer » et « Applications » sont là pour ça.\n\nLes fichiers uniquement dans le cloud (OneDrive non téléchargés) comptent pour 0. Le dossier Windows apparaît un peu plus gros qu’en réalité, car beaucoup de ses fichiers sont liés à deux endroits à la fois. Les dossiers que Windows ne laisse pas lire sont signalés.\n\nSur un grand disque, cela peut prendre quelques minutes.
+space.scan = Analyser
+space.drive = Disque {0}
+space.drive.detail = {0} libres sur {1}
+space.busy = Mesure des dossiers de {0}
+space.up = Remonter
+space.openFolder = Ouvrir dans l’Explorateur
+space.reveal = Afficher dans l’Explorateur
+space.empty = Choisissez un disque pour voir quels dossiers et fichiers prennent le plus de place. L’analyse ne fait que lire : d’ici, TURBiX ne supprime et ne déplace rien.
+space.files.one = {0} fichier
+space.files.other = {0} fichiers
+space.smallFiles.one = {0} fichier de moins de 1 Mo
+space.smallFiles.other = {0} fichiers de moins de 1 Mo
+space.otherFiles.one = {0} autre fichier
+space.otherFiles.other = {0} autres fichiers
+space.incomplete = certaines parties sont illisibles
+space.log.done = Espace disque : {0} analysé, {1} utilisés.
+space.log.error = Impossible d’analyser le disque : {0}

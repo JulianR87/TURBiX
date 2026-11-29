@@ -4,6 +4,18 @@ Este arquivo aparece dentro do TURBiX, na seção “Novidades”. Cada versão 
 com as mudanças que importam, em poucas palavras. Cada versão começa com
 `## X.Y.Z` (sem data) e cada mudança é um item `- **Título.** Descrição curta.`
 
+## 1.2.7
+
+- **Nova seção “Benchmark”.** Mede o processador (um núcleo e todos), a memória RAM, a velocidade do disco, a placa de vídeo e o próprio Windows: memória em uso, processos, serviços e quanto tempo leva para abrir um programa. Salve uma medição como referência antes de otimizar e, ao medir de novo, você verá quanto cada valor mudou. São testes próprios do TURBiX: não usam programas externos nem a Internet, e o do disco apaga o arquivo temporário ao terminar.
+
+## 1.2.6
+
+- **Otimização rápida completa.** Além de privacidade e limpeza, agora aplica os ajustes recomendados de jogos e do Windows. No Início você escolhe quais partes incluir e, antes de começar, vê a lista do que será feito.
+- **Modo turbo.** Usa o plano de energia “Alto desempenho” só enquanto você joga ou faz algo pesado e volta ao plano anterior ao desativar ou fechar o TURBiX. Fica em Desempenho › Jogos, no Início e no ícone ao lado do relógio, e pode ser ativado sozinho ao detectar um jogo em tela cheia.
+- **Espaço em disco.** Nova aba em Limpeza que mede quanto cada pasta ocupa, para ver para onde foi o espaço. Só lê: não apaga nem move nada.
+- **Início renovado.** Mostra ao vivo o uso do processador e da memória e quantos ajustes recomendados de desempenho já estão ativos. A barra lateral agora está organizada em três grupos.
+- **Registros antigos.** Os registros de atividades com mais de 90 dias são apagados sozinhos. Os backups não são tocados.
+
 ## 1.2.5
 
 - **Números do Windows 11 também.** O README e o site agora mostram o que foi medido no Windows 11 com a otimização completa: a memória em repouso caiu 22 %, os processos 14 % e os serviços 7 %. Continuam sendo números aproximados de um ambiente virtual.

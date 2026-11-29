@@ -85,16 +85,8 @@ main.cleanup.done.title = Nettoyage terminé
 # --- Optimisation rapide
 main.quick.confirm.title = Optimisation rapide
 main.quick.confirm.button = Optimiser maintenant
-main.quick.confirm.tweaks.one = TURBiX va appliquer {0} réglage de confidentialité recommandé.
-main.quick.confirm.tweaks.other = TURBiX va appliquer les {0} réglages de confidentialité recommandés.
-main.quick.confirm.clean.one = Il va aussi nettoyer {0} catégorie de fichiers temporaires et de cache.
-main.quick.confirm.clean.other = Il va aussi nettoyer {0} catégories de fichiers temporaires et de cache.
 main.quick.confirm.safe = Ces options conviennent à n’importe quel ordinateur : Windows Update, Defender et vos fichiers personnels ne sont pas touchés. Les réglages peuvent être annulés depuis « Restaurer », les fichiers supprimés ne sont que des fichiers temporaires et du cache, et ils ne sont pas récupérables.
 main.quick.busy = Optimisation de votre ordinateur
-main.quick.summary.privacy.one = Confidentialité : {0} modification appliquée.
-main.quick.summary.privacy.other = Confidentialité : {0} modifications appliquées.
-main.quick.summary.privacyErrors.one = Confidentialité : {0} modification appliquée ({1} avec erreurs, voir le Journal d’activité).
-main.quick.summary.privacyErrors.other = Confidentialité : {0} modifications appliquées ({1} avec erreurs, voir le Journal d’activité).
 main.quick.summary.freed = Espace libéré : {0}.
 main.quick.summary.skipped = Ignorés parce qu’ils étaient ouverts : {0}.
 main.quick.done.title = Ordinateur optimisé
@@ -178,3 +170,18 @@ whatsnew.help = Toutes les versions de TURBiX, de la plus récente à la plus an
 whatsnew.installed = INSTALLÉE
 
 shell.notify.error = Impossible d’afficher la notification Windows : {0}
+
+# ---------------------------------------------------------------- Optimización rápida por áreas
+main.quick.confirm.intro = TURBiX va faire ceci :
+main.quick.confirm.privacy.one = Confidentialité : appliquer {0} réglage recommandé.
+main.quick.confirm.privacy.other = Confidentialité : appliquer {0} réglages recommandés.
+main.quick.confirm.performance.one = Performances : appliquer {0} réglage recommandé pour les jeux.
+main.quick.confirm.performance.other = Performances : appliquer {0} réglages recommandés pour les jeux.
+main.quick.confirm.windows.one = Windows : appliquer {0} réglage recommandé.
+main.quick.confirm.windows.other = Windows : appliquer {0} réglages recommandés.
+main.quick.confirm.cleanup.one = Nettoyage : nettoyer {0} catégorie de fichiers temporaires et de cache.
+main.quick.confirm.cleanup.other = Nettoyage : nettoyer {0} catégories de fichiers temporaires et de cache.
+main.quick.summary.changes.one = {1} : {0} modification appliquée.
+main.quick.summary.changes.other = {1} : {0} modifications appliquées.
+main.quick.summary.changesErrors.one = {1} : {0} modification appliquée ({2} avec erreurs, voir le Journal d’activité).
+main.quick.summary.changesErrors.other = {1} : {0} modifications appliquées ({2} avec erreurs, voir le Journal d’activité).

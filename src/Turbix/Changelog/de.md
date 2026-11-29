@@ -4,6 +4,18 @@ Diese Datei wird in TURBiX auf der Seite „Neuigkeiten“ angezeigt. Jede Versi
 mit den wichtigen Änderungen in Kurzform. Jede Version beginnt mit
 `## X.Y.Z` (ohne Datum) und jede Änderung ist ein Punkt `- **Titel.** Kurze Beschreibung.`
 
+## 1.2.7
+
+- **Neuer Bereich „Benchmark“.** Misst den Prozessor (ein Kern und alle Kerne), den Arbeitsspeicher, die Geschwindigkeit des Laufwerks, die Grafik und Windows selbst: belegten Arbeitsspeicher, Prozesse, Dienste und wie lange das Öffnen eines Programms dauert. Speichern Sie vor dem Optimieren eine Messung als Referenz. Bei der nächsten Messung sehen Sie, wie stark sich jeder Wert geändert hat. Es sind eigene Tests von TURBiX: Sie nutzen keine externen Programme und kein Internet, und der Laufwerkstest löscht seine temporäre Datei am Ende.
+
+## 1.2.6
+
+- **Vollständige Schnelloptimierung.** Neben Datenschutz und Bereinigung werden jetzt auch die empfohlenen Einstellungen für Spiele und für Windows angewendet. Auf der Startseite wählen Sie, welche Teile dabei sind, und vor dem Start sehen Sie die Liste der geplanten Schritte.
+- **Turbomodus.** Nutzt den Energiesparplan „Höchstleistung“ nur, während Sie spielen oder etwas Anspruchsvolles tun, und kehrt beim Ausschalten oder beim Schließen von TURBiX zum vorherigen Plan zurück. Er ist unter Leistung › Spiele, auf der Startseite und über das Symbol neben der Uhr erreichbar und kann sich selbst einschalten, wenn ein Spiel im Vollbild läuft.
+- **Speicherplatz.** Neue Registerkarte in der Bereinigung, die misst, wie viel Platz jeder Ordner belegt, damit Sie sehen, wo der Speicher geblieben ist. Es wird nur gelesen: Nichts wird gelöscht oder verschoben.
+- **Überarbeitete Startseite.** Zeigt live die Auslastung von Prozessor und Arbeitsspeicher und wie viele empfohlene Leistungseinstellungen bereits aktiv sind. Die Seitenleiste ist jetzt in drei Gruppen gegliedert.
+- **Alte Protokolle.** Aktivitätsprotokolle, die älter als 90 Tage sind, werden automatisch gelöscht. Sicherungen bleiben unberührt.
+
 ## 1.2.5
 
 - **Werte auch für Windows 11.** README und Website zeigen jetzt, was unter Windows 11 mit der vollständigen Optimierung gemessen wurde: Der Speicherverbrauch im Leerlauf sank um 22 %, die Prozesse um 14 % und die Dienste um 7 %. Es bleiben ungefähre Werte aus einer virtuellen Umgebung.

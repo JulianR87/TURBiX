@@ -9,8 +9,6 @@ app.unexpected.title = Something went wrong
 app.unexpected.text = {0}\n\nThe details were saved to the activity log.
 changelog.readError = Couldn't read the change history: {0}
 
-nav.section.menu = MENU
-nav.section.system = SYSTEM
 nav.home = Home
 nav.privacy = Privacy
 nav.cleanup = Cleanup
@@ -67,3 +65,7 @@ log.level.success = OK
 log.level.warning = WARN
 log.level.error = ERROR
 log.level.step = STEP
+
+# ---------------------------------------------------------------- Grupos de la barra lateral
+nav.section.optimize = OPTIMIZE
+nav.section.pc = YOUR PC

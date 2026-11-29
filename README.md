@@ -94,14 +94,21 @@ Optional: shader cache · thumbnails · driver installers · Recycle Bin · rece
 
 First it **scans** (read-only) and shows how much space each category takes up, then you decide what to clean.
 
+**Disk space.** A separate tab measures how much each folder on a disk takes up, so you can see where the space went. Click a folder to go into it, or open it in File Explorer. It only reads: nothing is deleted or moved from there.
+
 ### Performance
 
 - **Windows startup.** Lists the programs that open by themselves when you sign in (registry, Startup folder and Microsoft Store apps) and lets you turn them on or off with a switch. It uses the same mechanism as Task Manager: it doesn't uninstall anything.
 - **Processes.** Every running process, as in Task Manager, with processor, memory and threads. The processes each program starts are listed underneath it, every “Service Host” says which service it runs, and you can end a task (the processes Windows needs are locked).
 - **Memory (RAM).** Live usage, the programs using the most, a button to free up memory (it trims working sets and empties the standby list) and automatic cleanup every 5, 10, 15, 30 or 60 minutes while TURBiX is open, even if it's only next to the clock. A Windows notification tells you how much memory was freed. Freeing up memory helps when it's nearly full, it doesn't speed up a PC that has plenty to spare.
 - **Gaming.** 13 settings: Game Mode, background recording (Game DVR), Game Bar pop-ups, accessibility shortcuts, mouse acceleration\*, multimedia priority, hardware-accelerated GPU scheduling\*, “High performance” power plan\*, power throttling\*, Edge in the background, Store apps in the background\*, widgets\* and visual effects\*.
+- **Turbo mode.** Uses the “High performance” power plan only while you are gaming or doing heavy work, and goes back to the previous plan when you turn it off or close TURBiX. It can turn on by itself when it detects a full-screen game (never on battery), and it is also on Home and on the icon next to the clock.
 
 Left out on purpose are the “tricks” that break things or do nothing: turning off the Xbox services, SysMain or the page file, `bcdedit` changes and anything that weakens security.
+
+### Benchmark
+
+TURBiX's own tests, with no external programs and no Internet, to compare the PC with itself before and after optimizing: processor (one core and all of them), memory (copy speed and access time), disk (sequential and 4 KB random read and write), graphics (Direct3D 11, off-screen) and system (memory in use, processes, threads, services, time to open a program and small files). You save one measurement as the **reference** and the next one shows the difference for each value. Small differences are shown as “Same”, because two runs never give exactly the same result. The points can't be compared with those from other programs.
 
 ### Network
 

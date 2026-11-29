@@ -10,8 +10,6 @@ app.unexpected.title = Error inesperado
 app.unexpected.text = {0}\n\nEl detalle quedó en el registro de actividad.
 changelog.readError = No se pudo leer el historial de cambios: {0}
 
-nav.section.menu = MENÚ
-nav.section.system = SISTEMA
 nav.home = Inicio
 nav.privacy = Privacidad
 nav.cleanup = Limpieza
@@ -68,3 +66,7 @@ log.level.success = OK
 log.level.warning = AVISO
 log.level.error = ERROR
 log.level.step = PASO
+
+# ---------------------------------------------------------------- Grupos de la barra lateral
+nav.section.optimize = OPTIMIZAR
+nav.section.pc = EQUIPO

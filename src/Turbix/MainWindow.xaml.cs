@@ -22,6 +22,7 @@ namespace Turbix
         private readonly MainViewModel _vm = new MainViewModel();
         private readonly Dictionary<string, FrameworkElement> _pages = new Dictionary<string, FrameworkElement>();
         private readonly DispatcherTimer _liveTimer;
+        private readonly DispatcherTimer _monitorTimer;
         private bool _renderMode;
 
         public MainWindow()
@@ -44,9 +45,13 @@ namespace Turbix
 
             _liveTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(5) };
             _liveTimer.Tick += (s, e) => _vm.RefreshLiveInfo();
+            // Gráficos de «Inicio»: solo se toman lecturas mientras esa página está a la vista.
+            _monitorTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
+            _monitorTimer.Tick += (s, e) => _vm.SampleMonitor();
+            IsVisibleChanged += (s, e) => UpdateMonitor();
 
             Loaded += (s, e) => StartWork();
-            StateChanged += (s, e) => UpdateMaximizedLayout();
+            StateChanged += (s, e) => { UpdateMaximizedLayout(); UpdateMonitor(); };
             SourceInitialized += (s, e) =>
             {
                 ApplyWindowAttributes();
@@ -93,6 +98,7 @@ namespace Turbix
             else if (ReferenceEquals(sender, NavApps)) Navigate("apps");
             else if (ReferenceEquals(sender, NavHealth)) Navigate("health");
             else if (ReferenceEquals(sender, NavTools)) Navigate("tools");
+            else if (ReferenceEquals(sender, NavBench)) Navigate("bench");
             else if (ReferenceEquals(sender, NavRestore)) Navigate("restore");
             else if (ReferenceEquals(sender, NavLog)) Navigate("log");
             else if (ReferenceEquals(sender, NavChangelog)) Navigate("changelog");
@@ -124,6 +130,7 @@ namespace Turbix
                     case "apps": view = new AppsView(); break;
                     case "health": view = new HealthView(); break;
                     case "tools": view = new ToolsView(); break;
+                    case "bench": view = new BenchView(); break;
                     case "restore": view = new RestoreView(); break;
                     case "log": view = new LogView(); break;
                     case "changelog": view = new ChangelogView(); break;
@@ -136,6 +143,7 @@ namespace Turbix
             PageHost.Content = view;
             _currentPage = page;
             _vm.IsPerformanceVisible = page == "performance" && (IsVisible || _renderMode);
+            UpdateMonitor();
             if (page == "health") _vm.EnsureHealthLoaded();
             if (page == "apps") _vm.EnsureAppsLoaded();
 
@@ -150,6 +158,7 @@ namespace Turbix
                 case "apps": nav = NavApps; break;
                 case "health": nav = NavHealth; break;
                 case "tools": nav = NavTools; break;
+                case "bench": nav = NavBench; break;
                 case "restore": nav = NavRestore; break;
                 case "log": nav = NavLog; break;
                 case "changelog": nav = NavChangelog; break;
@@ -165,6 +174,7 @@ namespace Turbix
                 else if (view is ToolsView tools) tools.ShowTab(tab);
                 else if (view is AppsView apps) apps.ShowTab(tab);
                 else if (view is NetworkView network) network.ShowTab(tab);
+                else if (view is CleanupView cleanup) cleanup.ShowTab(tab);
             }
         }
 
@@ -209,6 +219,8 @@ namespace Turbix
             TrayIcon.SettingsRequested += OpenSettings;
             TrayIcon.CleanMemoryRequested += OnTrayCleanMemory;
             TrayIcon.CleanTempRequested += OnTrayCleanTemp;
+            TrayIcon.TurboRequested += _vm.ToggleTurboFromTray;
+            TrayIcon.TurboState = () => _vm.TurboAvailable ? _vm.TurboActive : (bool?)null;
             TrayIcon.ExitRequested += App.RequestExit;
             TrayIcon.SetPersistent(_vm.ShowTrayIcon);
         }
@@ -261,6 +273,22 @@ namespace Turbix
             // Sin ventana a la vista basta con mirar la memoria de vez en cuando (para la limpieza automática).
             _liveTimer.Interval = TimeSpan.FromSeconds(30);
             _vm.IsPerformanceVisible = false;
+        }
+
+        private void UpdateMonitor()
+        {
+            if (_monitorTimer == null) return;
+            bool watch = _currentPage == "home" && IsVisible && WindowState != WindowState.Minimized;
+            if (watch == _monitorTimer.IsEnabled) return;
+            if (watch)
+            {
+                _vm.SampleMonitor();
+                _monitorTimer.Start();
+            }
+            else
+            {
+                _monitorTimer.Stop();
+            }
         }
 
         private void UpdateMaximizedLayout()
@@ -487,6 +515,27 @@ namespace Turbix
                 await Task.Delay(1200);
                 SaveRender(Path.Combine(folder, "apps-" + tab + suffix + ".png"));
             }
+            Navigate("bench");
+            // Las pruebas tardan un par de minutos: en las capturas solo se ejecutan si se pide (TURBIX_RENDER_BENCH=1).
+            if (suffix.Length == 0 && Environment.GetEnvironmentVariable("TURBIX_RENDER_BENCH") == "1")
+            {
+                await _vm.RunBenchAsync();
+                _vm.SetBenchBaselineCommand.Execute(null);
+                await _vm.RunBenchAsync();
+            }
+            await Task.Delay(700);
+            SaveRender(Path.Combine(folder, "bench" + suffix + ".png"));
+            if (_vm.HasBenchResults && _pages["bench"] is BenchView bench)
+            {
+                bench.ScrollResultsToEnd();
+                await Task.Delay(500);
+                SaveRender(Path.Combine(folder, "bench-bottom" + suffix + ".png"));
+            }
+            Navigate("cleanup-space");
+            await _vm.ScanSpaceAsync(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles));
+            await Task.Delay(900);
+            SaveRender(Path.Combine(folder, "cleanup-space" + suffix + ".png"));
+            Navigate("cleanup-clean");
             foreach (var tab in new[] { "repair", "registry", "windows" })
             {
                 Navigate("tools-" + tab);

@@ -28,14 +28,21 @@
             </StackPanel>
             <TextBlock Style="{StaticResource Muted}" Foreground="{DynamicResource HeroText}" Margin="0,8,0,16" MaxWidth="560" HorizontalAlignment="Left"
                        Text="{l:T home.quick.text}"/>
+            <WrapPanel Margin="0,0,0,12">
+              <TextBlock Text="{l:T home.quick.include}" Style="{StaticResource Caption}" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,14,6"/>
+              <CheckBox IsChecked="{Binding QuickPrivacy}" Content="{l:T nav.privacy}" Margin="0,0,18,6"/>
+              <CheckBox IsChecked="{Binding QuickCleanup}" Content="{l:T nav.cleanup}" Margin="0,0,18,6"/>
+              <CheckBox IsChecked="{Binding QuickPerformance}" Content="{l:T nav.performance}" Margin="0,0,18,6"/>
+              <CheckBox IsChecked="{Binding QuickWindows}" Content="{l:T home.quick.include.windows}" Margin="0,0,0,6"/>
+            </WrapPanel>
             <WrapPanel>
-              <Border Style="{StaticResource Chip}" Background="{DynamicResource HeroChipBg}" Margin="0,0,8,0">
+              <Border Style="{StaticResource Chip}" Background="{DynamicResource HeroChipBg}" Margin="0,0,8,4">
                 <TextBlock FontSize="12" Foreground="{DynamicResource HeroChipText}"><Run FontFamily="{StaticResource IconFont}" Text="&#xE73E;"/><Run Text="  "/><Run Text="{l:T home.quick.chip.backup}"/></TextBlock>
               </Border>
-              <Border Style="{StaticResource Chip}" Background="{DynamicResource HeroChipBg}" Margin="0,0,8,0">
+              <Border Style="{StaticResource Chip}" Background="{DynamicResource HeroChipBg}" Margin="0,0,8,4">
                 <TextBlock FontSize="12" Foreground="{DynamicResource HeroChipText}"><Run FontFamily="{StaticResource IconFont}" Text="&#xE73E;"/><Run Text="  "/><Run Text="{l:T home.quick.chip.restorePoint}"/></TextBlock>
               </Border>
-              <Border Style="{StaticResource Chip}" Background="{DynamicResource HeroChipBg}">
+              <Border Style="{StaticResource Chip}" Background="{DynamicResource HeroChipBg}" Margin="0,0,0,4">
                 <TextBlock FontSize="12" Foreground="{DynamicResource HeroChipText}"><Run FontFamily="{StaticResource IconFont}" Text="&#xE73E;"/><Run Text="  "/><Run Text="{l:T home.quick.chip.safe}"/></TextBlock>
               </Border>
             </WrapPanel>
@@ -91,8 +98,38 @@
           </StackPanel>
         </Border>
 
-        <!-- Espacio recuperable -->
+        <!-- Rendimiento -->
         <Border Grid.Column="2" Style="{StaticResource Card}">
+          <StackPanel>
+            <DockPanel>
+              <c:HelpTip DockPanel.Dock="Right" Text="{l:T home.perf.help}" Title="{l:T nav.performance}"/>
+              <Border Style="{StaticResource IconTile}" Width="32" Height="32">
+                <TextBlock Style="{StaticResource Icon}" Text="&#xEC4A;" FontSize="15" HorizontalAlignment="Center" Foreground="{DynamicResource AccentText}"/>
+              </Border>
+              <TextBlock Text="{l:T nav.performance}" Style="{StaticResource H2}" Margin="12,0,8,0" VerticalAlignment="Center"/>
+            </DockPanel>
+            <Grid Margin="0,18,0,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
+              <Grid Width="84" Height="84">
+                <c:RingProgress Value="{Binding PerfScore}" Thickness="8" TrackBrush="{DynamicResource TrackBg}" Fill="{DynamicResource ProgressFill}"/>
+                <TextBlock Text="{Binding PerfScoreText}" FontFamily="{StaticResource DisplayFont}" FontSize="19" FontWeight="SemiBold"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Grid>
+              <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                <TextBlock Text="{Binding PerfSummary}" Style="{StaticResource Muted}" FontSize="12.5" Margin="0,0,0,8"/>
+                <Button Style="{StaticResource LinkButton}" Command="{Binding NavigateCommand}" CommandParameter="{Binding PerfReviewPage}" HorizontalAlignment="Left">
+                  <TextBlock FontSize="12.5" TextWrapping="Wrap"><Run Text="{l:T home.privacy.review}"/><Run Text=" "/><Run FontFamily="{StaticResource IconFont}" FontSize="10" Text="&#xE72A;"/></TextBlock>
+                </Button>
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- Espacio recuperable -->
+        <Border Grid.Column="4" Style="{StaticResource Card}">
           <StackPanel>
             <DockPanel>
               <c:HelpTip DockPanel.Dock="Right" Text="{l:T home.space.help}" Title="{l:T home.space.title}"/>
@@ -112,22 +149,68 @@
           </StackPanel>
         </Border>
 
-        <!-- Disco -->
-        <Border Grid.Column="4" Style="{StaticResource Card}">
-          <StackPanel>
-            <DockPanel>
-              <c:HelpTip DockPanel.Dock="Right" Text="{l:T home.disk.help}" Title="{l:T home.disk.title}"/>
-              <Border Style="{StaticResource IconTile}" Width="32" Height="32">
-                <TextBlock Style="{StaticResource Icon}" Text="&#xEDA2;" FontSize="15" HorizontalAlignment="Center" Foreground="{DynamicResource AccentText}"/>
-              </Border>
-              <TextBlock Text="{l:T home.disk.title}" Style="{StaticResource H2}" Margin="12,0,8,0" VerticalAlignment="Center" TextWrapping="Wrap"/>
-            </DockPanel>
-            <TextBlock Text="{Binding DiskFreeText}" Style="{StaticResource BigNumber}" Margin="0,18,0,0"/>
-            <TextBlock Text="{Binding DiskDetail}" Style="{StaticResource Muted}" FontSize="12.5" Margin="0,0,0,14" TextWrapping="Wrap"/>
-            <ProgressBar Value="{Binding DiskPercent, Mode=OneWay}" Maximum="100" Height="8"/>
-          </StackPanel>
-        </Border>
       </Grid>
+
+      <!-- En vivo: procesador, memoria y disco -->
+      <Border Style="{StaticResource Card}" Margin="0,16,0,0" Padding="22,20">
+        <StackPanel>
+          <DockPanel Margin="0,0,0,16">
+            <c:HelpTip DockPanel.Dock="Right" Text="{l:T home.live.help}" Title="{l:T home.live.title}"/>
+            <Button DockPanel.Dock="Right" Style="{StaticResource PillButton}" Command="{Binding ToggleTurboCommand}" Margin="0,0,12,0"
+                    Visibility="{Binding TurboAvailable, Converter={StaticResource BoolToVis}}">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="&#xE945;" FontSize="12">
+                  <TextBlock.Style>
+                    <Style TargetType="TextBlock" BasedOn="{StaticResource Icon}">
+                      <Style.Triggers>
+                        <DataTrigger Binding="{Binding TurboActive}" Value="True">
+                          <Setter Property="Foreground" Value="{DynamicResource AccentText}"/>
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </TextBlock.Style>
+                </TextBlock>
+                <TextBlock Text="{Binding TurboButtonText}" Margin="8,0,0,0"/>
+              </StackPanel>
+            </Button>
+            <TextBlock Text="{l:T home.live.title}" Style="{StaticResource H2}" VerticalAlignment="Center"/>
+          </DockPanel>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="28"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="28"/>
+              <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+              <TextBlock Text="{l:T home.pc.cpu}" Style="{StaticResource Caption}"/>
+              <TextBlock Text="{Binding CpuPercentText}" Style="{StaticResource BigNumber}" FontSize="26" Margin="0,2,0,6"/>
+              <c:Sparkline Height="44" Values="{Binding CpuHistory}" Stroke="{DynamicResource ProgressFill}" Fill="{DynamicResource AccentSoft}"
+                           Baseline="{DynamicResource TrackBg}"/>
+              <TextBlock Text="{l:T home.live.window}" Style="{StaticResource Muted}" FontSize="12.5" Margin="0,8,0,0"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+              <TextBlock Text="{l:T home.pc.ram}" Style="{StaticResource Caption}"/>
+              <TextBlock Text="{Binding RamPercentText}" Style="{StaticResource BigNumber}" FontSize="26" Margin="0,2,0,6"/>
+              <c:Sparkline Height="44" Values="{Binding RamHistory}" Stroke="{DynamicResource ProgressFill}" Fill="{DynamicResource AccentSoft}"
+                           Baseline="{DynamicResource TrackBg}"/>
+              <TextBlock Text="{Binding RamText}" Style="{StaticResource Muted}" FontSize="12.5" Margin="0,8,0,0"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="4">
+              <TextBlock Text="{l:T home.disk.title}" Style="{StaticResource Caption}"/>
+              <TextBlock Text="{Binding DiskFreeText}" Style="{StaticResource BigNumber}" FontSize="26" Margin="0,2,0,6"/>
+              <Grid Height="44">
+                <ProgressBar Value="{Binding DiskPercent, Mode=OneWay}" Maximum="100" Height="8" VerticalAlignment="Bottom"/>
+              </Grid>
+              <TextBlock Text="{Binding DiskDetail}" Style="{StaticResource Muted}" FontSize="12.5" Margin="0,8,0,0"/>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
 
       <!-- Diagnóstico -->
       <Border Style="{StaticResource Card}" Margin="0,16,0,0" Padding="22,20,22,8">

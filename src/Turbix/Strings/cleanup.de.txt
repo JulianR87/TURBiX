@@ -144,3 +144,25 @@ cleanup.log.eventLogsCleared.one = {1} von {0} Protokoll geleert.
 cleanup.log.eventLogsCleared.other = {1} von {0} Protokollen geleert.
 cleanup.log.dismRunning = DISM /StartComponentCleanup läuft (TURBiX nicht schließen)...
 cleanup.log.dismExit = DISM wurde mit Code {0} beendet: {1}
+
+# ---------------------------------------------------------------- Espacio en disco
+cleanup.tab.clean = Bereinigen
+space.tab = Speicherplatz
+space.help = Misst, wie viel Platz jeder Ordner eines Laufwerks belegt, damit Sie sehen, wo der Speicher geblieben ist. Klicken Sie auf einen Ordner, um ihn zu öffnen, und auf „Nach oben“, um zurückzugehen.\n\nEs wird nur gelesen: Von hier aus löscht oder verschiebt TURBiX nichts. Wenn Sie etwas finden, das Sie nicht mehr brauchen, öffnen Sie es im Explorer und entscheiden Sie selbst. Löschen Sie nichts aus den Ordnern „Windows“ und „Programme“: Dafür gibt es „Bereinigen“ und „Apps“.\n\nDateien, die nur in der Cloud liegen (nicht heruntergeladene OneDrive-Dateien), zählen als 0. Der Windows-Ordner erscheint etwas größer, als er wirklich ist, weil viele seiner Dateien an zwei Stellen zugleich verknüpft sind. Ordner, die Windows nicht lesen lässt, werden markiert.\n\nBei einem großen Laufwerk kann das ein paar Minuten dauern.
+space.scan = Analysieren
+space.drive = Laufwerk {0}
+space.drive.detail = {0} frei von {1}
+space.busy = Ordner auf {0} werden gemessen
+space.up = Nach oben
+space.openFolder = Im Explorer öffnen
+space.reveal = Im Explorer anzeigen
+space.empty = Wählen Sie ein Laufwerk, um zu sehen, welche Ordner und Dateien am meisten Platz belegen. Die Analyse liest nur: Von hier aus löscht oder verschiebt TURBiX nichts.
+space.files.one = {0} Datei
+space.files.other = {0} Dateien
+space.smallFiles.one = {0} Datei unter 1 MB
+space.smallFiles.other = {0} Dateien unter 1 MB
+space.otherFiles.one = {0} weitere Datei
+space.otherFiles.other = {0} weitere Dateien
+space.incomplete = Teile sind nicht lesbar
+space.log.done = Speicherplatz: {0} analysiert, {1} belegt.
+space.log.error = Das Laufwerk konnte nicht analysiert werden: {0}

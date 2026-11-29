@@ -4,6 +4,18 @@ This file is shown inside TURBiX, on the “What's new” page. Each version has
 with the changes that matter, kept short. Each version starts with
 `## X.Y.Z` (no date) and each change is a bullet `- **Title.** Short description.`
 
+## 1.2.7
+
+- **New “Benchmark” section.** Measures the processor (one core and all of them), memory, disk speed, graphics and Windows itself: memory in use, processes, services and how long it takes to open a program. Save a measurement as the reference before optimizing and, when you measure again, you'll see how much each value changed. These are TURBiX's own tests: they don't use external programs or the Internet, and the disk test deletes its temporary file when it finishes.
+
+## 1.2.6
+
+- **Full quick optimization.** Besides privacy and cleanup, it now applies the recommended gaming and Windows settings. On Home you choose which parts to include, and before it starts you see the list of what will be done.
+- **Turbo mode.** Uses the “High performance” power plan only while you're gaming or doing heavy work, and goes back to the previous plan when you turn it off or close TURBiX. You'll find it under Performance › Gaming, on Home and on the icon next to the clock, and it can turn on by itself when it detects a full-screen game.
+- **Disk space.** New tab under Cleanup that measures how much each folder takes up, so you can see where the space went. It only reads: it doesn't delete or move anything.
+- **Refreshed Home.** Shows live processor and memory usage, and how many recommended performance settings are already active. The sidebar is now organized in three groups.
+- **Old logs.** Activity logs older than 90 days are deleted automatically. Backups are left alone.
+
 ## 1.2.5
 
 - **Figures for Windows 11 too.** The README and the website now show what was measured on Windows 11 with the full optimization: idle memory dropped 22%, processes 14% and services 7%. They are still approximate figures from a virtual environment.

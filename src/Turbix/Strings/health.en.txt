@@ -1,10 +1,10 @@
 # Home (dashboard), diagnostics, system info and Health. English.
 
 # ------------------------------------------------------------------ Home
-home.subtitle = Here's where your PC stands on privacy and disk space.
+home.subtitle = Here’s where your PC stands on privacy, performance and disk space.
 home.quick.title = Quick optimization
-home.quick.help = Applies all privacy settings marked as recommended and cleans the recommended file categories, all in one go. These are safe for any PC: Windows Update, Microsoft Defender and your documents are left alone, and everything can be undone from Restore.
-home.quick.text = Blocks Windows telemetry and ads, and frees up space by removing temporary files and caches. Safe and reversible.
+home.quick.help = Applies the settings marked as recommended under Privacy, Performance and Fixes, and cleans the recommended file categories, all in one go. Use the “Include” boxes to choose which parts take part. You’ll see the list of what will be done before anything starts.\n\nThese are safe for any PC: Windows Update, Microsoft Defender and your documents are left alone, and the settings can be undone from Restore.
+home.quick.text = Applies the recommended privacy, performance and Windows settings, and frees up space by removing temporary files and caches. Safe and reversible.
 home.quick.chip.backup = Automatic backup
 home.quick.chip.restorePoint = Restore point
 home.quick.chip.safe = Windows Update and Defender untouched
@@ -248,3 +248,13 @@ health.reg.doneWarn.title = Registry fixed with warnings
 # {0} = fixed, {1} = failed
 health.reg.doneWarn.text.one = Fixed {0} entry, {1} couldn't be fixed (details are in the Activity log).
 health.reg.doneWarn.text.other = Fixed {0} entries, {1} couldn't be fixed (details are in the Activity log).
+
+# ---------------------------------------------------------------- Inicio: optimización completa, rendimiento y monitor en vivo
+home.quick.include = INCLUDE
+home.quick.include.windows = Windows settings
+home.perf.help = Share of the recommended gaming settings (under Performance) and Windows settings (under Fixes) that are already active on this PC. Partial ones count as half, optional ones and those that don’t apply to your PC aren’t counted.\n\nIt isn’t a measure of how fast the PC is: it only tells you how much of what’s recommended is already done.
+home.perf.summary.one = {1} of {0} recommended setting active
+home.perf.summary.other = {1} of {0} recommended settings active
+home.live.title = Live
+home.live.window = Last 2 minutes
+home.live.help = Processor and memory usage over the last two minutes, and free space on the disk where Windows lives. It updates every 2 seconds, only while you’re looking at this page.\n\nA processor at 100% or memory above 85–90% for a long time explains a slow PC. Performance › Processes shows which program is behind it.

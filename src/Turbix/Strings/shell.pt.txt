@@ -85,16 +85,8 @@ main.cleanup.done.title = Limpeza concluída
 # --- Otimização rápida
 main.quick.confirm.title = Otimização rápida
 main.quick.confirm.button = Otimizar agora
-main.quick.confirm.tweaks.one = O TURBiX vai aplicar {0} ajuste de privacidade recomendado.
-main.quick.confirm.tweaks.other = O TURBiX vai aplicar os {0} ajustes de privacidade recomendados.
-main.quick.confirm.clean.one = Também vai limpar {0} categoria de arquivos temporários e cache.
-main.quick.confirm.clean.other = Também vai limpar {0} categorias de arquivos temporários e cache.
 main.quick.confirm.safe = São opções seguras para qualquer computador: o Windows Update, o Defender e os seus arquivos pessoais não são tocados. Os ajustes podem ser desfeitos em “Restaurar”, os arquivos excluídos são temporários e cache, e não podem ser recuperados.
 main.quick.busy = Otimizando o seu computador
-main.quick.summary.privacy.one = Privacidade: {0} alteração aplicada.
-main.quick.summary.privacy.other = Privacidade: {0} alterações aplicadas.
-main.quick.summary.privacyErrors.one = Privacidade: {0} alteração aplicada ({1} com erros, veja o Registro de atividades).
-main.quick.summary.privacyErrors.other = Privacidade: {0} alterações aplicadas ({1} com erros, veja o Registro de atividades).
 main.quick.summary.freed = Espaço liberado: {0}.
 main.quick.summary.skipped = Ignorados porque estavam abertos: {0}.
 main.quick.done.title = Computador otimizado
@@ -178,3 +170,18 @@ whatsnew.help = Todas as versões do TURBiX, da mais nova para a mais antiga, co
 whatsnew.installed = INSTALADA
 
 shell.notify.error = Não foi possível mostrar a notificação do Windows: {0}
+
+# ---------------------------------------------------------------- Optimización rápida por áreas
+main.quick.confirm.intro = O TURBiX vai fazer o seguinte:
+main.quick.confirm.privacy.one = Privacidade: aplicar {0} ajuste recomendado.
+main.quick.confirm.privacy.other = Privacidade: aplicar {0} ajustes recomendados.
+main.quick.confirm.performance.one = Desempenho: aplicar {0} ajuste recomendado para jogos.
+main.quick.confirm.performance.other = Desempenho: aplicar {0} ajustes recomendados para jogos.
+main.quick.confirm.windows.one = Windows: aplicar {0} ajuste recomendado.
+main.quick.confirm.windows.other = Windows: aplicar {0} ajustes recomendados.
+main.quick.confirm.cleanup.one = Limpeza: limpar {0} categoria de arquivos temporários e cache.
+main.quick.confirm.cleanup.other = Limpeza: limpar {0} categorias de arquivos temporários e cache.
+main.quick.summary.changes.one = {1}: {0} alteração aplicada.
+main.quick.summary.changes.other = {1}: {0} alterações aplicadas.
+main.quick.summary.changesErrors.one = {1}: {0} alteração aplicada ({2} com erros, veja o Registro de atividades).
+main.quick.summary.changesErrors.other = {1}: {0} alterações aplicadas ({2} com erros, veja o Registro de atividades).
