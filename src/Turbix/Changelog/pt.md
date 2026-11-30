@@ -4,6 +4,10 @@ Este arquivo aparece dentro do TURBiX, na seção “Novidades”. Cada versão 
 com as mudanças que importam, em poucas palavras. Cada versão começa com
 `## X.Y.Z` (sem data) e cada mudança é um item `- **Título.** Descrição curta.`
 
+## 1.2.10
+
+- **Política de assinatura de código.** O TURBiX solicitou à SignPath Foundation a assinatura gratuita de código dos arquivos publicados. Até a aprovação eles continuam sem assinatura, por isso o Windows mostra o aviso do SmartScreen. A política está no repositório e no site.
+
 ## 1.2.9
 
 - **O aviso de nova versão mostra as novidades completas.** Cada melhoria aparece inteira, com título e descrição, e se a lista for longa ela rola dentro do aviso.

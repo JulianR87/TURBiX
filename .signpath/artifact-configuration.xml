@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Qué firma SignPath: los .exe del zip que sube el flujo de GitHub Actions (TURBiX.exe y, aparte, TURBiX-Setup.exe). -->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <zip-file>
+    <pe-file-set>
+      <include path="*.exe"/>
+      <authenticode-sign/>
+    </pe-file-set>
+  </zip-file>
+</artifact-configuration>

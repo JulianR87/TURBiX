@@ -4,6 +4,10 @@ Diese Datei wird in TURBiX auf der Seite „Neuigkeiten“ angezeigt. Jede Versi
 mit den wichtigen Änderungen in Kurzform. Jede Version beginnt mit
 `## X.Y.Z` (ohne Datum) und jede Änderung ist ein Punkt `- **Titel.** Kurze Beschreibung.`
 
+## 1.2.10
+
+- **Richtlinie zur Code-Signierung.** TURBiX hat bei der SignPath Foundation die kostenlose Code-Signierung der veröffentlichten Dateien beantragt. Bis zur Zusage bleiben sie unsigniert, deshalb zeigt Windows den SmartScreen-Hinweis. Die Richtlinie steht im Repository und auf der Website.
+
 ## 1.2.9
 
 - **Der Hinweis auf neue Versionen zeigt die Neuerungen vollständig.** Jede Neuerung erscheint komplett mit Titel und Beschreibung, und eine lange Liste lässt sich im Hinweis scrollen.

@@ -4,6 +4,10 @@ Ce fichier s’affiche dans TURBiX, sur la page « Nouveautés ». Chaque vers
 avec les changements utiles résumés en quelques mots. Chaque version commence par
 `## X.Y.Z` (sans date) et chaque changement est une puce `- **Titre.** Courte description.`
 
+## 1.2.10
+
+- **Politique de signature de code.** TURBiX a demandé à la SignPath Foundation la signature de code gratuite des fichiers publiés. Tant qu’elle n’est pas approuvée, ils restent non signés, c’est pourquoi Windows affiche l’avis SmartScreen. La politique se trouve dans le dépôt et sur le site.
+
 ## 1.2.9
 
 - **L’avis de nouvelle version affiche les nouveautés en entier.** Chaque nouveauté apparaît complète, avec son titre et sa description, et une longue liste défile dans l’avis.

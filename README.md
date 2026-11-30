@@ -179,6 +179,10 @@ TURBiX doesn't use the Internet. There is one optional exception and it is **off
 - It tells you once per version. The “Check now” button asks once, when you press it, even with the notice off.
 - With the setting off, TURBiX doesn't connect to anything. The sidebar says so (“Doesn't use the internet”) and changes to “Internet only to check for updates” when you turn it on.
 
+### Code signing
+
+TURBiX applied to the [SignPath Foundation](https://signpath.org) for free code signing ([SignPath.io](https://signpath.io)). Until it is approved, `TURBiX.exe` and `TURBiX-Setup.exe` are unsigned, which is why Windows SmartScreen warns the first time. Once approved, releases will be built in GitHub Actions and signed with a certificate issued by SignPath Foundation. The details are in the [code signing policy](CODE_SIGNING_POLICY.md).
+
 ## Requirements
 
 - Windows 10 version 1607 or later, or Windows 11. 32-bit or 64-bit.

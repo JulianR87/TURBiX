@@ -179,6 +179,10 @@ O TURBiX não usa a Internet. Há uma exceção opcional e ela vem **desativada*
 - Avisa uma vez por versão. O botão «Procurar agora» consulta uma vez, quando você o aperta, mesmo com o aviso desativado.
 - Com o ajuste desativado, o TURBiX não se conecta a nada. A barra lateral diz isso («Não usa a Internet») e muda para «Internet só para buscar versões» quando você ativa.
 
+### Assinatura de código
+
+O TURBiX solicitou à [SignPath Foundation](https://signpath.org) a assinatura gratuita de código ([SignPath.io](https://signpath.io)). Até a aprovação, `TURBiX.exe` e `TURBiX-Setup.exe` não são assinados, por isso o Windows SmartScreen avisa na primeira vez. Depois de aprovada, as versões serão compiladas no GitHub Actions e assinadas com um certificado emitido pela SignPath Foundation. Os detalhes estão na [política de assinatura de código](docs/CODE_SIGNING_POLICY.pt-BR.md).
+
 ## Requisitos
 
 - Windows 10 versão 1607 ou posterior, ou Windows 11. 32 ou 64 bits.

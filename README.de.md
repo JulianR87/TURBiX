@@ -179,6 +179,10 @@ TURBiX nutzt das Internet nicht. Es gibt eine optionale Ausnahme, die **standard
 - Der Hinweis erscheint nur einmal pro Version. Die Schaltfläche „Jetzt suchen“ fragt einmal, wenn Sie sie drücken, auch bei ausgeschaltetem Hinweis.
 - Bei ausgeschalteter Option verbindet sich TURBiX mit nichts. Die Seitenleiste sagt das („Nutzt kein Internet“) und wechselt zu „Internet nur für Update-Suche“, wenn Sie die Option einschalten.
 
+### Code-Signierung
+
+TURBiX hat bei der [SignPath Foundation](https://signpath.org) die kostenlose Code-Signierung beantragt ([SignPath.io](https://signpath.io)). Bis zur Zusage sind `TURBiX.exe` und `TURBiX-Setup.exe` nicht signiert, deshalb warnt Windows SmartScreen beim ersten Start. Nach der Zusage werden die Versionen in GitHub Actions gebaut und mit einem von der SignPath Foundation ausgestellten Zertifikat signiert. Die Einzelheiten stehen in der [Richtlinie zur Code-Signierung](docs/CODE_SIGNING_POLICY.de.md).
+
 ## Voraussetzungen
 
 - Windows 10 ab Version 1607 oder Windows 11. 32 oder 64 Bit.

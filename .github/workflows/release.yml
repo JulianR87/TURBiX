@@ -1,0 +1,95 @@
+name: Release
+
+# Compila TURBiX.exe y TURBiX-Setup.exe en GitHub Actions y los sube a la release del tag.
+# Con SignPath activado (variable SIGNPATH_ENABLED=true) los firma; sin eso, sube los archivos sin firmar.
+# El instalador lleva dentro el TURBiX.exe, así que primero se firma el programa y recién después se arma el instalador.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      SIGN: ${{ vars.SIGNPATH_ENABLED == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build TURBiX.exe
+        run: dotnet build src/Turbix/Turbix.csproj -c Release -nologo
+
+      - name: Upload TURBiX.exe for signing
+        if: env.SIGN == 'true'
+        id: app-unsigned
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-unsigned
+          path: src/Turbix/bin/Release/Turbix.exe
+
+      - name: Sign TURBiX.exe
+        if: env.SIGN == 'true'
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: turbix
+          signing-policy-slug: release-signing
+          github-artifact-id: ${{ steps.app-unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed-app
+
+      - name: Use the signed TURBiX.exe
+        if: env.SIGN == 'true'
+        shell: pwsh
+        run: Copy-Item signed-app/Turbix.exe src/Turbix/bin/Release/Turbix.exe -Force
+
+      - name: Build TURBiX-Setup.exe (embeds the TURBiX.exe above)
+        run: dotnet build src/Turbix/Turbix.csproj -c Release -nologo -p:TurbixSetup=true
+
+      - name: Collect files
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item src/Turbix/bin/Release/Turbix.exe dist/TURBiX.exe
+          Copy-Item src/Turbix/bin/Setup/Turbix.exe dist/TURBiX-Setup.exe
+
+      - name: Upload TURBiX-Setup.exe for signing
+        if: env.SIGN == 'true'
+        id: setup-unsigned
+        uses: actions/upload-artifact@v4
+        with:
+          name: setup-unsigned
+          path: dist/TURBiX-Setup.exe
+
+      - name: Sign TURBiX-Setup.exe
+        if: env.SIGN == 'true'
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: turbix
+          signing-policy-slug: release-signing
+          github-artifact-id: ${{ steps.setup-unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed-setup
+
+      - name: Use the signed installer
+        if: env.SIGN == 'true'
+        shell: pwsh
+        run: Copy-Item signed-setup/TURBiX-Setup.exe dist/TURBiX-Setup.exe -Force
+
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          gh release view $tag 2>$null
+          if ($LASTEXITCODE -ne 0) { gh release create $tag --title "TURBiX $($tag.TrimStart('v'))" --notes "See CHANGELOG.md" }
+          gh release upload $tag dist/TURBiX.exe dist/TURBiX-Setup.exe --clobber
