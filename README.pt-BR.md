@@ -43,6 +43,7 @@ O TURBiX é um programa gratuito e de código aberto para **Windows 10 e Windows
 </p>
 <p align="center">
   <img src="assets/screenshots/benchmark.pt-BR.png" alt="TURBiX: Benchmark" width="49%">
+  <img src="assets/screenshots/windows-index.pt-BR.png" alt="TURBiX: Índice do Windows" width="49%">
 </p>
 
 ## Sumário
@@ -112,6 +113,10 @@ Ficam de fora, de propósito, os “truques” que quebram coisas ou não servem
 ### Benchmark
 
 Testes próprios, sem programas externos nem Internet, para comparar o computador com ele mesmo antes e depois de otimizar: processador (um núcleo e todos), memória RAM (cópia e tempo de acesso), disco (leitura e gravação sequenciais e aleatórias de 4 KB), placa de vídeo (Direct3D 11, fora da tela) e sistema (memória em uso, processos, threads, serviços, tempo para abrir um programa e arquivos pequenos). Você salva uma medição como **referência** e a seguinte mostra a diferença de cada valor. Diferenças pequenas aparecem como “Igual”, porque duas execuções nunca dão exatamente o mesmo resultado. Os pontos não são comparáveis com os de outros programas.
+
+### Índice do Windows
+
+A avaliação que o Windows 7 mostrava (“Índice de Experiência do Windows”): uma nota de 1,0 a 9,9 para o processador, a memória, os elementos gráficos e o disco, e uma pontuação básica que é a mais baixa de todas. As notas são calculadas pelo WinSAT, a ferramenta incluída no Windows. O TURBiX as lê, traduz cada uma em palavras e pode pedir uma nova avaliação. Cada componente também pode ser medido separadamente. O Windows não avalia mais os gráficos de jogos (sempre devolve 9,9), então essa nota vem do teste Direct3D 11 do TURBiX: usa uma escala própria, só como referência, e não conta na pontuação básica.
 
 ### Rede
 

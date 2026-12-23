@@ -4,6 +4,15 @@ This file is shown inside TURBiX, on the “What's new” page. Each version has
 with the changes that matter, kept short. Each version starts with
 `## X.Y.Z` (no date) and each change is a bullet `- **Title.** Short description.`
 
+## 1.3.1
+
+- **Measure each component on its own.** In “Windows index”, every component has a “Measure” button that repeats only that test and leaves the other scores alone. The full assessment is still there.
+- **Gaming graphics now get a score.** Windows stopped running that test, so TURBiX now does it with Direct3D 11. The score is a guide, on TURBiX's own scale, and doesn't count in the Windows base score.
+
+## 1.3.0
+
+- **New “Windows index” section.** It brings back the rating Windows 7 used to show: a score from 1.0 to 9.9 for the processor, memory, graphics and disk, and a base score set by the slowest component. The scores come from the tool included in Windows, and you can run the assessment again whenever you like. The gaming score appears as “Not measured” because Windows no longer runs that test.
+
 ## 1.2.10
 
 - **Code signing policy.** TURBiX applied to the SignPath Foundation for free code signing of the published files. Until it is approved they stay unsigned, which is why Windows shows the SmartScreen notice. The policy is in the repository and on the website.

@@ -153,6 +153,7 @@ namespace Turbix.ViewModels
                         {
                             run.Set("gpu.fps", r.Fps);
                             run.Gpu = r.Adapter;
+                            SaveGames(r);
                         }
                         if (!r.Ok && r.Error != null) Logger.Warn(L.F("bench.log.gpuError", r.Error));
                     }
@@ -180,6 +181,7 @@ namespace Turbix.ViewModels
             Logger.Success(L.P("bench.log.done", run.Values.Count));
             RefreshBenchView();
             RefreshLiveInfo();
+            await RefreshWinSatAsync();   // la prueba de la gráfica es la misma que usa «Índice de Windows»
             if (notes.Count > 0)
                 Dialogs.Show(L.T("bench.notes.title"), string.Join("\n\n", notes), DialogKind.Warning);
         }

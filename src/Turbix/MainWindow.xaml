@@ -75,6 +75,7 @@
           <RadioButton x:Name="NavHealth" Style="{StaticResource NavItem}" Tag="&#xE95E;" Content="{l:T nav.health}" Checked="OnNav"/>
           <RadioButton x:Name="NavTools" Style="{StaticResource NavItem}" Tag="&#xE90F;" Content="{l:T nav.tools}" Checked="OnNav"/>
           <RadioButton x:Name="NavBench" Style="{StaticResource NavItem}" Tag="&#xE9D9;" Content="{l:T nav.bench}" Checked="OnNav"/>
+          <RadioButton x:Name="NavWinSat" Style="{StaticResource NavItem}" Tag="&#xE734;" Content="{l:T nav.winsat}" Checked="OnNav"/>
           <TextBlock Text="TURBiX" Style="{StaticResource Caption}" Margin="10,9,0,6"/>
           <RadioButton x:Name="NavRestore" Style="{StaticResource NavItem}" Tag="&#xE777;" Content="{l:T nav.restore}" Checked="OnNav"/>
           <RadioButton x:Name="NavLog" Style="{StaticResource NavItem}" Tag="&#xE9F9;" Content="{l:T nav.log}" Checked="OnNav"/>

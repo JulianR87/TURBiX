@@ -43,6 +43,7 @@ TURBiX ist eine einzige `TURBiX.exe`. Sie läuft ohne Installation (wer möchte,
 </p>
 <p align="center">
   <img src="assets/screenshots/benchmark.de.png" alt="TURBiX: Benchmark" width="49%">
+  <img src="assets/screenshots/windows-index.de.png" alt="TURBiX: Windows-Index" width="49%">
 </p>
 
 ## Inhalt
@@ -112,6 +113,10 @@ Bewusst nicht dabei sind „Tricks“, die etwas kaputt machen oder nichts bewir
 ### Benchmark
 
 Eigene Tests ohne externe Programme und ohne Internet, um den PC vor und nach dem Optimieren mit sich selbst zu vergleichen: Prozessor (ein Kern und alle Kerne), Arbeitsspeicher (Kopieren und Zugriffszeit), Laufwerk (sequenzielles und zufälliges Lesen und Schreiben mit 4 KB), Grafik (Direct3D 11, ohne Anzeige) und System (belegter Arbeitsspeicher, Prozesse, Threads, Dienste, Zeit zum Öffnen eines Programms und kleine Dateien). Sie speichern eine Messung als **Referenz**, und die nächste zeigt den Unterschied für jeden Wert. Kleine Unterschiede werden als „Gleich“ angezeigt, weil zwei Durchläufe nie exakt dasselbe Ergebnis liefern. Die Punkte sind nicht mit denen anderer Programme vergleichbar.
+
+### Windows-Index
+
+Die Bewertung, die Windows 7 angezeigt hat („Windows-Leistungsindex“): ein Wert von 1,0 bis 9,9 für Prozessor, Arbeitsspeicher, Grafik und Laufwerk sowie eine Gesamtbewertung, die dem niedrigsten davon entspricht. Die Werte berechnet WinSAT, das in Windows enthaltene Tool. TURBiX liest sie aus, ordnet sie in Worten ein und kann eine neue Bewertung starten. Jede Komponente lässt sich auch einzeln messen. Spielegrafik bewertet Windows nicht mehr (es liefert immer 9,9), daher stammt dieser Wert aus dem Direct3D-11-Test von TURBiX: Er hat eine eigene Skala zur Orientierung und zählt nicht zur Gesamtbewertung.
 
 ### Netzwerk
 

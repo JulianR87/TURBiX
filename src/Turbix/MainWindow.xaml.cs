@@ -99,6 +99,7 @@ namespace Turbix
             else if (ReferenceEquals(sender, NavHealth)) Navigate("health");
             else if (ReferenceEquals(sender, NavTools)) Navigate("tools");
             else if (ReferenceEquals(sender, NavBench)) Navigate("bench");
+            else if (ReferenceEquals(sender, NavWinSat)) Navigate("winsat");
             else if (ReferenceEquals(sender, NavRestore)) Navigate("restore");
             else if (ReferenceEquals(sender, NavLog)) Navigate("log");
             else if (ReferenceEquals(sender, NavChangelog)) Navigate("changelog");
@@ -131,6 +132,7 @@ namespace Turbix
                     case "health": view = new HealthView(); break;
                     case "tools": view = new ToolsView(); break;
                     case "bench": view = new BenchView(); break;
+                    case "winsat": view = new WinSatView(); break;
                     case "restore": view = new RestoreView(); break;
                     case "log": view = new LogView(); break;
                     case "changelog": view = new ChangelogView(); break;
@@ -159,6 +161,7 @@ namespace Turbix
                 case "health": nav = NavHealth; break;
                 case "tools": nav = NavTools; break;
                 case "bench": nav = NavBench; break;
+                case "winsat": nav = NavWinSat; break;
                 case "restore": nav = NavRestore; break;
                 case "log": nav = NavLog; break;
                 case "changelog": nav = NavChangelog; break;
@@ -545,6 +548,12 @@ namespace Turbix
                 await Task.Delay(500);
                 SaveRender(Path.Combine(folder, "bench-bottom" + suffix + ".png"));
             }
+            Navigate("winsat");
+            // La prueba de la gráfica tarda unos segundos: solo si se pide (TURBIX_RENDER_GAMES=1).
+            if (suffix.Length == 0 && Environment.GetEnvironmentVariable("TURBIX_RENDER_GAMES") == "1")
+                await _vm.MeasureWinSatAsync(WinSatPart.Games);
+            await Task.Delay(900);
+            SaveRender(Path.Combine(folder, "winsat" + suffix + ".png"));
             Navigate("cleanup-space");
             await _vm.ScanSpaceAsync(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles));
             await Task.Delay(900);

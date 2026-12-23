@@ -327,7 +327,7 @@ namespace Turbix.Core
         private static string Folder => Path.Combine(AppPaths.Root, "Benchmarks");
         private static string FileOf(string name) => Path.Combine(Folder, name + ".json");
 
-        public const string Last = "last", Baseline = "baseline";
+        public const string Last = "last", Baseline = "baseline", Games = "winsat-games";
 
         public static BenchRun Load(string name)
         {

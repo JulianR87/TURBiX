@@ -4,6 +4,15 @@ Ce fichier s’affiche dans TURBiX, sur la page « Nouveautés ». Chaque vers
 avec les changements utiles résumés en quelques mots. Chaque version commence par
 `## X.Y.Z` (sans date) et chaque changement est une puce `- **Titre.** Courte description.`
 
+## 1.3.1
+
+- **Mesurez chaque composant séparément.** Dans « Indice Windows », chaque composant a son bouton « Mesurer », qui relance uniquement ce test sans toucher aux autres notes. L’évaluation complète reste disponible.
+- **Les graphiques de jeu ont enfin une note.** Windows n’effectue plus ce test : TURBiX s’en charge désormais avec Direct3D 11. C’est une note indicative, sur une échelle propre à TURBiX, qui ne compte pas dans le score de base de Windows.
+
+## 1.3.0
+
+- **Nouvelle section « Indice Windows ».** Elle fait revenir l’évaluation qu’affichait Windows 7 : une note de 1,0 à 9,9 pour le processeur, la mémoire, les graphiques et le disque, et un score de base fixé par le composant le plus lent. Les notes sont calculées par l’outil inclus dans Windows, et vous pouvez relancer l’évaluation quand vous voulez. La note des jeux apparaît comme « Non mesuré », car Windows n’effectue plus ce test.
+
 ## 1.2.10
 
 - **Politique de signature de code.** TURBiX a demandé à la SignPath Foundation la signature de code gratuite des fichiers publiés. Tant qu’elle n’est pas approuvée, ils restent non signés, c’est pourquoi Windows affiche l’avis SmartScreen. La politique se trouve dans le dépôt et sur le site.

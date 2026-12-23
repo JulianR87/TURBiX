@@ -4,6 +4,15 @@ Diese Datei wird in TURBiX auf der Seite „Neuigkeiten“ angezeigt. Jede Versi
 mit den wichtigen Änderungen in Kurzform. Jede Version beginnt mit
 `## X.Y.Z` (ohne Datum) und jede Änderung ist ein Punkt `- **Titel.** Kurze Beschreibung.`
 
+## 1.3.1
+
+- **Jede Komponente einzeln messen.** Unter „Windows-Index“ hat jede Komponente eine Schaltfläche „Messen“, die nur diesen Test wiederholt und die anderen Werte unverändert lässt. Die vollständige Bewertung gibt es weiterhin.
+- **Spielegrafik hat jetzt einen Wert.** Windows führt diesen Test nicht mehr aus, deshalb übernimmt ihn TURBiX mit Direct3D 11. Der Wert dient zur Orientierung, hat eine eigene Skala und zählt nicht zur Gesamtbewertung von Windows.
+
+## 1.3.0
+
+- **Neuer Bereich „Windows-Index“.** Er bringt die Bewertung zurück, die Windows 7 angezeigt hat: einen Wert von 1,0 bis 9,9 für Prozessor, Arbeitsspeicher, Grafik und Laufwerk sowie eine Gesamtbewertung, die von der langsamsten Komponente bestimmt wird. Die Werte berechnet das in Windows enthaltene Tool, und Sie können die Bewertung jederzeit wiederholen. Der Wert für Spiele erscheint als „Nicht gemessen“, weil Windows diesen Test nicht mehr ausführt.
+
 ## 1.2.10
 
 - **Richtlinie zur Code-Signierung.** TURBiX hat bei der SignPath Foundation die kostenlose Code-Signierung der veröffentlichten Dateien beantragt. Bis zur Zusage bleiben sie unsigniert, deshalb zeigt Windows den SmartScreen-Hinweis. Die Richtlinie steht im Repository und auf der Website.

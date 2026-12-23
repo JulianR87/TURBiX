@@ -70,6 +70,7 @@ namespace Turbix.ViewModels
             InitHome();
             InitSpace();
             InitBench();
+            InitWinSat();
             InitUpdates();
             InitTools();
             InitHealth();
@@ -225,6 +226,7 @@ namespace Turbix.ViewModels
             LoadBackups();
             await LoadSystemInfoAsync();
             RefreshBenchView();   // ahora que se conoce el procesador
+            await RefreshWinSatAsync();
             await RefreshStatesAsync();
             await LoadStartupAsync();
             await RefreshDiagnosticsAsync();
