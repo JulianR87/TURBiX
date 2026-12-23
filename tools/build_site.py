@@ -26,6 +26,8 @@ CONTRIBUTING = {"en": "CONTRIBUTING.md"}
 for _l in LANGS[1:]:
     CONTRIBUTING[_l] = "docs/CONTRIBUTING.%s.md" % _l
 README = {"en": "README.md", "es": "README.es.md", "pt-BR": "README.pt-BR.md", "fr": "README.fr.md", "de": "README.de.md", "ru": "README.ru.md"}
+# El español es el CHANGELOG.md de la raíz (el que lleva dentro el programa).
+CHANGELOG = {"en": "src/Turbix/Changelog/en.md", "es": "CHANGELOG.md", "pt-BR": "src/Turbix/Changelog/pt.md", "fr": "src/Turbix/Changelog/fr.md", "de": "src/Turbix/Changelog/de.md", "ru": "src/Turbix/Changelog/ru.md"}
 COINS = [("BTC", "bc1q527vjd3vcj6vwg6dg8g0dengh6hd9944l73jqe"),
          ("ETH", "0xC1162610b1A6b8532f4233Db598F624D8EF4d2C4"),
          ("USDT", "0xC1162610b1A6b8532f4233Db598F624D8EF4d2C4")]
@@ -197,13 +199,13 @@ def body(lang, t):
     h.append('</main>')
     # Footer
     h.append("""<footer class="foot"><div class="wrap">
-  <p><a href="%s">GitHub</a> <a href="%s/blob/main/%s">%s</a> <a href="%s/blob/main/src/Turbix/Changelog/%s.md">%s</a> <a href="%s/blob/main/LICENSE">%s</a></p>
+  <p><a href="%s">GitHub</a> <a href="%s/blob/main/%s">%s</a> <a href="%s/blob/main/%s">%s</a> <a href="%s/blob/main/LICENSE">%s</a></p>
   <p class="small">%s</p>
 </div></footer>
 <script src="%sassets/site.js" defer></script>
 </body>
 </html>""" % (REPO, REPO, README[lang], e(t["foot_readme"]), REPO,
-              "en" if lang == "en" else ("pt" if lang == "pt-BR" else lang), e(t["foot_changes"]),
+              CHANGELOG[lang], e(t["foot_changes"]),
               REPO, e(t["foot_license"].rstrip(".")), e(t["foot_tm"]), prefix(lang)))
     return "\n".join(h)
 
