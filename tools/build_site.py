@@ -6,6 +6,7 @@
 Pages: docs/index.html (English) and docs/<lang>/index.html for es, pt-BR, fr, de, ru.
 Texts live in tools/site_strings.py. Images are converted from assets/ to WebP.
 """
+import hashlib
 import html
 import os
 import shutil
@@ -91,7 +92,7 @@ def head(lang, t):
     out.append('<meta property="og:locale" content="%s">' % OG_LOCALE[lang])
     out.append('<meta property="og:image" content="%sassets/brand/turbix-banner%s.png">' % (BASE, SUFFIX[lang]))
     out.append('<meta name="twitter:card" content="summary_large_image">')
-    out.append('<link rel="stylesheet" href="%sassets/site.css">' % p)
+    out.append('<link rel="stylesheet" href="%sassets/site.css?v=@CSS@">' % p)
     out.append('<script type="application/ld+json">')
     out.append('{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TURBiX","applicationCategory":"UtilitiesApplication",'
                '"operatingSystem":"Windows 10, Windows 11","description":%s,"url":"%s","license":"https://opensource.org/licenses/MIT",'
@@ -135,6 +136,23 @@ def img(lang, name, alt, eager=False):
         p, name, SUFFIX[lang], e(alt), ' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"')
 
 
+def shot(lang, name, alt, eager=False):
+    """Screenshot that site.js enlarges in place. It is a plain link, so without script it opens the image."""
+    t = S[lang]
+    return ('<a class="shot" href="%sassets/shots/%s%s.webp" aria-label="%s: %s" data-close="%s">%s'
+            '<svg class="shot-icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">'
+            '<path d="M12 3h5v5M17 3l-6 6M8 17H3v-5M3 17l6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>') % (
+        prefix(lang), name, SUFFIX[lang], e(t["zoom"]), e(alt), e(t["close"]), img(lang, name, alt, eager))
+
+
+def stamp(page):
+    """Adds a hash of site.css and site.js to their links, so browsers never mix a new page with old files."""
+    for mark, name in (("@CSS@", "site.css"), ("@JS@", "site.js")):
+        with open(os.path.join(OUT, "assets", name), "rb") as f:
+            page = page.replace(mark, hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()[:8])
+    return page
+
+
 def body(lang, t):
     setup = REPO + "/releases/latest/download/TURBiX-Setup.exe"
     exe = REPO + "/releases/latest/download/TURBiX.exe"
@@ -152,7 +170,7 @@ def body(lang, t):
     <figure class="hero-shot">%s</figure>
   </div>
 </section>""" % (e(t["h1"]), e(t["lead"]), setup, e(t["cta_installer"]), exe, e(t["cta_portable"]),
-                 e(t["meta"][0]), e(t["meta"][1]), e(t["meta"][2]), img(lang, "privacy", t["shot_hero"], True)))
+                 e(t["meta"][0]), e(t["meta"][1]), e(t["meta"][2]), shot(lang, "privacy", t["shot_hero"], True)))
     # Facts
     h.append('<section class="facts" aria-label="%s"><div class="wrap"><dl>' % e(t["nav_safety"]))
     for title, text in t["facts"]:
@@ -163,7 +181,7 @@ def body(lang, t):
     for i, (title, text, bullets) in enumerate(t["features"]):
         h.append('<article class="row%s"><div class="row-text"><h3>%s</h3><p>%s</p><ul class="ticks">%s</ul></div><figure>%s</figure></article>' % (
             " rev" if i % 2 else "", e(title), e(text), "".join("<li>%s</li>" % e(b) for b in bullets),
-            img(lang, SHOTS[i], title)))
+            shot(lang, SHOTS[i], title)))
     h.append('<p class="also">%s</p>' % e(t["also"]))
     h.append('<p class="also">%s</p></div></section>' % e(t["tested"]))
     # Safety
@@ -202,7 +220,7 @@ def body(lang, t):
   <p><a href="%s">GitHub</a> <a href="%s/blob/main/%s">%s</a> <a href="%s/blob/main/%s">%s</a> <a href="%s/blob/main/LICENSE">%s</a></p>
   <p class="small">%s</p>
 </div></footer>
-<script src="%sassets/site.js" defer></script>
+<script src="%sassets/site.js?v=@JS@" defer></script>
 </body>
 </html>""" % (REPO, REPO, README[lang], e(t["foot_readme"]), REPO,
               CHANGELOG[lang], e(t["foot_changes"]),
@@ -233,7 +251,7 @@ def main():
         os.makedirs(d, exist_ok=True)
         page = head(lang, t) + "\n<body>\n" + header(lang, t) + "\n" + body(lang, t)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(page)
+            f.write(stamp(page))
     # 404, sitemap, robots, .nojekyll
     with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
