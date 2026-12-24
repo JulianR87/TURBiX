@@ -15,7 +15,7 @@ namespace Turbix.Core
     [DataContract]
     public sealed class BackupEntry
     {
-        [DataMember(Order = 0)] public string Type { get; set; }          // Registry | Service | Task
+        [DataMember(Order = 0)] public string Type { get; set; }          // Registry | Service | Task | PowerPlan | RegFile | Feature | Capability
 
         // Registro
         [DataMember(Order = 1, EmitDefaultValue = false)] public string Hive { get; set; }
@@ -42,6 +42,8 @@ namespace Turbix.Core
                 case "Registry": return $"{Hive}\\{SubKey}\\{Name}";
                 case "Service": return L.F("backup.describe.service", Name);
                 case "PowerPlan": return L.T("backup.describe.powerPlan");
+                case "Feature":
+                case "Capability": return L.F("backup.describe.feature", Name);
                 case "RegFile": return L.F("backup.describe.regKey", Name);
                 case "Task": return L.F("backup.describe.task", $"{TaskFolder}\\{Name}");
                 default: return Type;
@@ -164,6 +166,23 @@ namespace Turbix.Core
             else File.Move(tmp, session.FilePath);
         }
 
+        /// <summary>Agrega un cambio a una sesión que va creciendo (servicios y características, que se cambian de a uno) y la guarda.</summary>
+        public static void Add(BackupSession session, BackupEntry entry)
+        {
+            session.Entries.Add(entry);
+            session.LabelCount = session.Entries.Count;
+            Save(session);
+        }
+
+        /// <summary>Quita un cambio que al final no se hizo. Si la sesión queda vacía, su archivo se borra.</summary>
+        public static void Discard(BackupSession session, BackupEntry entry)
+        {
+            session.Entries.Remove(entry);
+            session.LabelCount = session.Entries.Count;
+            if (session.Entries.Count > 0) Save(session);
+            else File.Delete(session.FilePath);
+        }
+
         /// <summary>
         /// Solo se aceptan copias creadas por un administrador, por el sistema o por la cuenta actual.
         /// Evita que otro usuario del equipo deje un archivo preparado para que Turbix lo «revierta».
@@ -273,6 +292,8 @@ namespace Turbix.Core
                         case "Task": TaskOps.SetEnabled(e.TaskFolder, e.Name, true); break;
                         case "PowerPlan": PowerOps.SetActive(e.OldString); break;
                         case "RegFile": RegistryRepair.ImportFile(e.OldString); break;
+                        case "Feature":
+                        case "Capability": WindowsFeatures.Restore(e); break;
                     }
                     ok++;
                 }

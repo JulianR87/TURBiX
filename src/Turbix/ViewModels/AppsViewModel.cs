@@ -89,6 +89,7 @@ namespace Turbix.ViewModels
         public ICommand SelectAppsPresetCommand { get; private set; }
         public ICommand RemoveAppsCommand { get; private set; }
         public ICommand RefreshProgramsCommand { get; private set; }
+        public ICommand ExportProgramsCommand { get; private set; }
 
         private bool _appsLoaded, _isLoadingApps;
         private string _appsSummary = L.T("apps.store.loading"), _programsSummary = L.T("apps.programs.loading"), _programFilter = "";
@@ -128,6 +129,7 @@ namespace Turbix.ViewModels
 
             RefreshAppsCommand = new RelayCommand(async () => await RefreshAppsAsync(), () => !IsBusy && !IsLoadingApps);
             RefreshProgramsCommand = new RelayCommand(async () => await RefreshAppsAsync(), () => !IsBusy && !IsLoadingApps);
+            ExportProgramsCommand = new RelayCommand(async () => await ExportProgramsAsync(), () => !IsBusy && !IsLoadingApps);
             SelectAppsPresetCommand = new RelayCommand(p =>
             {
                 string preset = p as string;
@@ -254,6 +256,33 @@ namespace Turbix.ViewModels
                 Dialogs.Show(L.T("apps.store.doneWarn.title"),
                              L.P("apps.store.doneWarn.text", selected.Count, ok, string.Join("\n", failed.Take(8).Select(f => "•  " + f))),
                              DialogKind.Warning);
+        }
+
+        private async Task ExportProgramsAsync()
+        {
+            var dialog = new Microsoft.Win32.SaveFileDialog
+            {
+                Title = L.T("apps.export.button"),
+                FileName = L.F("apps.export.fileName", DateTime.Now.ToString("yyyy-MM-dd")),
+                Filter = L.T("apps.export.filter.csv") + "|*.csv|" + L.T("apps.export.filter.txt") + "|*.txt",
+                DefaultExt = ".csv", AddExtension = true, OverwritePrompt = true,
+                InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+            };
+            if (dialog.ShowDialog(System.Windows.Application.Current.MainWindow) != true) return;
+            string path = dialog.FileName;
+            try
+            {
+                int count = await Task.Run(() => ProgramsExport.Save(path));
+                Logger.Success(L.P("apps.export.log", count, path));
+                if (Dialogs.Confirm(L.T("apps.export.done.title"), L.P("apps.export.done.text", count, path),
+                        L.T("restore.openFolder"), L.T("common.close")))
+                    OpenFolder(System.IO.Path.GetDirectoryName(path));
+            }
+            catch (Exception ex)
+            {
+                Logger.Error(ex.Message);
+                Dialogs.Show(L.T("apps.export.failed"), ex.Message, DialogKind.Error);
+            }
         }
 
         private async Task UninstallProgramAsync(ProgramViewModel program)

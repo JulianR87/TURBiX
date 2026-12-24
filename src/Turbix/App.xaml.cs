@@ -136,6 +136,16 @@ namespace Turbix
                 return;
             }
 
+            string featuresDir = GetArg(e.Args, "--selftest-features");
+            if (featuresDir != null)
+            {
+                AppPaths.Secure();
+                Logger.Initialize();
+                Settings.Disabled = true;
+                Shutdown(Testing.FeaturesTest.Run(featuresDir));
+                return;
+            }
+
             string testDir = GetArg(e.Args, "--selftest");
             if (testDir != null)
             {

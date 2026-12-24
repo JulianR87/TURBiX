@@ -23,6 +23,8 @@
                      MinWidth="190" Padding="18,0" Tag="&#xE719;" Content="{l:T apps.tab.store}" IsChecked="True" Checked="OnTab"/>
         <RadioButton x:Name="TabProgramsButton" Style="{StaticResource SegmentItem}" GroupName="AppsTab" Height="34" FontSize="13"
                      MinWidth="200" Padding="18,0" Tag="&#xE71D;" Content="{l:T apps.tab.programs}" Checked="OnTab"/>
+        <RadioButton x:Name="TabFeaturesButton" Style="{StaticResource SegmentItem}" GroupName="AppsTab" Height="34" FontSize="13"
+                     Padding="18,0" Tag="&#xE74C;" Content="{l:T apps.tab.features}" Checked="OnTab"/>
       </StackPanel>
     </Border>
 
@@ -128,8 +130,14 @@
             <TextBlock Text="{l:T common.refresh}" Margin="8,0,0,0"/>
           </StackPanel>
         </Button>
+        <Button DockPanel.Dock="Right" Style="{StaticResource PillButton}" Command="{Binding ExportProgramsCommand}" Margin="10,0,0,0">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Style="{StaticResource Icon}" Text="&#xE74E;" FontSize="12"/>
+            <TextBlock Text="{l:T apps.export.button}" Margin="8,0,0,0"/>
+          </StackPanel>
+        </Button>
         <c:HelpTip DockPanel.Dock="Right" Margin="10,0,0,0" Text="{l:T apps.programs.help}"/>
-        <TextBox DockPanel.Dock="Right" Style="{StaticResource SearchBox}" Width="260" Height="34" Tag="{l:T apps.programs.search}"
+        <TextBox DockPanel.Dock="Right" Style="{StaticResource SearchBox}" Width="230" Height="34" Tag="{l:T apps.programs.search}"
                  Text="{Binding ProgramFilter, UpdateSourceTrigger=PropertyChanged}"/>
         <TextBlock Text="{Binding ProgramsSummary}" Foreground="{DynamicResource TextMuted}" FontSize="13" VerticalAlignment="Center"
                    TextTrimming="CharacterEllipsis" Margin="2,0,12,0"/>
@@ -184,6 +192,80 @@
           </DataTemplate>
         </ListBox.ItemTemplate>
       </ListBox>
+    </Grid>
+
+    <!-- ============================================================ Características de Windows -->
+    <Grid x:Name="TabFeatures" Grid.Row="2" Visibility="Collapsed">
+      <Grid.Resources>
+        <DataTemplate x:Key="FeatureRow">
+          <Border Style="{StaticResource RowCard}" Cursor="Arrow">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <StackPanel VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold"/>
+                  <Border Style="{StaticResource Chip}" Background="{DynamicResource WarningSoft}" Margin="10,0,0,0" Padding="6,1"
+                          Visibility="{Binding IsOptional, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="{l:T common.optional}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource Warning}"/>
+                  </Border>
+                </StackPanel>
+                <TextBlock Text="{Binding Summary}" Style="{StaticResource Muted}" FontSize="12.5" Margin="0,2,0,0" TextWrapping="Wrap"/>
+              </StackPanel>
+              <TextBlock Grid.Column="1" Text="{Binding StateText}" Foreground="{DynamicResource TextMuted}" FontSize="12"
+                         Margin="16,0,12,0" VerticalAlignment="Center" MinWidth="76" MaxWidth="120" TextAlignment="Right" TextWrapping="Wrap"/>
+              <ToggleButton Grid.Column="2" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding IsEnabled, Mode=TwoWay}"
+                            IsEnabled="{Binding CanToggle}" Margin="0,0,14,0" VerticalAlignment="Center"/>
+              <c:HelpTip Grid.Column="3" Text="{Binding Help}" Title="{Binding Name}"/>
+            </Grid>
+          </Border>
+        </DataTemplate>
+      </Grid.Resources>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+
+      <DockPanel Margin="0,0,0,12">
+        <Button DockPanel.Dock="Right" Style="{StaticResource PillButton}" Command="{Binding RefreshFeaturesCommand}" Margin="10,0,0,0">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Style="{StaticResource Icon}" Text="&#xE72C;" FontSize="12"/>
+            <TextBlock Text="{l:T common.refresh}" Margin="8,0,0,0"/>
+          </StackPanel>
+        </Button>
+        <c:HelpTip DockPanel.Dock="Right" Margin="10,0,0,0" Title="{l:T apps.tab.features}" Text="{l:T features.help}"/>
+        <TextBlock Text="{Binding FeaturesSummary}" Foreground="{DynamicResource TextMuted}" FontSize="13" VerticalAlignment="Center"
+                   TextWrapping="Wrap" Margin="2,0,12,0"/>
+      </DockPanel>
+
+      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Focusable="False" Padding="0,0,10,0" Margin="0,0,-10,0">
+        <StackPanel Margin="0,0,0,12">
+          <StackPanel Visibility="{Binding HasOldFeatures, Converter={StaticResource BoolToVis}}">
+            <TextBlock Text="{l:T features.group.old}" Style="{StaticResource H2}" Margin="2,0,0,2"/>
+            <TextBlock Text="{l:T features.group.old.text}" Style="{StaticResource Muted}" FontSize="12.5" Margin="2,0,0,10" TextWrapping="Wrap"/>
+            <ItemsControl ItemsSource="{Binding OldFeatures}" ItemTemplate="{StaticResource FeatureRow}" Focusable="False"/>
+          </StackPanel>
+          <StackPanel Visibility="{Binding HasOnDemandFeatures, Converter={StaticResource BoolToVis}}">
+            <TextBlock Text="{l:T features.group.onDemand}" Style="{StaticResource H2}" Margin="2,18,0,2"/>
+            <TextBlock Text="{l:T features.group.onDemand.text}" Style="{StaticResource Muted}" FontSize="12.5" Margin="2,0,0,10" TextWrapping="Wrap"/>
+            <ItemsControl ItemsSource="{Binding OnDemandFeatures}" ItemTemplate="{StaticResource FeatureRow}" Focusable="False"/>
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+
+      <Border Grid.Row="2" BorderBrush="{DynamicResource Stroke}" BorderThickness="0,1,0,0" Padding="0,16,0,20" Margin="0,4,0,0">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Command="{Binding DisableOldFeaturesCommand}"
+                  Content="{Binding DisableOldFeaturesText}"/>
+          <TextBlock Text="{l:T features.footer}" Foreground="{DynamicResource TextDim}" FontSize="12.5" VerticalAlignment="Center"
+                     TextWrapping="Wrap" Margin="0,0,16,0"/>
+        </DockPanel>
+      </Border>
     </Grid>
   </Grid>
 </UserControl>

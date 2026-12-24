@@ -4,7 +4,7 @@ perf.subtitle = Controla qué arranca con Windows, libera memoria RAM y prepara 
 
 # ---------------------------------------------------------------- Inicio de Windows
 startup.tab = Inicio de Windows
-startup.help = Programas que se abren solos al iniciar sesión. Cada uno alarga el arranque y ocupa memoria todo el tiempo, aunque no lo uses.\n\nDesactiva con el interruptor los que no necesites desde el primer minuto (lanzadores de juegos, actualizadores, chats). No se desinstala nada: siguen funcionando cuando los abres tú. El cambio se aplica al momento y vale desde el próximo inicio de sesión.\n\nEs el mismo ajuste que «Aplicaciones de arranque» del Administrador de tareas. No se listan servicios ni tareas programadas.
+startup.help = Programas que se abren solos al iniciar sesión. Cada uno alarga el arranque y ocupa memoria todo el tiempo, aunque no lo uses.\n\nDesactiva con el interruptor los que no necesites desde el primer minuto (lanzadores de juegos, actualizadores, chats). No se desinstala nada: siguen funcionando cuando los abres tú. El cambio se aplica al momento y vale desde el próximo inicio de sesión.\n\nEs el mismo ajuste que «Aplicaciones de arranque» del Administrador de tareas. Más abajo están los servicios de otros programas. Las tareas programadas no se listan.
 startup.loading = Buscando programas…
 startup.readError = No se pudo leer la lista de programas de inicio.
 startup.summary.none = Ningún programa se inicia con Windows.
@@ -220,3 +220,6 @@ turbo.log.recovered = TURBiX se había cerrado con el modo turbo activo: se devo
 turbo.log.error = Modo turbo: {0}
 turbo.log.autoOn = Modo turbo automático activado.
 turbo.log.autoOff = Modo turbo automático desactivado.
+
+startup.summary.services.one = {0} servicio de otros programas (abajo)
+startup.summary.services.other = {0} servicios de otros programas (abajo)

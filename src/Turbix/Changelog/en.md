@@ -4,6 +4,13 @@ This file is shown inside TURBiX, on the “What's new” page. Each version has
 with the changes that matter, kept short. Each version starts with
 `## X.Y.Z` (no date) and each change is a bullet `- **Title.** Short description.`
 
+## 1.3.2
+
+- **Windows features, explained and reversible.** “Apps” has a new tab for turning off old components or ones you don't use (SMB 1.0, PowerShell 2.0, XPS printer, Fax and Scan, WordPad…) and turning on the ones some programs ask for, like .NET Framework 3.5. Everything can be turned back on. For some of them, Windows downloads the files from Windows Update.
+- **Services from other programs.** “Windows startup” also shows the services your programs installed that start on their own. Turning one off sets it to “Manual”, with a backup in “Restore”. Security and driver services are locked. In manual, a service doesn't always start when it's needed: if a program fails, turn it back on.
+- **Disk usage per process.** The “Processes” tab has a column with how much each program reads and writes per second, and you can sort by it.
+- **Save the list of your programs.** In “Installed programs”, the “Save list” button creates a table for Excel or a text checklist with your programs and Microsoft Store apps, handy before reinstalling Windows.
+
 ## 1.3.1
 
 - **Measure each component on its own.** In “Windows index”, every component has a “Measure” button that repeats only that test and leaves the other scores alone. The full assessment is still there.

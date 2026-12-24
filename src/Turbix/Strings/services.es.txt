@@ -1,0 +1,22 @@
+# Servicios de otros programas (Rendimiento › Inicio de Windows). es.
+
+services.title = Servicios de otros programas
+services.help = Servicios que instalaron tus programas y que arrancan con Windows, aunque no abras nada: actualizadores, ayudantes, lanzadores. Los de Windows no se listan.\n\nAl apagar uno pasa a «Manual»: no se detiene ahora, pero deja de arrancar solo desde el próximo inicio. No siempre se enciende cuando hace falta: si un programa falla o deja de actualizarse, vuelve a activar su servicio.\n\nLos de seguridad, los de controladores y los que otro servicio necesita están bloqueados. Cada cambio se puede deshacer aquí o desde «Restaurar».
+services.none = Ningún otro programa tiene servicios que arranquen con Windows.
+services.readError = No se pudo leer la lista de servicios.
+services.log.readError = No se pudieron leer los servicios de otros programas: {0}
+services.summary.one = {0} arranca con Windows
+services.summary.other = {0} arrancan con Windows
+services.state.auto = Automático
+services.state.manual = Manual
+services.lock.hardware = CONTROLADOR
+services.lock.needed = EN USO
+services.help.file = Servicio: {0}\nArchivo: {1}
+services.help.security = Es de un programa de seguridad, por eso TURBiX no permite apagarlo.
+services.help.hardware = Acompaña a un controlador (gráfica, sonido, red, panel táctil…). Apagarlo puede quitar funciones del equipo, por eso está bloqueado.
+services.help.needed = Otro servicio automático depende de este, así que Windows lo arrancaría igual.
+services.help.canDisable = Si lo apagas, pasa a «Manual» y no arranca solo desde el próximo inicio de Windows. Su programa sigue instalado. Si algo de ese programa falla, vuelve a activarlo aquí.
+services.session.one = Servicios de otros programas: {0} cambio
+services.session.other = Servicios de otros programas: {0} cambios
+services.log.auto = Servicio «{0}»: vuelve a arrancar con Windows.
+services.log.manual = Servicio «{0}»: pasa a manual, no arrancará con Windows.

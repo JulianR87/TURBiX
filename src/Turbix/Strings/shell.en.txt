@@ -108,7 +108,7 @@ restore.subtitle = Every time you apply settings, TURBiX saves the original valu
 restore.openFolder = Open folder
 restore.backups.title = TURBiX backups
 restore.backups.text = Undo one specific session of settings.
-restore.backups.help = JSON files with the original value of each change (registry, services and tasks). They're stored in C:\ProgramData\TURBiX\Backups and let you undo one session at a time.
+restore.backups.help = JSON files with the original value of each change (registry, services, tasks and Windows features). They're stored in C:\ProgramData\TURBiX\Backups and let you undo one session at a time.
 restore.system.title = System Restore
 restore.system.text = Go back to a Windows restore point.
 restore.system.help = Opens the Windows tool for going back to a restore point, like the one TURBiX creates before applying settings. It undoes system changes, drivers and programs installed after that point (your documents aren't touched).
@@ -185,3 +185,5 @@ main.quick.summary.changes.one = {1}: {0} change applied.
 main.quick.summary.changes.other = {1}: {0} changes applied.
 main.quick.summary.changesErrors.one = {1}: {0} change applied ({2} with errors, see the Activity log).
 main.quick.summary.changesErrors.other = {1}: {0} changes applied ({2} with errors, see the Activity log).
+
+backup.describe.feature = feature {0}

@@ -37,6 +37,7 @@ namespace Turbix.ViewModels
         /// <summary>Nombre sin los códigos largos que añaden algunos programas («…AutoLaunch_2F10E451…»).</summary>
         public string Name => System.Text.RegularExpressions.Regex.Replace(Model.Name, "_[0-9A-Fa-f]{16,}$", "");
         public bool IsProtected => Model.IsProtected;
+        public string ProtectedText => L.T("common.security");
         public bool CanToggle => !Model.IsProtected;
 
         public string Detail
@@ -168,6 +169,7 @@ namespace Turbix.ViewModels
                     StartupItems.Add(new StartupItemViewModel(d.Entry, d.Icon, ToggleStartup));
                 UpdateStartupSummary();
                 OnPropertyChanged(nameof(HasStartupItems));
+                await LoadServicesAsync();
             }
             catch (Exception ex)
             {

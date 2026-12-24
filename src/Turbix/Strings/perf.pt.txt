@@ -4,7 +4,7 @@ perf.subtitle = Escolha o que inicia com o Windows, libere memória RAM e deixe 
 
 # ---------------------------------------------------------------- Inicialização do Windows
 startup.tab = Inicialização
-startup.help = Programas que abrem sozinhos quando você entra no Windows. Cada um deixa a inicialização mais lenta e ocupa memória o tempo todo, mesmo que você não o use.\n\nDesative no botão os que você não precisa logo de cara (inicializadores de jogos, atualizadores, apps de chat). Nada é desinstalado: eles continuam funcionando quando você mesmo os abre. A mudança é salva na hora e vale a partir da próxima vez que você entrar.\n\nÉ a mesma configuração de “Aplicativos de inicialização” do Gerenciador de Tarefas. Serviços e tarefas agendadas não aparecem na lista.
+startup.help = Programas que abrem sozinhos quando você entra no Windows. Cada um deixa a inicialização mais lenta e ocupa memória o tempo todo, mesmo que você não o use.\n\nDesative no botão os que você não precisa logo de cara (inicializadores de jogos, atualizadores, apps de chat). Nada é desinstalado: eles continuam funcionando quando você mesmo os abre. A mudança é salva na hora e vale a partir da próxima vez que você entrar.\n\nÉ a mesma configuração de “Aplicativos de inicialização” do Gerenciador de Tarefas. Os serviços de outros programas ficam mais abaixo. As tarefas agendadas não aparecem na lista.
 startup.loading = Procurando programas…
 startup.readError = Não foi possível ler a lista de programas de inicialização.
 startup.summary.none = Nenhum programa inicia com o Windows.
@@ -220,3 +220,6 @@ turbo.log.recovered = O TURBiX tinha sido fechado com o modo turbo ativo: o plan
 turbo.log.error = Modo turbo: {0}
 turbo.log.autoOn = Modo turbo automático ativado.
 turbo.log.autoOff = Modo turbo automático desativado.
+
+startup.summary.services.one = {0} serviço de outros programas (abaixo)
+startup.summary.services.other = {0} serviços de outros programas (abaixo)

@@ -4,7 +4,7 @@ perf.subtitle = Choisissez ce qui démarre avec Windows, libérez de la mémoire
 
 # ---------------------------------------------------------------- Démarrage de Windows
 startup.tab = Démarrage de Windows
-startup.help = Les programmes qui s’ouvrent tout seuls quand vous ouvrez votre session. Chacun rallonge le démarrage et occupe de la mémoire en permanence, même si vous ne vous en servez pas.\n\nDésactivez avec l’interrupteur ceux dont vous n’avez pas besoin tout de suite (lanceurs de jeux, programmes de mise à jour, messageries). Rien n’est désinstallé : ils fonctionnent toujours quand vous les ouvrez vous-même. Le changement est enregistré tout de suite et prend effet à la prochaine ouverture de session.\n\nC’est le même réglage que « Applications de démarrage » dans le Gestionnaire des tâches. Les services et les tâches planifiées ne sont pas listés.
+startup.help = Les programmes qui s’ouvrent tout seuls quand vous ouvrez votre session. Chacun rallonge le démarrage et occupe de la mémoire en permanence, même si vous ne vous en servez pas.\n\nDésactivez avec l’interrupteur ceux dont vous n’avez pas besoin tout de suite (lanceurs de jeux, programmes de mise à jour, messageries). Rien n’est désinstallé : ils fonctionnent toujours quand vous les ouvrez vous-même. Le changement est enregistré tout de suite et prend effet à la prochaine ouverture de session.\n\nC’est le même réglage que « Applications de démarrage » dans le Gestionnaire des tâches. Les services d’autres programmes sont plus bas. Les tâches planifiées ne sont pas listées.
 startup.loading = Recherche des programmes…
 startup.readError = Impossible de lire la liste des programmes de démarrage.
 startup.summary.none = Aucun programme ne démarre avec Windows.
@@ -220,3 +220,6 @@ turbo.log.recovered = TURBiX avait été fermé avec le mode turbo actif : le mo
 turbo.log.error = Mode turbo : {0}
 turbo.log.autoOn = Mode turbo automatique activé.
 turbo.log.autoOff = Mode turbo automatique désactivé.
+
+startup.summary.services.one = {0} service d’autres programmes (plus bas)
+startup.summary.services.other = {0} services d’autres programmes (plus bas)

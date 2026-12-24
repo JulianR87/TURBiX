@@ -45,6 +45,9 @@ C’est un seul fichier, `TURBiX.exe`. Il s’utilise sans installation (il exis
   <img src="assets/screenshots/benchmark.fr.png" alt="TURBiX: Benchmark" width="49%">
   <img src="assets/screenshots/windows-index.fr.png" alt="TURBiX: Indice Windows" width="49%">
 </p>
+<p align="center">
+  <img src="assets/screenshots/windows-features.fr.png" alt="TURBiX: Fonctionnalités de Windows" width="49%">
+</p>
 
 ## Sommaire
 
@@ -103,7 +106,8 @@ TURBiX commence par **analyser** (lecture seule) et affiche la place occupée pa
 ### Performances
 
 - **Démarrage de Windows.** Affiche les programmes qui s’ouvrent tout seuls à l’ouverture de session (Registre, dossier Démarrage et applications du Microsoft Store) et permet de les activer ou de les désactiver avec un interrupteur. C’est le même mécanisme que celui du Gestionnaire des tâches : rien n’est désinstallé.
-- **Processus.** Tous les processus ouverts, comme dans le Gestionnaire des tâches, avec processeur, mémoire et threads. Les processus lancés par chaque programme se déplient en dessous de lui, chaque « Hôte de service » indique quel service il exécute, et vous pouvez arrêter une tâche (les processus dont Windows a besoin sont verrouillés).
+- **Services d’autres programmes.** Les services qui ne sont pas de Microsoft et démarrent avec Windows (mises à jour, assistants, lanceurs). En désactiver un le passe en « Manuel », avec sauvegarde et retour en arrière. Ceux de sécurité, ceux des pilotes et ceux dont un autre service a besoin sont verrouillés. En manuel, un service ne démarre pas toujours quand il le faut, et TURBiX le précise.
+- **Processus.** Tous les processus ouverts, comme dans le Gestionnaire des tâches, avec processeur, mémoire, disque et threads. Les processus lancés par chaque programme se déplient en dessous de lui, chaque « Hôte de service » indique quel service il exécute, et vous pouvez arrêter une tâche (les processus dont Windows a besoin sont verrouillés).
 - **Mémoire vive.** Utilisation en direct, programmes qui en occupent le plus, bouton pour libérer la mémoire (il réduit les plages de travail et vide la mémoire en attente) et nettoyage automatique toutes les 5, 10, 15, 30 ou 60 minutes tant que TURBiX est ouvert, même s’il n’est qu’à côté de l’horloge. Une notification Windows indique la quantité de mémoire libérée. Libérer la mémoire aide quand elle est presque pleine, cela n’accélère pas un PC qui en a largement assez.
 - **Jeux.** 13 réglages : Mode Jeu, enregistrement en arrière-plan (Game DVR), notifications de la Game Bar, raccourcis d’accessibilité, accélération de la souris\*, priorité multimédia, planification du GPU à accélération matérielle\*, mode « Performances élevées »\*, limitation de l’alimentation\*, Edge en arrière-plan, applications du Store en arrière-plan\*, widgets\* et effets visuels\*.
 - **Mode turbo.** Utilise le mode d’alimentation « Performances élevées » uniquement pendant que vous jouez ou faites une tâche lourde, puis revient au mode précédent quand vous le désactivez ou fermez TURBiX. Il peut s’activer tout seul quand un jeu passe en plein écran (jamais sur batterie), et il est aussi dans Accueil et sur l’icône à côté de l’horloge.
@@ -128,7 +132,8 @@ L’évaluation qu’affichait Windows 7 (« Indice de performance Windows ») :
 ### Applications
 
 - **Applications Windows.** Supprime les applications préinstallées d’une liste connue (jeux et applications promotionnels, Solitaire, Clipchamp, Actualités, Cortana, Skype…) avec le gestionnaire de packages de Windows, sans PowerShell. TURBiX ne propose jamais le Store, Xbox, la Calculatrice, « Obtenir de l’aide » ni les composants du système. Cela ne s’annule pas depuis « Restaurer » : elles se réinstallent depuis le Microsoft Store.
-- **Programmes installés.** La liste de Paramètres › Applications, avec la taille et une recherche. « Désinstaller » ouvre le programme de désinstallation officiel de chaque programme.
+- **Programmes installés.** La liste de Paramètres › Applications, avec la taille et une recherche. « Désinstaller » ouvre le programme de désinstallation officiel de chaque programme. « Enregistrer la liste » écrit vos programmes et applications du Microsoft Store dans un fichier (tableau Excel ou texte), pratique avant de réinstaller Windows.
+- **Fonctionnalités de Windows.** Désactive des composants anciens ou de niche (SMB 1.0, PowerShell 2.0, imprimante et visionneuse XPS, Enregistreur d’actions, Dossiers de travail et, en option, Télécopie et numérisation, WordPad, l’ancien Lecteur Windows Media…) et active ceux que demandent certains programmes (.NET Framework 3.5, DirectPlay, Bac à sable Windows). Chacune est expliquée et peut être réactivée. Pour certaines, *Windows* télécharge les fichiers depuis Windows Update.
 
 ### Santé
 
@@ -193,7 +198,7 @@ TURBiX a demandé à la [SignPath Foundation](https://signpath.org) la signature
 - Windows 10 version 1607 ou ultérieure, ou Windows 11. 32 ou 64 bits.
 - .NET Framework 4.6.2 ou ultérieur, déjà fourni avec ces versions de Windows. Il n’y a rien à installer.
 - Un compte avec les droits d’administrateur.
-- Aucune connexion Internet n’est nécessaire. Deux exceptions, toutes deux signalées : l’avis facultatif de nouvelle version (désactivé par défaut) et la réparation `DISM /RestoreHealth` peut amener *Windows* à télécharger des fichiers depuis Windows Update.
+- Aucune connexion Internet n’est nécessaire. Seul l’avis facultatif de nouvelle version (désactivé par défaut) fait se connecter TURBiX. Dans deux cas, tous deux signalés, c’est *Windows* qui peut télécharger des fichiers depuis Windows Update : la réparation `DISM /RestoreHealth` et l’activation de certaines fonctionnalités de Windows.
 
 ## Téléchargement et utilisation
 

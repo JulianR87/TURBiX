@@ -4,7 +4,7 @@ perf.subtitle = Legen Sie fest, was mit Windows startet, geben Sie Arbeitsspeich
 
 # ---------------------------------------------------------------- Windows-Autostart
 startup.tab = Autostart
-startup.help = Programme, die sich bei der Anmeldung von selbst öffnen. Jedes davon verlängert den Start und belegt die ganze Zeit Arbeitsspeicher, auch wenn Sie es nicht nutzen.\n\nSchalten Sie mit dem Schalter die aus, die Sie nicht gleich nach dem Start brauchen (Spiele-Launcher, Updater, Chat-Programme). Es wird nichts deinstalliert: Die Programme funktionieren weiter, wenn Sie sie selbst öffnen. Die Änderung wird sofort gespeichert und gilt ab der nächsten Anmeldung.\n\nEs ist dieselbe Einstellung wie „Autostart-Apps“ im Task-Manager. Dienste und geplante Aufgaben werden nicht aufgeführt.
+startup.help = Programme, die sich bei der Anmeldung von selbst öffnen. Jedes davon verlängert den Start und belegt die ganze Zeit Arbeitsspeicher, auch wenn Sie es nicht nutzen.\n\nSchalten Sie mit dem Schalter die aus, die Sie nicht gleich nach dem Start brauchen (Spiele-Launcher, Updater, Chat-Programme). Es wird nichts deinstalliert: Die Programme funktionieren weiter, wenn Sie sie selbst öffnen. Die Änderung wird sofort gespeichert und gilt ab der nächsten Anmeldung.\n\nEs ist dieselbe Einstellung wie „Autostart-Apps“ im Task-Manager. Die Dienste anderer Programme stehen weiter unten. Geplante Aufgaben werden nicht aufgeführt.
 startup.loading = Programme werden gesucht…
 startup.readError = Die Liste der Autostart-Programme konnte nicht gelesen werden.
 startup.summary.none = Kein Programm startet mit Windows.
@@ -220,3 +220,6 @@ turbo.log.recovered = TURBiX wurde bei aktivem Turbomodus beendet: Der vorherige
 turbo.log.error = Turbomodus: {0}
 turbo.log.autoOn = Automatischer Turbomodus eingeschaltet.
 turbo.log.autoOff = Automatischer Turbomodus ausgeschaltet.
+
+startup.summary.services.one = {0} Dienst anderer Programme (unten)
+startup.summary.services.other = {0} Dienste anderer Programme (unten)

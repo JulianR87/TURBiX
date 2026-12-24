@@ -21,6 +21,9 @@ namespace Turbix.Core
         public int Handles { get; set; }
         public int SessionId { get; set; }
 
+        /// <summary>Bytes leídos y escritos desde que se abrió (ver <see cref="ProcessSnapshot.DiskIsExact"/>).</summary>
+        public long DiskBytes { get; set; }
+
         /// <summary>Identidad estable: un PID se reutiliza, pero no con la misma hora de creación.</summary>
         public string Key => Pid + ":" + CreateTime;
     }
@@ -32,6 +35,12 @@ namespace Turbix.Core
         public double CpuPercent { get; set; }
         public long MemoryUsed { get; set; }
         public long MemoryTotal { get; set; }
+
+        /// <summary>
+        /// true: DiskBytes es lo que llegó al disco, como en el Administrador de tareas. false: Windows no dio ese dato
+        /// (sin permisos o 32 bits) y es toda la lectura y escritura, que también incluye red y comunicación entre procesos.
+        /// </summary>
+        public bool DiskIsExact { get; set; }
     }
 
     /// <summary>
@@ -41,6 +50,12 @@ namespace Turbix.Core
     public static class ProcessOps
     {
         private const int SystemProcessInformation = 5;
+
+        // La misma lista con datos extra por proceso, entre ellos los contadores de disco. Exige permisos de administrador.
+        private const int SystemFullProcessInformation = 148;
+        // Tamaños en 64 bits: cabecera de cada proceso y datos de cada uno de sus hilos. Detrás van los contadores.
+        private const int ProcessHeaderSize = 0x100, ExtendedThreadSize = 0x88;
+        private static bool _useFull = IntPtr.Size == 8;
         private const uint StatusInfoLengthMismatch = 0xC0000004;
         private const int QueryLimitedInformation = 0x1000;
         private const int Terminate = 0x0001;
@@ -77,6 +92,13 @@ namespace Turbix.Core
             public IntPtr InheritedFromUniqueProcessId;
             public uint HandleCount;
             public uint SessionId;
+            public IntPtr UniqueProcessKey;
+            public IntPtr PeakVirtualSize, VirtualSize;
+            public uint PageFaultCount;
+            public IntPtr PeakWorkingSetSize, WorkingSetSize, QuotaPeakPagedPoolUsage, QuotaPagedPoolUsage;
+            public IntPtr QuotaPeakNonPagedPoolUsage, QuotaNonPagedPoolUsage, PagefileUsage, PeakPagefileUsage, PrivatePageCount;
+            public long ReadOperationCount, WriteOperationCount, OtherOperationCount;
+            public long ReadTransferCount, WriteTransferCount, OtherTransferCount;
         }
 
         [DllImport("ntdll.dll")]
@@ -117,12 +139,22 @@ namespace Turbix.Core
             {
                 var list = new List<ProcessSample>(256);
                 if (_buffer == IntPtr.Zero) Grow(512 * 1024);
+                bool exact = _useFull;
+                int length;
                 for (int attempt = 0; ; attempt++)
                 {
-                    uint status = NtQuerySystemInformation(SystemProcessInformation, _buffer, _bufferSize, out int needed);
+                    uint status = NtQuerySystemInformation(exact ? SystemFullProcessInformation : SystemProcessInformation,
+                        _buffer, _bufferSize, out int needed);
+                    length = needed;
                     if (status == StatusInfoLengthMismatch && attempt < 5)
                     {
                         Grow(Math.Max(needed, _bufferSize) + 64 * 1024);
+                        continue;
+                    }
+                    if (status != 0 && exact)
+                    {
+                        _useFull = exact = false;   // sin permisos: la lista normal alcanza para todo lo demás
+                        attempt = -1;
                         continue;
                     }
                     if (status != 0) throw new Win32Exception((int)status);
@@ -151,13 +183,22 @@ namespace Turbix.Core
                             Threads = (int)info.NumberOfThreads,
                             Handles = (int)info.HandleCount,
                             SessionId = (int)info.SessionId,
+                            DiskBytes = info.ReadTransferCount + info.WriteTransferCount,
                         });
+                        if (exact)
+                        {
+                            long counters = ProcessHeaderSize + (long)info.NumberOfThreads * ExtendedThreadSize;
+                            long entry = info.NextEntryOffset != 0 ? info.NextEntryOffset : length - offset;
+                            // Si una versión futura de Windows cambiara el formato, se deja de usar en vez de mostrar cifras falsas.
+                            if (counters + 16 > entry) { _useFull = false; return Take(); }
+                            list[list.Count - 1].DiskBytes = Marshal.ReadInt64(p, (int)counters) + Marshal.ReadInt64(p, (int)counters + 8);
+                        }
                     }
                     if (info.NextEntryOffset == 0) break;
                     offset += info.NextEntryOffset;
                 }
 
-                var snap = new ProcessSnapshot { Taken = DateTime.UtcNow, Processes = list, CpuPercent = SystemCpu() };
+                var snap = new ProcessSnapshot { Taken = DateTime.UtcNow, Processes = list, CpuPercent = SystemCpu(), DiskIsExact = exact };
                 var mem = new MemoryStatusEx { Length = (uint)Marshal.SizeOf(typeof(MemoryStatusEx)) };
                 if (GlobalMemoryStatusEx(ref mem))
                 {

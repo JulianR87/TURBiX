@@ -4,6 +4,13 @@ Este arquivo aparece dentro do TURBiX, na seção “Novidades”. Cada versão 
 com as mudanças que importam, em poucas palavras. Cada versão começa com
 `## X.Y.Z` (sem data) e cada mudança é um item `- **Título.** Descrição curta.`
 
+## 1.3.2
+
+- **Recursos do Windows, explicados e reversíveis.** “Aplicativos” tem uma nova guia para desativar componentes antigos ou que você não usa (SMB 1.0, PowerShell 2.0, impressora XPS, Fax e Scanner, WordPad…) e ativar os que alguns programas pedem, como o .NET Framework 3.5. Tudo pode ser reativado. Para alguns, o Windows baixa os arquivos do Windows Update.
+- **Serviços de outros programas.** “Inicialização” também mostra os serviços instalados pelos seus programas que iniciam sozinhos. Ao desativar um, ele passa para “Manual”, com cópia em “Restaurar”. Os de segurança e os de drivers ficam bloqueados. Em manual, um serviço nem sempre inicia quando é necessário: se um programa falhar, reative-o.
+- **Uso de disco por processo.** A guia “Processos” tem uma coluna com o que cada programa lê e grava por segundo, e dá para ordenar por ela.
+- **Salve a lista dos seus programas.** Em “Programas instalados”, o botão “Salvar lista” cria uma tabela para Excel ou uma lista de texto com seus programas e aplicativos da Microsoft Store, útil antes de formatar.
+
 ## 1.3.1
 
 - **Meça cada componente separadamente.** Em “Índice do Windows”, cada componente tem um botão “Medir”, que repete só aquele teste sem mexer nas outras notas. A avaliação completa continua disponível.

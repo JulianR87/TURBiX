@@ -4,6 +4,13 @@ Diese Datei wird in TURBiX auf der Seite „Neuigkeiten“ angezeigt. Jede Versi
 mit den wichtigen Änderungen in Kurzform. Jede Version beginnt mit
 `## X.Y.Z` (ohne Datum) und jede Änderung ist ein Punkt `- **Titel.** Kurze Beschreibung.`
 
+## 1.3.2
+
+- **Windows-Features, erklärt und umkehrbar.** Unter „Apps“ gibt es einen neuen Tab, um alte oder nicht genutzte Komponenten auszuschalten (SMB 1.0, PowerShell 2.0, XPS-Drucker, Fax und Scan, WordPad …) und solche einzuschalten, die manche Programme verlangen, etwa .NET Framework 3.5. Alles lässt sich wieder einschalten. Bei einigen lädt Windows die Dateien über Windows Update herunter.
+- **Dienste anderer Programme.** „Autostart“ zeigt jetzt auch die Dienste, die Ihre Programme installiert haben und die von allein starten. Beim Ausschalten wird ein Dienst auf „Manuell“ gestellt, mit Sicherung unter „Wiederherstellen“. Sicherheits- und Treiberdienste sind gesperrt. Auf „Manuell“ startet ein Dienst nicht immer, wenn er gebraucht wird: Funktioniert ein Programm nicht, schalten Sie ihn wieder ein.
+- **Datenträgernutzung pro Prozess.** Der Tab „Prozesse“ hat eine Spalte, die zeigt, wie viel jedes Programm pro Sekunde liest und schreibt. Danach lässt sich auch sortieren.
+- **Liste Ihrer Programme speichern.** Unter „Installierte Programme“ erstellt „Liste speichern“ eine Tabelle für Excel oder eine Checkliste mit Ihren Programmen und Apps aus dem Microsoft Store, praktisch vor einer Neuinstallation von Windows.
+
 ## 1.3.1
 
 - **Jede Komponente einzeln messen.** Unter „Windows-Index“ hat jede Komponente eine Schaltfläche „Messen“, die nur diesen Test wiederholt und die anderen Werte unverändert lässt. Die vollständige Bewertung gibt es weiterhin.

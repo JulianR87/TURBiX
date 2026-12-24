@@ -108,7 +108,7 @@ restore.subtitle = Jedes Mal, wenn Sie Einstellungen anwenden, speichert TURBiX 
 restore.openFolder = Ordner öffnen
 restore.backups.title = TURBiX-Sicherungen
 restore.backups.text = Macht eine bestimmte Sitzung mit Einstellungen rückgängig.
-restore.backups.help = JSON-Dateien mit dem ursprünglichen Wert jeder Änderung (Registrierung, Dienste und Aufgaben). Sie liegen in C:\ProgramData\TURBiX\Backups und erlauben es, Sitzung für Sitzung rückgängig zu machen.
+restore.backups.help = JSON-Dateien mit dem ursprünglichen Wert jeder Änderung (Registrierung, Dienste, Aufgaben und Windows-Features). Sie liegen in C:\ProgramData\TURBiX\Backups und erlauben es, Sitzung für Sitzung rückgängig zu machen.
 restore.system.title = Systemwiederherstellung
 restore.system.text = Kehrt zu einem Windows-Wiederherstellungspunkt zurück.
 restore.system.help = Öffnet das Windows-Tool, mit dem Sie zu einem Wiederherstellungspunkt zurückkehren, etwa dem, den TURBiX vor dem Anwenden von Einstellungen erstellt. Es macht Systemänderungen, Treiber und Programme rückgängig, die nach diesem Punkt installiert wurden (Ihre Dokumente bleiben unberührt).
@@ -185,3 +185,5 @@ main.quick.summary.changes.one = {1}: {0} Änderung angewendet.
 main.quick.summary.changes.other = {1}: {0} Änderungen angewendet.
 main.quick.summary.changesErrors.one = {1}: {0} Änderung angewendet ({2} mit Fehlern, siehe Aktivitätsprotokoll).
 main.quick.summary.changesErrors.other = {1}: {0} Änderungen angewendet ({2} mit Fehlern, siehe Aktivitätsprotokoll).
+
+backup.describe.feature = Feature {0}

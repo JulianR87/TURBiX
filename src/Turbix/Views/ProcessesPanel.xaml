@@ -29,10 +29,11 @@
 
     <!-- Botón pequeño de icono (desplegar y finalizar) -->
 
-    <!-- Columnas: nombre | CPU | memoria | subprocesos | finalizar -->
-    <GridLength x:Key="ColCpu">84</GridLength>
-    <GridLength x:Key="ColMem">104</GridLength>
-    <GridLength x:Key="ColThreads">108</GridLength>
+    <!-- Columnas: nombre | CPU | memoria | disco | subprocesos | finalizar -->
+    <GridLength x:Key="ColCpu">80</GridLength>
+    <GridLength x:Key="ColMem">102</GridLength>
+    <GridLength x:Key="ColDisk">96</GridLength>
+    <GridLength x:Key="ColThreads">102</GridLength>
     <GridLength x:Key="ColEnd">40</GridLength>
   </UserControl.Resources>
 
@@ -51,7 +52,7 @@
       <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
         <TextBlock Text="{Binding CountsText}" Foreground="{DynamicResource TextMuted}" FontSize="13" TextTrimming="CharacterEllipsis"/>
         <TextBlock Foreground="{DynamicResource TextDim}" FontSize="12" Margin="0,2,0,0" TextTrimming="CharacterEllipsis">
-          <Run Text="{Binding CpuUsageText, Mode=OneWay}"/><Run Text="  ·  "/><Run Text="{Binding MemoryUsageText, Mode=OneWay}"/>
+          <Run Text="{Binding CpuUsageText, Mode=OneWay}"/><Run Text="  ·  "/><Run Text="{Binding MemoryUsageText, Mode=OneWay}"/><Run Text="  ·  "/><Run Text="{Binding DiskUsageText, Mode=OneWay}"/>
         </TextBlock>
       </StackPanel>
     </DockPanel>
@@ -63,6 +64,7 @@
           <ColumnDefinition Width="*"/>
           <ColumnDefinition Width="{StaticResource ColCpu}"/>
           <ColumnDefinition Width="{StaticResource ColMem}"/>
+          <ColumnDefinition Width="{StaticResource ColDisk}"/>
           <ColumnDefinition Width="{StaticResource ColThreads}"/>
           <ColumnDefinition Width="{StaticResource ColEnd}"/>
         </Grid.ColumnDefinitions>
@@ -88,7 +90,13 @@
             <TextBlock Text="{l:T proc.col.memory}"/>
           </StackPanel>
         </Button>
-        <Button Grid.Column="3" Style="{StaticResource HeaderButton}" HorizontalContentAlignment="Right" Command="{Binding SortCommand}" CommandParameter="threads">
+        <Button Grid.Column="3" Style="{StaticResource HeaderButton}" HorizontalContentAlignment="Right" Command="{Binding SortCommand}" CommandParameter="disk">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Style="{StaticResource Icon}" FontSize="9" Margin="0,0,6,0" Text="{Binding ArrowDisk}"/>
+            <TextBlock Text="{Binding DiskHeader}"/>
+          </StackPanel>
+        </Button>
+        <Button Grid.Column="4" Style="{StaticResource HeaderButton}" HorizontalContentAlignment="Right" Command="{Binding SortCommand}" CommandParameter="threads">
           <StackPanel Orientation="Horizontal">
             <TextBlock Style="{StaticResource Icon}" FontSize="9" Margin="0,0,6,0" Text="{Binding ArrowThreads}"/>
             <TextBlock Text="{l:T proc.col.threads}"/>
@@ -129,6 +137,7 @@
               <ColumnDefinition Width="*"/>
               <ColumnDefinition Width="{StaticResource ColCpu}"/>
               <ColumnDefinition Width="{StaticResource ColMem}"/>
+              <ColumnDefinition Width="{StaticResource ColDisk}"/>
               <ColumnDefinition Width="{StaticResource ColThreads}"/>
               <ColumnDefinition Width="{StaticResource ColEnd}"/>
             </Grid.ColumnDefinitions>
@@ -184,9 +193,11 @@
             </TextBlock>
             <TextBlock Grid.Column="2" Text="{Binding MemoryText}" FontSize="12.5" Foreground="{DynamicResource TextBody}"
                        HorizontalAlignment="Right" VerticalAlignment="Center"/>
-            <TextBlock Grid.Column="3" Text="{Binding ThreadsText}" FontSize="12.5" Foreground="{DynamicResource TextMuted}"
+            <TextBlock Grid.Column="3" Text="{Binding DiskText}" FontSize="12.5" Foreground="{DynamicResource TextBody}"
                        HorizontalAlignment="Right" VerticalAlignment="Center"/>
-            <Button Grid.Column="4" HorizontalAlignment="Right" Command="{Binding EndCommand}" ToolTip="{Binding EndTooltip}"
+            <TextBlock Grid.Column="4" Text="{Binding ThreadsText}" FontSize="12.5" Foreground="{DynamicResource TextMuted}"
+                       HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            <Button Grid.Column="5" HorizontalAlignment="Right" Command="{Binding EndCommand}" ToolTip="{Binding EndTooltip}"
                     ToolTipService.ShowOnDisabled="True">
               <Button.Style>
                 <Style TargetType="Button" BasedOn="{StaticResource RowIconButton}">

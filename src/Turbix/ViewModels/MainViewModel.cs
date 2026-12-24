@@ -75,6 +75,7 @@ namespace Turbix.ViewModels
             InitTools();
             InitHealth();
             InitApps();
+            InitFeatures();
             InitSettings();
             LoadLogHistory();
             Logger.Logged += OnLogged;
@@ -636,6 +637,8 @@ namespace Turbix.ViewModels
         {
             if (backup == null) return;
             string msg = L.P("main.revert.confirm.text", backup.Session.Entries.Count, backup.DateText);
+            // Sus archivos ya no están en el equipo: Windows los vuelve a descargar y puede tardar.
+            if (backup.Session.Entries.Any(e => e.Type == "Capability" && e.Existed)) msg += "\n\n" + L.T("features.confirm.revert");
             if (!Dialogs.Confirm(L.T("main.revert.confirm.title"), msg, L.T("restore.revert"))) return;
             int[] result;
             try
@@ -650,6 +653,7 @@ namespace Turbix.ViewModels
             }
             LoadBackups();
             await RefreshStatesAsync();
+            await OnBackupRevertedAsync();
             if (result[1] == 0)
                 Dialogs.Show(L.T("main.revert.done.title"), L.T("main.revert.done.text"), DialogKind.Success);
             else

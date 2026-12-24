@@ -18,7 +18,7 @@ Les deux sont compilés à partir du code source de ce dépôt par un workflow G
 
 TURBiX ne transfère aucune information vers d’autres systèmes en réseau, sauf demande expresse de la personne qui l’utilise ou l’installe.
 
-Par défaut, il n’utilise pas Internet. La seule exception est facultative et désactivée par défaut (Paramètres › Mises à jour) : si la personne l’active, ou clique sur « Rechercher maintenant », TURBiX demande à GitHub quelle est la dernière version et la liste des nouveautés dans sa langue. Il n’envoie rien du PC et ne télécharge ni n’installe jamais rien tout seul. (Un autre cas est annoncé à l’écran : la réparation `DISM /RestoreHealth` peut amener *Windows lui-même* à télécharger des fichiers depuis Windows Update.)
+Par défaut, il n’utilise pas Internet. La seule exception est facultative et désactivée par défaut (Paramètres › Mises à jour) : si la personne l’active, ou clique sur « Rechercher maintenant », TURBiX demande à GitHub quelle est la dernière version et la liste des nouveautés dans sa langue. Il n’envoie rien du PC et ne télécharge ni n’installe jamais rien tout seul. (Deux autres cas sont annoncés à l’écran : la réparation `DISM /RestoreHealth` et l’activation de certaines fonctionnalités de Windows peuvent amener *Windows lui-même* à télécharger des fichiers depuis Windows Update.)
 
 ## Signaler un problème
 

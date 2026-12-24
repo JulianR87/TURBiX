@@ -1,7 +1,7 @@
 # Performances › Processus
 
 perf.tab.processes = Processus
-proc.help = La même liste que le Gestionnaire des tâches, mais regroupée : chaque programme affiche en dessous les processus qu’il a lancés (un navigateur, par exemple, en lance un par onglet). Cliquez sur la flèche pour les afficher. Repliée, la ligne additionne la consommation de tout le groupe.\n\nLes « Hôte de service » sont des services Windows, le nom du service qui tourne dans chacun est indiqué.\n\n« Threads » est le nombre de threads de chaque processus, la même valeur que dans le Gestionnaire des tâches.\n\nLe X ferme un processus immédiatement, comme « Fin de tâche ». Les processus dont Windows a besoin pour fonctionner sont verrouillés.
+proc.help = La même liste que le Gestionnaire des tâches, mais regroupée : chaque programme affiche en dessous les processus qu’il a lancés (un navigateur, par exemple, en lance un par onglet). Cliquez sur la flèche pour les afficher. Repliée, la ligne additionne la consommation de tout le groupe.\n\nLes « Hôte de service » sont des services Windows, le nom du service qui tourne dans chacun est indiqué.\n\n« Threads » est le nombre de threads de chaque processus, la même valeur que dans le Gestionnaire des tâches.\n\n«\u00A0Disque\u00A0» est ce que chaque processus lit et écrit par seconde. Si la colonne indique «\u00A0Lect./écrit.\u00A0», Windows n’a pas fourni la valeur exacte et le chiffre inclut aussi le réseau et les échanges entre programmes.\n\nLe X ferme un processus immédiatement, comme « Fin de tâche ». Les processus dont Windows a besoin pour fonctionner sont verrouillés.
 proc.search = Processus, PID ou service
 proc.loading = Lecture des processus…
 proc.noMatches = Aucun processus ne correspond à la recherche.
@@ -35,3 +35,8 @@ proc.end.failed.text = Windows n’a pas permis de fermer « {0} » : {1}\n\nCer
 proc.log.ended = Processus arrêté : {0} (PID {1}).
 proc.log.failed = Impossible d’arrêter {0} (PID {1}) : {2}
 proc.log.readError = Impossible de lire la liste des processus : {0}
+
+proc.col.disk = Disque
+proc.col.io = Lect./écrit.
+proc.usage.disk = Disque\u00A0: {0}
+proc.usage.io = Lecture et écriture\u00A0: {0}

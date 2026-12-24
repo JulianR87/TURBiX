@@ -18,7 +18,7 @@ Los dos se compilan a partir del código fuente de este repositorio con un flujo
 
 TURBiX no transfiere información a otros sistemas en red salvo que lo pida expresamente la persona que lo usa o lo instala.
 
-De fábrica no usa Internet para nada. La única excepción es opcional y viene apagada (Ajustes › Actualizaciones): si la persona la activa, o pulsa «Buscar ahora», TURBiX le pregunta a GitHub cuál es la última versión y la lista de novedades en su idioma. No envía nada del equipo y nunca descarga ni instala nada por su cuenta. (Hay otro caso, avisado en pantalla: la reparación `DISM /RestoreHealth` puede hacer que *Windows mismo* descargue archivos de Windows Update.)
+De fábrica no usa Internet para nada. La única excepción es opcional y viene apagada (Ajustes › Actualizaciones): si la persona la activa, o pulsa «Buscar ahora», TURBiX le pregunta a GitHub cuál es la última versión y la lista de novedades en su idioma. No envía nada del equipo y nunca descarga ni instala nada por su cuenta. (Hay otros dos casos, avisados en pantalla: la reparación `DISM /RestoreHealth` y activar algunas características de Windows pueden hacer que *Windows mismo* descargue archivos de Windows Update.)
 
 ## Cómo avisar de un problema
 

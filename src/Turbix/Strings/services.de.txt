@@ -1,0 +1,22 @@
+# Servicios de otros programas (Rendimiento › Inicio de Windows). de.
+
+services.title = Dienste anderer Programme
+services.help = Dienste, die Ihre Programme installiert haben und die mit Windows starten, auch wenn Sie nichts öffnen: Updater, Helfer, Launcher. Die von Windows werden nicht aufgeführt.\n\nBeim Ausschalten wird ein Dienst auf „Manuell“ gestellt: Er wird nicht sofort beendet, startet aber ab dem nächsten Start nicht mehr von allein. Er springt nicht immer an, wenn er gebraucht wird: Funktioniert ein Programm nicht mehr oder aktualisiert sich nicht, schalten Sie seinen Dienst wieder ein.\n\nSicherheitsdienste, Treiberdienste und solche, die ein anderer Dienst braucht, sind gesperrt. Jede Änderung lässt sich hier oder unter Wiederherstellen rückgängig machen.
+services.none = Kein anderes Programm hat Dienste, die mit Windows starten.
+services.readError = Die Liste der Dienste konnte nicht gelesen werden.
+services.log.readError = Die Dienste anderer Programme konnten nicht gelesen werden: {0}
+services.summary.one = {0} startet mit Windows
+services.summary.other = {0} starten mit Windows
+services.state.auto = Automatisch
+services.state.manual = Manuell
+services.lock.hardware = TREIBER
+services.lock.needed = BENÖTIGT
+services.help.file = Dienst: {0}\nDatei: {1}
+services.help.security = Er gehört zu einem Sicherheitsprogramm, deshalb lässt TURBiX ihn nicht ausschalten.
+services.help.hardware = Er gehört zu einem Treiber (Grafik, Ton, Netzwerk, Touchpad …). Ohne ihn könnten Funktionen des PCs fehlen, deshalb ist er gesperrt.
+services.help.needed = Ein anderer automatischer Dienst hängt von diesem ab, Windows würde ihn also trotzdem starten.
+services.help.canDisable = Beim Ausschalten wird er auf „Manuell“ gestellt und startet ab dem nächsten Windows-Start nicht mehr von allein. Das Programm bleibt installiert. Funktioniert darin etwas nicht, schalten Sie ihn hier wieder ein.
+services.session.one = Dienste anderer Programme: {0} Änderung
+services.session.other = Dienste anderer Programme: {0} Änderungen
+services.log.auto = Dienst „{0}“: startet wieder mit Windows.
+services.log.manual = Dienst „{0}“: auf manuell gestellt, startet nicht mehr mit Windows.

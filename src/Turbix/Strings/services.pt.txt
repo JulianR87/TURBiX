@@ -1,0 +1,22 @@
+# Servicios de otros programas (Rendimiento › Inicio de Windows). pt.
+
+services.title = Serviços de outros programas
+services.help = Serviços instalados pelos seus programas que iniciam com o Windows mesmo que você não abra nada: atualizadores, auxiliares, inicializadores. Os do Windows não aparecem.\n\nAo desativar um, ele passa para “Manual”: não para agora, mas deixa de iniciar sozinho a partir da próxima inicialização. Nem sempre ele liga quando é necessário: se um programa falhar ou parar de se atualizar, reative o serviço dele.\n\nOs de segurança, os de drivers e os que outro serviço precisa ficam bloqueados. Cada mudança pode ser desfeita aqui ou em Restaurar.
+services.none = Nenhum outro programa tem serviços que iniciam com o Windows.
+services.readError = Não foi possível ler a lista de serviços.
+services.log.readError = Não foi possível ler os serviços de outros programas: {0}
+services.summary.one = {0} inicia com o Windows
+services.summary.other = {0} iniciam com o Windows
+services.state.auto = Automático
+services.state.manual = Manual
+services.lock.hardware = DRIVER
+services.lock.needed = EM USO
+services.help.file = Serviço: {0}\nArquivo: {1}
+services.help.security = É de um programa de segurança, por isso o TURBiX não deixa desativá-lo.
+services.help.hardware = Acompanha um driver (vídeo, som, rede, touchpad…). Desativá-lo pode tirar funções do computador, por isso está bloqueado.
+services.help.needed = Outro serviço automático depende deste, então o Windows o iniciaria de qualquer forma.
+services.help.canDisable = Se você desativar, ele passa para “Manual” e não inicia sozinho a partir da próxima inicialização do Windows. O programa continua instalado. Se algo nele falhar, reative aqui.
+services.session.one = Serviços de outros programas: {0} alteração
+services.session.other = Serviços de outros programas: {0} alterações
+services.log.auto = Serviço “{0}”: volta a iniciar com o Windows.
+services.log.manual = Serviço “{0}”: passa para manual, não vai iniciar com o Windows.

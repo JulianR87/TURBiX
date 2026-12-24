@@ -1,0 +1,22 @@
+# Servicios de otros programas (Rendimiento › Inicio de Windows). en.
+
+services.title = Services from other programs
+services.help = Services your programs installed that start with Windows even if you don't open anything: updaters, helpers, launchers. Windows' own services aren't listed.\n\nTurning one off sets it to “Manual”: it isn't stopped now, but it no longer starts by itself from the next startup on. It doesn't always start when it's needed: if a program fails or stops updating, turn its service back on.\n\nSecurity services, driver services and those another service needs are locked. Every change can be undone here or from Restore.
+services.none = No other program has services that start with Windows.
+services.readError = Couldn't read the list of services.
+services.log.readError = Couldn't read the services from other programs: {0}
+services.summary.one = {0} starts with Windows
+services.summary.other = {0} start with Windows
+services.state.auto = Automatic
+services.state.manual = Manual
+services.lock.hardware = DRIVER
+services.lock.needed = IN USE
+services.help.file = Service: {0}\nFile: {1}
+services.help.security = It belongs to a security program, so TURBiX won't let you turn it off.
+services.help.hardware = It goes with a driver (graphics, sound, network, touchpad…). Turning it off could remove functions from the PC, so it's locked.
+services.help.needed = Another automatic service depends on this one, so Windows would start it anyway.
+services.help.canDisable = If you turn it off, it's set to “Manual” and won't start by itself from the next Windows startup on. Its program stays installed. If something in that program fails, turn it back on here.
+services.session.one = Services from other programs: {0} change
+services.session.other = Services from other programs: {0} changes
+services.log.auto = Service “{0}”: starts with Windows again.
+services.log.manual = Service “{0}”: set to manual, it won't start with Windows.

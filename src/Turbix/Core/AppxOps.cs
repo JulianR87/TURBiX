@@ -40,6 +40,14 @@ namespace Turbix.Core
         public string Version { get; set; }
     }
 
+    /// <summary>Una app de Microsoft Store instalada, para la lista que se exporta.</summary>
+    public sealed class StoreApp
+    {
+        public string Name { get; set; }
+        public string Publisher { get; set; }
+        public string Version { get; set; }
+    }
+
     /// <summary>
     /// Quita apps preinstaladas de Microsoft Store con el administrador de paquetes de Windows
     /// (Windows.Management.Deployment.PackageManager), sin PowerShell ni dependencias.
@@ -165,6 +173,40 @@ namespace Turbix.Core
             }
             // Un mismo nombre puede tener varias arquitecturas instaladas: se muestra una vez.
             return result.GroupBy(a => a.FamilyName).Select(g => g.First()).OrderBy(a => a.Info.Name, StringComparer.Create(L.Culture, true)).ToList();
+        }
+
+        /// <summary>Todas las apps de Microsoft Store del usuario, con el nombre que se ve en el menú Inicio.</summary>
+        public static List<StoreApp> ListStoreApps()
+        {
+            var result = new List<StoreApp>();
+            Type pmType = PackageManagerType;
+            if (pmType == null) return result;
+            object pm = Activator.CreateInstance(pmType);
+            var find = pmType.GetMethod("FindPackagesForUser", new[] { typeof(string) });
+            foreach (object p in (IEnumerable)find.Invoke(pm, new object[] { string.Empty }))
+            {
+                try
+                {
+                    Type t = p.GetType();
+                    if (Prop<bool>(p, t, "IsFramework") || Prop<bool>(p, t, "IsResourcePackage")) continue;
+                    if (Convert.ToString(t.GetProperty("SignatureKind")?.GetValue(p)) != "Store") continue;
+                    string name = Prop<string>(p, t, "DisplayName");
+                    if (string.IsNullOrWhiteSpace(name)) continue;   // componentes sin nombre visible
+                    object id = t.GetProperty("Id").GetValue(p);
+                    object ver = id.GetType().GetProperty("Version").GetValue(id);
+                    Type vt = ver.GetType();
+                    result.Add(new StoreApp
+                    {
+                        Name = name.Trim(), Publisher = Prop<string>(p, t, "PublisherDisplayName"),
+                        Version = $"{vt.GetField("Major").GetValue(ver)}.{vt.GetField("Minor").GetValue(ver)}.{vt.GetField("Build").GetValue(ver)}",
+                    });
+                }
+                catch
+                {
+                    // Un paquete a medio instalar no impide listar los demás.
+                }
+            }
+            return result.GroupBy(a => a.Name).Select(g => g.First()).OrderBy(a => a.Name, StringComparer.Create(L.Culture, true)).ToList();
         }
 
         /// <summary>Quita la app para el usuario actual y evita que se instale en cuentas nuevas.</summary>

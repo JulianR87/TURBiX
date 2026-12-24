@@ -18,7 +18,7 @@ Beide werden aus dem Quellcode dieses Repositorys von einem GitHub-Actions-Workf
 
 TURBiX überträgt keine Informationen an andere vernetzte Systeme, es sei denn, die Person, die es nutzt oder installiert, verlangt es ausdrücklich.
 
-Ab Werk nutzt es das Internet gar nicht. Die einzige Ausnahme ist optional und standardmäßig aus (Einstellungen › Updates): Schaltet die Person sie ein oder drückt „Jetzt suchen“, fragt TURBiX GitHub nach der neuesten Version und der Liste der Neuerungen in ihrer Sprache. Es sendet nichts vom PC und lädt oder installiert nie etwas von selbst. (Ein weiterer Fall wird auf dem Bildschirm angekündigt: Die Reparatur `DISM /RestoreHealth` kann *Windows selbst* Dateien von Windows Update laden lassen.)
+Ab Werk nutzt es das Internet gar nicht. Die einzige Ausnahme ist optional und standardmäßig aus (Einstellungen › Updates): Schaltet die Person sie ein oder drückt „Jetzt suchen“, fragt TURBiX GitHub nach der neuesten Version und der Liste der Neuerungen in ihrer Sprache. Es sendet nichts vom PC und lädt oder installiert nie etwas von selbst. (Zwei weitere Fälle werden auf dem Bildschirm angekündigt: Bei der Reparatur `DISM /RestoreHealth` und beim Einschalten mancher Windows-Features kann *Windows selbst* Dateien von Windows Update laden.)
 
 ## Ein Problem melden
 

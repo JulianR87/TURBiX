@@ -4,6 +4,13 @@ Este archivo se muestra dentro de TURBiX, en la sección «Novedades». Cada ver
 con los cambios relevantes contados de forma breve. Cada versión empieza con
 `## X.Y.Z` (sin fecha) y cada cambio es una viñeta `- **Título.** Descripción breve.`
 
+## 1.3.2
+
+- **Características de Windows, explicadas y reversibles.** En «Aplicaciones» hay una pestaña nueva para apagar componentes antiguos o que no usas (SMB 1.0, PowerShell 2.0, impresora XPS, Fax y Escáner, WordPad…) y encender los que piden algunos programas, como .NET Framework 3.5. Todo se puede volver a activar. Para algunos, Windows descarga los archivos de Windows Update.
+- **Servicios de otros programas.** «Inicio de Windows» también muestra los servicios que instalaron tus programas y arrancan solos. Al apagar uno pasa a «Manual», con copia en «Restaurar». Los de seguridad y los de controladores están bloqueados. En manual, un servicio no siempre arranca cuando hace falta: si un programa falla, vuelve a activarlo.
+- **Uso de disco por proceso.** La pestaña «Procesos» tiene una columna con lo que cada programa lee y escribe por segundo, y se puede ordenar por ella.
+- **Guarda la lista de tus programas.** En «Programas instalados», el botón «Guardar lista» crea una tabla para Excel o una lista de texto con tus programas y apps de Microsoft Store, útil antes de formatear.
+
 ## 1.3.1
 
 - **Mide cada componente por separado.** En «Índice de Windows», cada componente tiene su botón «Medir», que repite solo esa prueba sin tocar las demás notas. La evaluación completa sigue disponible.

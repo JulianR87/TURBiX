@@ -4,6 +4,13 @@ Ce fichier s’affiche dans TURBiX, sur la page « Nouveautés ». Chaque vers
 avec les changements utiles résumés en quelques mots. Chaque version commence par
 `## X.Y.Z` (sans date) et chaque changement est une puce `- **Titre.** Courte description.`
 
+## 1.3.2
+
+- **Fonctionnalités de Windows, expliquées et réversibles.** « Applications » a un nouvel onglet pour désactiver d’anciens composants ou ceux dont vous ne vous servez pas (SMB 1.0, PowerShell 2.0, imprimante XPS, Télécopie et numérisation, WordPad…) et activer ceux que demandent certains programmes, comme .NET Framework 3.5. Tout peut être réactivé. Pour certains, Windows télécharge les fichiers depuis Windows Update.
+- **Services d’autres programmes.** « Démarrage de Windows » affiche aussi les services installés par vos programmes qui démarrent tout seuls. En désactiver un le passe en « Manuel », avec une sauvegarde dans « Restaurer ». Ceux de sécurité et ceux des pilotes sont verrouillés. En manuel, un service ne démarre pas toujours quand il le faut : si un programme échoue, réactivez-le.
+- **Utilisation du disque par processus.** L’onglet « Processus » a une colonne indiquant ce que chaque programme lit et écrit par seconde, et vous pouvez trier la liste selon elle.
+- **Enregistrez la liste de vos programmes.** Dans « Programmes installés », le bouton « Enregistrer la liste » crée un tableau pour Excel ou une liste à cocher avec vos programmes et applications du Microsoft Store, pratique avant de réinstaller Windows.
+
 ## 1.3.1
 
 - **Mesurez chaque composant séparément.** Dans « Indice Windows », chaque composant a son bouton « Mesurer », qui relance uniquement ce test sans toucher aux autres notes. L’évaluation complète reste disponible.

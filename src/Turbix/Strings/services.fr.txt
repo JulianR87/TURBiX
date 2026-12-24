@@ -1,0 +1,22 @@
+# Servicios de otros programas (Rendimiento › Inicio de Windows). fr.
+
+services.title = Services d’autres programmes
+services.help = Des services installés par vos programmes, qui démarrent avec Windows même si vous n’ouvrez rien\u00A0: mises à jour, assistants, lanceurs. Ceux de Windows ne sont pas listés.\n\nEn désactiver un le passe en «\u00A0Manuel\u00A0»\u00A0: il n’est pas arrêté tout de suite, mais ne démarre plus tout seul à partir du prochain démarrage. Il ne se lance pas toujours quand il le faut\u00A0: si un programme échoue ou ne se met plus à jour, réactivez son service.\n\nCeux de sécurité, ceux des pilotes et ceux dont un autre service a besoin sont verrouillés. Chaque modification peut être annulée ici ou depuis Restaurer.
+services.none = Aucun autre programme n’a de service qui démarre avec Windows.
+services.readError = Impossible de lire la liste des services.
+services.log.readError = Impossible de lire les services des autres programmes\u00A0: {0}
+services.summary.one = {0} démarre avec Windows
+services.summary.other = {0} démarrent avec Windows
+services.state.auto = Automatique
+services.state.manual = Manuel
+services.lock.hardware = PILOTE
+services.lock.needed = UTILISÉ
+services.help.file = Service\u00A0: {0}\nFichier\u00A0: {1}
+services.help.security = Il appartient à un logiciel de sécurité\u00A0: TURBiX ne permet pas de le désactiver.
+services.help.hardware = Il accompagne un pilote (carte graphique, son, réseau, pavé tactile…). Le désactiver pourrait supprimer des fonctions de l’ordinateur, il est donc verrouillé.
+services.help.needed = Un autre service automatique dépend de celui-ci\u00A0: Windows le démarrerait de toute façon.
+services.help.canDisable = Si vous le désactivez, il passe en «\u00A0Manuel\u00A0» et ne démarre plus tout seul au prochain démarrage de Windows. Son programme reste installé. Si quelque chose ne marche plus, réactivez-le ici.
+services.session.one = Services d’autres programmes\u00A0: {0} modification
+services.session.other = Services d’autres programmes\u00A0: {0} modifications
+services.log.auto = Service «\u00A0{0}\u00A0»\u00A0: démarre de nouveau avec Windows.
+services.log.manual = Service «\u00A0{0}\u00A0»\u00A0: passé en manuel, il ne démarrera plus avec Windows.

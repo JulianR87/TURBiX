@@ -108,7 +108,7 @@ restore.subtitle = Sempre que você aplica ajustes, o TURBiX guarda os valores o
 restore.openFolder = Abrir pasta
 restore.backups.title = Backups do TURBiX
 restore.backups.text = Reverte uma sessão específica de ajustes.
-restore.backups.help = Arquivos JSON com o valor original de cada alteração (registro, serviços e tarefas). Ficam em C:\ProgramData\TURBiX\Backups e permitem reverter sessão por sessão.
+restore.backups.help = Arquivos JSON com o valor original de cada alteração (registro, serviços, tarefas e recursos do Windows). Ficam em C:\ProgramData\TURBiX\Backups e permitem reverter sessão por sessão.
 restore.system.title = Restauração do Sistema
 restore.system.text = Volta a um ponto de restauração do Windows.
 restore.system.help = Abre a ferramenta do Windows para voltar a um ponto de restauração, como o que o TURBiX cria antes de aplicar ajustes. Desfaz alterações do sistema, drivers e programas instalados depois desse ponto (não mexe nos seus documentos).
@@ -185,3 +185,5 @@ main.quick.summary.changes.one = {1}: {0} alteração aplicada.
 main.quick.summary.changes.other = {1}: {0} alterações aplicadas.
 main.quick.summary.changesErrors.one = {1}: {0} alteração aplicada ({2} com erros, veja o Registro de atividades).
 main.quick.summary.changesErrors.other = {1}: {0} alterações aplicadas ({2} com erros, veja o Registro de atividades).
+
+backup.describe.feature = recurso {0}

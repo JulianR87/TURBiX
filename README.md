@@ -45,6 +45,9 @@ It's a single `TURBiX.exe`. You can use it without installing it (there's also a
   <img src="assets/screenshots/benchmark.png" alt="TURBiX: Benchmark" width="49%">
   <img src="assets/screenshots/windows-index.png" alt="TURBiX: Windows index" width="49%">
 </p>
+<p align="center">
+  <img src="assets/screenshots/windows-features.png" alt="TURBiX: Windows features" width="49%">
+</p>
 
 ## Contents
 
@@ -103,7 +106,8 @@ First it **scans** (read-only) and shows how much space each category takes up, 
 ### Performance
 
 - **Windows startup.** Lists the programs that open by themselves when you sign in (registry, Startup folder and Microsoft Store apps) and lets you turn them on or off with a switch. It uses the same mechanism as Task Manager: it doesn't uninstall anything.
-- **Processes.** Every running process, as in Task Manager, with processor, memory and threads. The processes each program starts are listed underneath it, every “Service Host” says which service it runs, and you can end a task (the processes Windows needs are locked).
+- **Services from other programs.** The non-Microsoft services that start with Windows (updaters, helpers, launchers). Turning one off sets it to “Manual”, with a backup, and it can be undone. Services from security programs, drivers and those another service needs are locked. In manual, a service doesn't always start when it's needed, and TURBiX says so.
+- **Processes.** Every running process, as in Task Manager, with processor, memory, disk and threads. The processes each program starts are listed underneath it, every “Service Host” says which service it runs, and you can end a task (the processes Windows needs are locked).
 - **Memory (RAM).** Live usage, the programs using the most, a button to free up memory (it trims working sets and empties the standby list) and automatic cleanup every 5, 10, 15, 30 or 60 minutes while TURBiX is open, even if it's only next to the clock. A Windows notification tells you how much memory was freed. Freeing up memory helps when it's nearly full, it doesn't speed up a PC that has plenty to spare.
 - **Gaming.** 13 settings: Game Mode, background recording (Game DVR), Game Bar pop-ups, accessibility shortcuts, mouse acceleration\*, multimedia priority, hardware-accelerated GPU scheduling\*, “High performance” power plan\*, power throttling\*, Edge in the background, Store apps in the background\*, widgets\* and visual effects\*.
 - **Turbo mode.** Uses the “High performance” power plan only while you are gaming or doing heavy work, and goes back to the previous plan when you turn it off or close TURBiX. It can turn on by itself when it detects a full-screen game (never on battery), and it is also on Home and on the icon next to the clock.
@@ -128,7 +132,8 @@ The rating Windows 7 used to show (“Windows Experience Index”): a score from
 ### Apps
 
 - **Windows apps.** Removes preinstalled apps from a known list (promoted games and apps, Solitaire, Clipchamp, News, Cortana, Skype…) using the Windows package manager, without PowerShell. It never offers the Store, Xbox, Calculator, “Get Help” or system components. This can't be undone from “Restore”: the apps are reinstalled from Microsoft Store.
-- **Installed programs.** The list from Settings › Apps, with size and a search box. “Uninstall” opens each program's official uninstaller.
+- **Installed programs.** The list from Settings › Apps, with size and a search box. “Uninstall” opens each program's official uninstaller. “Save list” writes your programs and Microsoft Store apps to a file (Excel table or text), handy before reinstalling Windows.
+- **Windows features.** Turns off old or niche components (SMB 1.0, PowerShell 2.0, XPS printer and viewer, Steps Recorder, Work Folders, and as optional Fax and Scan, WordPad, legacy Media Player…) and turns on the ones some programs ask for (.NET Framework 3.5, DirectPlay, Windows Sandbox). Each one is explained and can be turned back on. For some, *Windows* downloads the files from Windows Update.
 
 ### Health
 
@@ -193,7 +198,7 @@ TURBiX applied to the [SignPath Foundation](https://signpath.org) for free code 
 - Windows 10 version 1607 or later, or Windows 11. 32-bit or 64-bit.
 - .NET Framework 4.6.2 or later, which already comes with those versions of Windows. There's nothing to install.
 - An account with administrator rights.
-- No Internet connection needed. Two exceptions, both announced: the optional update notice (off by default) and the `DISM /RestoreHealth` repair, which can make *Windows* download files from Windows Update.
+- No Internet connection needed. Only the optional update notice (off by default) makes TURBiX itself go online. In two cases, both announced, it's *Windows* that may download files from Windows Update: the `DISM /RestoreHealth` repair and turning on some Windows features.
 
 ## Download and use
 

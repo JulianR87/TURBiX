@@ -20,7 +20,7 @@ namespace Turbix.ViewModels
     public sealed class ProcessNode : ObservableObject
     {
         private readonly ProcessesViewModel _owner;
-        private string _title, _subtitle, _cpuText, _memoryText, _threadsText, _countText;
+        private string _title, _subtitle, _cpuText, _memoryText, _diskText, _threadsText, _countText;
         private ImageSource _icon;
         private bool _isExpanded, _effectiveExpanded, _hasChildren, _isHot;
         private int _depth;
@@ -37,6 +37,9 @@ namespace Turbix.ViewModels
         internal ProcessNode Parent { get; set; }
         internal List<ProcessNode> Children { get; } = new List<ProcessNode>();
         internal long LastCpuTime { get; set; } = -1;
+        internal long LastDiskBytes { get; set; } = -1;
+        internal double Disk { get; set; }        // bytes por segundo
+        internal double GroupDisk { get; set; }
         internal double Cpu { get; set; }
         internal double GroupCpu { get; set; }
         internal long GroupMemory { get; set; }
@@ -61,6 +64,7 @@ namespace Turbix.ViewModels
         public bool HasIcon => _icon != null;
         public string CpuText { get => _cpuText; set => Set(ref _cpuText, value); }
         public string MemoryText { get => _memoryText; set => Set(ref _memoryText, value); }
+        public string DiskText { get => _diskText; set => Set(ref _diskText, value); }
         public string ThreadsText { get => _threadsText; set => Set(ref _threadsText, value); }
         public string CountText { get => _countText; set => Set(ref _countText, value); }
 
@@ -112,8 +116,8 @@ namespace Turbix.ViewModels
         private bool _busy, _loaded;
         private string _search = string.Empty, _sort = "name";
         private bool _descending;
-        private string _countsText = "…", _cpuUsageText = "", _memoryUsageText = "", _emptyText;
-        private bool _isEmpty;
+        private string _countsText = "…", _cpuUsageText = "", _memoryUsageText = "", _diskUsageText = "", _diskHeader = L.T("proc.col.disk"), _emptyText;
+        private bool _isEmpty, _diskWasExact;
 
         public ProcessesViewModel()
         {
@@ -135,6 +139,8 @@ namespace Turbix.ViewModels
         public string CountsText { get => _countsText; private set => Set(ref _countsText, value); }
         public string CpuUsageText { get => _cpuUsageText; private set => Set(ref _cpuUsageText, value); }
         public string MemoryUsageText { get => _memoryUsageText; private set => Set(ref _memoryUsageText, value); }
+        public string DiskUsageText { get => _diskUsageText; private set => Set(ref _diskUsageText, value); }
+        public string DiskHeader { get => _diskHeader; private set => Set(ref _diskHeader, value); }
         public bool IsEmpty { get => _isEmpty; private set => Set(ref _isEmpty, value); }
         public string EmptyText { get => _emptyText; private set => Set(ref _emptyText, value); }
 
@@ -151,6 +157,7 @@ namespace Turbix.ViewModels
         public string ArrowName => Arrow("name");
         public string ArrowCpu => Arrow("cpu");
         public string ArrowMemory => Arrow("memory");
+        public string ArrowDisk => Arrow("disk");
         public string ArrowThreads => Arrow("threads");
         private string Arrow(string column) => _sort != column ? string.Empty : _descending ? "" : "";
 
@@ -247,6 +254,8 @@ namespace Turbix.ViewModels
             double elapsed = _lastSample == default(DateTime) ? 0 : (snap.Taken - _lastSample).TotalMilliseconds * 10000;   // en 100 ns
             _lastSample = snap.Taken;
             int cores = Math.Max(1, Environment.ProcessorCount);
+            bool sameDiskSource = snap.DiskIsExact == _diskWasExact;
+            _diskWasExact = snap.DiskIsExact;
             var byResolution = resolved.ToDictionary(r => r.Key);
 
             // Nodos: se reutilizan los existentes para no perder lo desplegado ni la posición de la lista.
@@ -258,6 +267,9 @@ namespace Turbix.ViewModels
                 node.Sample = s;
                 node.Cpu = previous >= 0 && elapsed > 0 ? Math.Max(0, Math.Min(100, 100.0 * (s.CpuTime - previous) / (elapsed * cores))) : 0;
                 node.LastCpuTime = s.CpuTime;
+                node.Disk = node.LastDiskBytes >= 0 && elapsed > 0 && sameDiskSource
+                    ? Math.Max(0, (s.DiskBytes - node.LastDiskBytes) * 1e7 / elapsed) : 0;
+                node.LastDiskBytes = s.DiskBytes;
                 if (byResolution.TryGetValue(s.Key, out var r))
                 {
                     node.Path = r.Path;
@@ -311,6 +323,8 @@ namespace Turbix.ViewModels
             MemoryUsageText = snap.MemoryTotal > 0
                 ? L.F("proc.usage.memory", FileCleaner.FormatSize(snap.MemoryUsed), FileCleaner.FormatSize(snap.MemoryTotal))
                 : string.Empty;
+            DiskHeader = L.T(snap.DiskIsExact ? "proc.col.disk" : "proc.col.io");
+            DiskUsageText = L.F(snap.DiskIsExact ? "proc.usage.disk" : "proc.usage.io", Rate(alive.Values.Sum(n => n.Disk), "0"));
 
             _loaded = true;
             Rebuild();
@@ -327,6 +341,7 @@ namespace Turbix.ViewModels
             n.GroupCpu = n.Cpu;
             n.GroupMemory = n.Sample.PrivateWorkingSet;
             n.GroupThreads = n.Sample.Threads;
+            n.GroupDisk = n.Disk;
             n.GroupCount = 1;
             foreach (var c in n.Children)
             {
@@ -334,12 +349,17 @@ namespace Turbix.ViewModels
                 n.GroupCpu += c.GroupCpu;
                 n.GroupMemory += c.GroupMemory;
                 n.GroupThreads += c.GroupThreads;
+                n.GroupDisk += c.GroupDisk;
                 n.GroupCount += c.GroupCount;
             }
         }
 
         private static string Percent(double value) =>
             L.F("unit.percent", value < 0.05 ? "0" : value.ToString(value < 10 ? "0.0" : "0", L.Culture));
+
+        /// <summary>Velocidad de disco. Sin actividad se muestra <paramref name="idle"/>, así resaltan los que sí trabajan.</summary>
+        private static string Rate(double bytesPerSecond, string idle) =>
+            bytesPerSecond < 1024 ? idle : L.F("net.rate", FileCleaner.FormatSize((long)bytesPerSecond));
 
         // ------------------------------------------------------------------ lista visible
 
@@ -419,6 +439,9 @@ namespace Turbix.ViewModels
                 case "memory":
                     ordered = _descending ? nodes.OrderByDescending(n => n.GroupMemory) : nodes.OrderBy(n => n.GroupMemory);
                     break;
+                case "disk":
+                    ordered = _descending ? nodes.OrderByDescending(n => Math.Round(n.GroupDisk / 1024)) : nodes.OrderBy(n => Math.Round(n.GroupDisk / 1024));
+                    break;
                 case "threads":
                     ordered = _descending ? nodes.OrderByDescending(n => n.GroupThreads) : nodes.OrderBy(n => n.GroupThreads);
                     break;
@@ -444,6 +467,7 @@ namespace Turbix.ViewModels
             OnPropertyChanged(nameof(ArrowName));
             OnPropertyChanged(nameof(ArrowCpu));
             OnPropertyChanged(nameof(ArrowMemory));
+            OnPropertyChanged(nameof(ArrowDisk));
             OnPropertyChanged(nameof(ArrowThreads));
             Rebuild();
         }
@@ -483,6 +507,7 @@ namespace Turbix.ViewModels
             n.CpuText = Percent(cpu);
             n.IsHot = cpu >= 25;
             n.MemoryText = FileCleaner.FormatSize(group ? n.GroupMemory : s.PrivateWorkingSet);
+            n.DiskText = Rate(group ? n.GroupDisk : n.Disk, "—");
             n.ThreadsText = (group ? n.GroupThreads : s.Threads).ToString("N0", L.Culture);
             n.CountText = n.Children.Count > 0 ? "  (" + n.GroupCount.ToString("N0", L.Culture) + ")" : string.Empty;
         }

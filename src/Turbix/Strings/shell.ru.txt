@@ -118,7 +118,7 @@ restore.subtitle = Каждый раз, когда вы применяете н�
 restore.openFolder = Открыть папку
 restore.backups.title = Копии TURBiX
 restore.backups.text = Отменяет конкретный сеанс настроек.
-restore.backups.help = Файлы JSON с исходным значением каждого изменения (реестр, службы и задания). Хранятся в C:\ProgramData\TURBiX\Backups и позволяют отменять изменения посеансово.
+restore.backups.help = Файлы JSON с исходным значением каждого изменения (реестр, службы, задания и компоненты Windows). Хранятся в C:\ProgramData\TURBiX\Backups и позволяют отменять изменения посеансово.
 restore.system.title = Восстановление системы
 restore.system.text = Возврат к точке восстановления Windows.
 restore.system.help = Открывает средство Windows для возврата к точке восстановления — например, к той, которую TURBiX создаёт перед применением настроек. Отменяет изменения системы, драйверы и программы, установленные после этой точки (ваши документы не затрагиваются).
@@ -204,3 +204,5 @@ main.quick.summary.changes.many = {1}: применено {0} изменений
 main.quick.summary.changesErrors.one = {1}: применено {0} изменение (с ошибками: {2}, подробности в журнале действий).
 main.quick.summary.changesErrors.few = {1}: применено {0} изменения (с ошибками: {2}, подробности в журнале действий).
 main.quick.summary.changesErrors.many = {1}: применено {0} изменений (с ошибками: {2}, подробности в журнале действий).
+
+backup.describe.feature = компонент {0}

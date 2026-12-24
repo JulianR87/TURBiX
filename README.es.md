@@ -45,6 +45,9 @@ Es un único `TURBiX.exe`. Se puede usar sin instalar (también hay un instalado
   <img src="assets/screenshots/benchmark.es.png" alt="TURBiX: Benchmark" width="49%">
   <img src="assets/screenshots/windows-index.es.png" alt="TURBiX: Índice de Windows" width="49%">
 </p>
+<p align="center">
+  <img src="assets/screenshots/windows-features.es.png" alt="TURBiX: Características de Windows" width="49%">
+</p>
 
 ## Contenido
 
@@ -103,7 +106,8 @@ Primero se **analiza** (solo lectura) y se muestra cuánto ocupa cada categoría
 ### Rendimiento
 
 - **Inicio de Windows.** Lista los programas que se abren solos al iniciar sesión (registro, carpeta Inicio y apps de Microsoft Store) y permite activarlos o desactivarlos con un interruptor. Usa el mismo mecanismo que el Administrador de tareas: no desinstala nada.
-- **Procesos.** Todos los procesos abiertos, como en el Administrador de tareas, con procesador, memoria y subprocesos. Los procesos que abre cada programa se despliegan debajo de él, cada «Host de servicio» dice qué servicio ejecuta y se puede finalizar una tarea (los procesos que Windows necesita están bloqueados).
+- **Servicios de otros programas.** Los servicios que no son de Microsoft y arrancan con Windows (actualizadores, ayudantes, lanzadores). Al apagar uno pasa a «Manual», con copia y reversión. Los de seguridad, los de controladores y los que otro servicio necesita están bloqueados. En manual, un servicio no siempre arranca cuando hace falta, y TURBiX lo avisa.
+- **Procesos.** Todos los procesos abiertos, como en el Administrador de tareas, con procesador, memoria, disco y subprocesos. Los procesos que abre cada programa se despliegan debajo de él, cada «Host de servicio» dice qué servicio ejecuta y se puede finalizar una tarea (los procesos que Windows necesita están bloqueados).
 - **Memoria RAM.** Uso en vivo, programas que más ocupan, botón para liberar memoria (recorta los conjuntos de trabajo y vacía la lista en espera) y limpieza automática cada 5, 10, 15, 30 o 60 minutos mientras TURBiX está abierto, aunque sea solo junto al reloj. Avisa con una notificación de Windows cuánta memoria liberó. Liberar memoria ayuda cuando está casi llena, no acelera un equipo al que le sobra.
 - **Juegos.** 13 ajustes: Modo de juego, grabación en segundo plano (Game DVR), avisos de la Game Bar, atajos de accesibilidad, aceleración del ratón\*, prioridad multimedia, programación de GPU por hardware\*, plan «Alto rendimiento»\*, limitación de energía\*, Edge en segundo plano, apps de la Store en segundo plano\*, widgets\* y efectos visuales\*.
 - **Modo turbo.** Usa el plan de energía «Alto rendimiento» solo mientras juegas o haces algo pesado, y vuelve al plan anterior al desactivarlo o al cerrar TURBiX. Se puede activar solo al detectar un juego a pantalla completa (nunca con batería), y también desde Inicio y desde el icono junto al reloj.
@@ -128,7 +132,8 @@ La valoración que mostraba Windows 7 («Evaluación de la experiencia en Window
 ### Aplicaciones
 
 - **Apps de Windows.** Quita las apps preinstaladas de una lista conocida (juegos y apps de promoción, Solitario, Clipchamp, Noticias, Cortana, Skype…) con el administrador de paquetes de Windows, sin PowerShell. Nunca ofrece la Tienda, Xbox, la Calculadora, «Obtener ayuda» ni componentes del sistema. No se revierte desde «Restaurar»: se reinstalan desde Microsoft Store.
-- **Programas instalados.** La lista de Configuración › Aplicaciones, con tamaño y buscador. «Desinstalar» abre el desinstalador oficial de cada programa.
+- **Programas instalados.** La lista de Configuración › Aplicaciones, con tamaño y buscador. «Desinstalar» abre el desinstalador oficial de cada programa. «Guardar lista» escribe tus programas y apps de Microsoft Store en un archivo (tabla para Excel o texto), útil antes de formatear.
+- **Características de Windows.** Apaga componentes antiguos o de nicho (SMB 1.0, PowerShell 2.0, impresora y visor de XPS, Grabación de acciones, Carpetas de trabajo y, como opcionales, Fax y Escáner, WordPad, el Reproductor clásico…) y enciende los que piden algunos programas (.NET Framework 3.5, DirectPlay, Espacio aislado). Cada una está explicada y se puede volver a activar. Para algunas, *Windows* descarga los archivos de Windows Update.
 
 ### Salud
 
@@ -193,7 +198,7 @@ TURBiX solicitó a [SignPath Foundation](https://signpath.org) la firma gratuita
 - Windows 10 versión 1607 o posterior, o Windows 11. 32 o 64 bits.
 - .NET Framework 4.6.2 o posterior, que ya viene con esas versiones de Windows. No hay que instalar nada.
 - Una cuenta con permisos de administrador.
-- No necesita conexión a Internet. Dos excepciones, ambas avisadas: el aviso opcional de versiones nuevas (apagado por defecto) y la reparación `DISM /RestoreHealth`, que puede hacer que *Windows* descargue archivos de Windows Update.
+- No necesita conexión a Internet. Solo el aviso opcional de versiones nuevas (apagado por defecto) hace que TURBiX se conecte. En dos casos, ambos avisados, es *Windows* quien puede descargar archivos de Windows Update: la reparación `DISM /RestoreHealth` y al activar algunas características de Windows.
 
 ## Descarga y uso
 

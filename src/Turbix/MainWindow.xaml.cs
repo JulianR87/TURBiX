@@ -509,6 +509,10 @@ namespace Turbix
                 // Procesos necesita dos tomas para calcular el uso de procesador.
                 await Task.Delay(tab == "processes" ? 4500 : 1500);
                 SaveRender(Path.Combine(folder, "performance-" + tab + suffix + ".png"));
+                if (tab != "startup") continue;
+                view.StartupScroll.ScrollToEnd();   // los servicios de otros programas quedan debajo
+                await Task.Delay(300);
+                SaveRender(Path.Combine(folder, "performance-services" + suffix + ".png"));
             }
             Navigate("settings");
             await Task.Delay(600);
@@ -526,7 +530,7 @@ namespace Turbix
             Navigate("health");
             await Task.Delay(1200);
             SaveRender(Path.Combine(folder, "health" + suffix + ".png"));
-            foreach (var tab in new[] { "store", "programs" })
+            foreach (var tab in new[] { "store", "programs", "features" })
             {
                 Navigate("apps-" + tab);
                 await Task.Delay(1200);

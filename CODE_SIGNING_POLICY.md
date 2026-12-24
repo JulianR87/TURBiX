@@ -18,7 +18,7 @@ Both are built from the source code in this repository by a GitHub Actions workf
 
 TURBiX does not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
 
-Out of the box it does not use the Internet at all. The only exception is optional and off by default (Settings › Updates): if the user turns it on, or presses “Check now”, TURBiX asks GitHub for the latest release and for the list of changes in the user's language. It sends nothing from the PC and never downloads or installs anything by itself. (One more case is announced on screen: the `DISM /RestoreHealth` repair can make *Windows itself* download files from Windows Update.)
+Out of the box it does not use the Internet at all. The only exception is optional and off by default (Settings › Updates): if the user turns it on, or presses “Check now”, TURBiX asks GitHub for the latest release and for the list of changes in the user's language. It sends nothing from the PC and never downloads or installs anything by itself. (Two more cases are announced on screen: the `DISM /RestoreHealth` repair and turning on some Windows features can make *Windows itself* download files from Windows Update.)
 
 ## Reporting a problem
 

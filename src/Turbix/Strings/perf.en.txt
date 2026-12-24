@@ -4,7 +4,7 @@ perf.subtitle = Choose what starts with Windows, free up RAM and get the PC read
 
 # ---------------------------------------------------------------- Windows startup
 startup.tab = Windows startup
-startup.help = Programs that open on their own when you sign in. Each one makes startup longer and keeps using memory the whole time, even if you don't use it.\n\nUse the switch to turn off the ones you don't need right away (game launchers, updaters, chat apps). Nothing gets uninstalled: they still work when you open them yourself. The change is saved immediately and takes effect the next time you sign in.\n\nIt's the same setting as “Startup apps” in Task Manager. Services and scheduled tasks aren't listed.
+startup.help = Programs that open on their own when you sign in. Each one makes startup longer and keeps using memory the whole time, even if you don't use it.\n\nUse the switch to turn off the ones you don't need right away (game launchers, updaters, chat apps). Nothing gets uninstalled: they still work when you open them yourself. The change is saved immediately and takes effect the next time you sign in.\n\nIt's the same setting as “Startup apps” in Task Manager. Services from other programs are further down. Scheduled tasks aren't listed.
 startup.loading = Looking for programs…
 startup.readError = Couldn't read the list of startup programs.
 startup.summary.none = No programs start with Windows.
@@ -220,3 +220,6 @@ turbo.log.recovered = TURBiX had been closed with turbo mode on: the previous po
 turbo.log.error = Turbo mode: {0}
 turbo.log.autoOn = Automatic turbo mode turned on.
 turbo.log.autoOff = Automatic turbo mode turned off.
+
+startup.summary.services.one = {0} service from other programs (below)
+startup.summary.services.other = {0} services from other programs (below)

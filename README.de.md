@@ -45,6 +45,9 @@ TURBiX ist eine einzige `TURBiX.exe`. Sie läuft ohne Installation (wer möchte,
   <img src="assets/screenshots/benchmark.de.png" alt="TURBiX: Benchmark" width="49%">
   <img src="assets/screenshots/windows-index.de.png" alt="TURBiX: Windows-Index" width="49%">
 </p>
+<p align="center">
+  <img src="assets/screenshots/windows-features.de.png" alt="TURBiX: Windows-Features" width="49%">
+</p>
 
 ## Inhalt
 
@@ -103,7 +106,8 @@ Zuerst wird **analysiert** (nur lesend) und angezeigt, wie viel jede Kategorie b
 ### Leistung
 
 - **Autostart.** Listet die Programme auf, die sich bei der Anmeldung von selbst öffnen (Registrierung, Autostart-Ordner und Apps aus dem Microsoft Store), und schaltet sie per Schalter ein oder aus. Dahinter steckt derselbe Mechanismus wie im Task-Manager: Deinstalliert wird nichts.
-- **Prozesse.** Alle laufenden Prozesse wie im Task-Manager, mit Prozessor, Arbeitsspeicher und Threads. Die Prozesse, die ein Programm startet, lassen sich darunter aufklappen, jeder „Diensthost“ zeigt, welchen Dienst er ausführt, und ein Task lässt sich beenden (Prozesse, die Windows braucht, sind gesperrt).
+- **Dienste anderer Programme.** Die Dienste, die nicht von Microsoft stammen und mit Windows starten (Updater, Helfer, Launcher). Beim Ausschalten wird ein Dienst auf „Manuell“ gestellt, mit Sicherung und Rückweg. Dienste von Sicherheitsprogrammen, Treibern und solche, die ein anderer Dienst braucht, sind gesperrt. Auf „Manuell“ startet ein Dienst nicht immer, wenn er gebraucht wird, darauf weist TURBiX hin.
+- **Prozesse.** Alle laufenden Prozesse wie im Task-Manager, mit Prozessor, Arbeitsspeicher, Datenträger und Threads. Die Prozesse, die ein Programm startet, lassen sich darunter aufklappen, jeder „Diensthost“ zeigt, welchen Dienst er ausführt, und ein Task lässt sich beenden (Prozesse, die Windows braucht, sind gesperrt).
 - **Arbeitsspeicher.** Auslastung in Echtzeit, die Programme mit dem größten Verbrauch, eine Schaltfläche zum Freigeben von Speicher (verkleinert die Arbeitssätze und leert die Standbyliste) und eine automatische Freigabe alle 5, 10, 15, 30 oder 60 Minuten, solange TURBiX geöffnet ist, auch wenn es nur neben der Uhr läuft. Eine Windows-Benachrichtigung meldet, wie viel Speicher freigegeben wurde. Speicher freizugeben hilft, wenn er fast voll ist, einen PC, der genug davon hat, macht es nicht schneller.
 - **Spiele.** 13 Einstellungen: Spielmodus, Hintergrundaufzeichnung (Game DVR), Hinweise der Game Bar, Tastenkombinationen für Barrierefreiheit, Mausbeschleunigung\*, Multimedia-Priorität, hardwarebeschleunigte GPU-Planung\*, Energiesparplan „Höchstleistung“\*, Energiedrosselung\*, Edge im Hintergrund, Store-Apps im Hintergrund\*, Widgets\* und visuelle Effekte\*.
 - **Turbomodus.** Nutzt den Energiesparplan „Höchstleistung“ nur, während Sie spielen oder etwas Anspruchsvolles tun, und kehrt beim Ausschalten oder beim Schließen von TURBiX zum vorherigen Plan zurück. Er kann sich selbst einschalten, wenn ein Spiel im Vollbild läuft (nie im Akkubetrieb), und ist auch auf der Startseite und über das Symbol neben der Uhr erreichbar.
@@ -128,7 +132,8 @@ Die Bewertung, die Windows 7 angezeigt hat („Windows-Leistungsindex“): ein W
 ### Apps
 
 - **Windows-Apps.** Entfernt vorinstallierte Apps aus einer bekannten Liste (Spiele und Werbe-Apps, Solitaire, Clipchamp, Nachrichten, Cortana, Skype…) über die Paketverwaltung von Windows, ohne PowerShell. Der Microsoft Store, Xbox, der Rechner, „Hilfe anfordern“ und Systemkomponenten werden nie angeboten. Das lässt sich nicht über „Wiederherstellen“ rückgängig machen: Die Apps werden aus dem Microsoft Store neu installiert.
-- **Installierte Programme.** Die Liste aus Einstellungen › Apps, mit Größe und Suchfeld. „Deinstallieren“ öffnet das offizielle Deinstallationsprogramm des jeweiligen Programms.
+- **Installierte Programme.** Die Liste aus Einstellungen › Apps, mit Größe und Suchfeld. „Deinstallieren“ öffnet das offizielle Deinstallationsprogramm des jeweiligen Programms. „Liste speichern“ schreibt Ihre Programme und Apps aus dem Microsoft Store in eine Datei (Excel-Tabelle oder Text), praktisch vor einer Neuinstallation von Windows.
+- **Windows-Features.** Schaltet alte oder selten genutzte Komponenten aus (SMB 1.0, PowerShell 2.0, XPS-Drucker und -Viewer, Schrittaufzeichnung, Arbeitsordner und optional Fax und Scan, WordPad, den klassischen Media Player …) und solche ein, die manche Programme verlangen (.NET Framework 3.5, DirectPlay, Windows-Sandbox). Jedes ist erklärt und lässt sich wieder einschalten. Bei einigen lädt *Windows* die Dateien über Windows Update herunter.
 
 ### Zustand
 
@@ -193,7 +198,7 @@ TURBiX hat bei der [SignPath Foundation](https://signpath.org) die kostenlose Co
 - Windows 10 ab Version 1607 oder Windows 11. 32 oder 64 Bit.
 - .NET Framework 4.6.2 oder neuer, das in diesen Windows-Versionen bereits enthalten ist. Es muss nichts installiert werden.
 - Ein Konto mit Administratorrechten.
-- Eine Internetverbindung ist nicht nötig. Zwei Ausnahmen, auf die jeweils hingewiesen wird: der optionale Hinweis auf neue Versionen (standardmäßig aus) und Bei der Reparatur `DISM /RestoreHealth` kann *Windows* Dateien von Windows Update herunterladen.
+- Eine Internetverbindung ist nicht nötig. Nur der optionale Hinweis auf neue Versionen (standardmäßig aus) lässt TURBiX selbst online gehen. In zwei Fällen, auf die jeweils hingewiesen wird, kann *Windows* Dateien von Windows Update herunterladen: bei der Reparatur `DISM /RestoreHealth` und beim Einschalten mancher Windows-Features.
 
 ## Download und Verwendung
 
