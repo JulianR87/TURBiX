@@ -1,10 +1,10 @@
 {
-    "version": "1.3.1",
+    "version": "1.3.2",
     "description": "Privacy, cleanup and performance for Windows 10 and 11. Every change can be undone. Doesn't use the Internet.",
     "homepage": "https://github.com/JulianR87/TURBiX",
     "license": "MIT",
-    "url": "https://github.com/JulianR87/TURBiX/releases/download/v1.3.1/TURBiX.exe",
-    "hash": "00a8441d2e311d493a78e7bb9c217ee53ac1753162e584527f2066082e4062ba",
+    "url": "https://github.com/JulianR87/TURBiX/releases/download/v1.3.2/TURBiX.exe",
+    "hash": "40e8803aac9faa61ef132e0425dae60eec41d8806eb5ab32cbd0bd1fd9efda06",
     "bin": "TURBiX.exe",
     "shortcuts": [
         [
